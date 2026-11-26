@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>天命人行记 · 黑神话：悟空 Wiki 图文攻略</title>
+<style>
+
+:root{
+  /* BWIKI Signature Obsidian Ink-Gold (Default Dark) */
+  --paper:#121316;
+  --paper-2:#1A1C21;
+  --paper-3:#23262D;
+  --card:#17191E;
+  --card-2:#1E2128;
+  --ink:#EBE4D4;
+  --ink-2:#BEB6A4;
+  --smoke:#8A8272;
+  --seal:#D44B3E;
+  --seal-soft:rgba(212,75,62,.15);
+  --seal-ink:#FFF7F0;
+  --patina:#6FB09D;
+  --patina-soft:rgba(111,176,157,.14);
+  --gold:#D4AF5A;
+  --gold-dim:#9B7B34;
+  --gold-soft:rgba(212,175,90,.13);
+  --wisp:#AA8ED8;
+  --line:rgba(212,175,90,.20);
+  --line-soft:rgba(235,228,212,.11);
+  --line-strong:rgba(212,175,90,.48);
+  --wash:rgba(235,228,212,.05);
+  --shadow:0 12px 34px rgba(0,0,0,.48);
+  --map-land:#202329;
+  --map-water:#283E42;
+  --map-hidden:rgba(212,75,62,.12);
+
+  --brush:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC",serif;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  /* Traditional Xuan-Paper (Light Mode) */
+  --paper:#E7E2D4;
+  --paper-2:#DCD6C4;
+  --paper-3:#CFC8B4;
+  --card:#F0ECE1;
+  --card-2:#E4DFD0;
+  --ink:#1C1B18;
+  --ink-2:#46433A;
+  --smoke:#756E60;
+  --seal:#A8261D;
+  --seal-soft:rgba(168,38,29,.10);
+  --seal-ink:#FCF7EF;
+  --patina:#356355;
+  --patina-soft:rgba(53,99,85,.12);
+  --gold:#8E6A20;
+  --gold-dim:#A38136;
+  --gold-soft:rgba(142,106,32,.12);
+  --wisp:#6A4E9A;
+  --line:rgba(142,106,32,.26);
+  --line-soft:rgba(28,27,24,.14);
+  --line-strong:rgba(142,106,32,.52);
+  --wash:rgba(28,27,24,.055);
+  --shadow:0 8px 24px rgba(28,27,24,.09);
+  --map-land:#D5CEBC;
+  --map-water:#A8BEB7;
+  --map-hidden:rgba(168,38,29,.08);
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 124px);
+  background:var(--paper);
+}
+body{
+  margin:0;
+  background:var(--paper);
+  background-image:
+    radial-gradient(ellipse at 14% 0%, var(--gold-soft), transparent 44%),
+    radial-gradient(ellipse at 86% 8%, var(--seal-soft), transparent 40%);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16.5px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+img,svg{max-width:100%}
+img{image-rendering:-webkit-optimize-contrast}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--seal)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.measure{max-width:44em}
+
+/* Wiki Sticky Header */
+.bar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:35;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:60px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  font-family:var(--brush);font-size:25px;letter-spacing:.06em;white-space:nowrap;
+}
+.brand small{
+  font-family:var(--serif);font-size:11.5px;color:var(--gold);
+  border:1px solid var(--line-strong);padding:1px 6px;border-radius:3px;letter-spacing:.1em;
+}
+.seal{
+  display:inline-grid;place-items:center;width:32px;height:32px;
+  background:var(--seal);color:var(--seal-ink);font-family:var(--brush);font-size:21px;line-height:1;
+  border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 2px 8px rgba(0,0,0,.35);
+  transform:rotate(-3deg);flex:none;
+}
+.crumbs{flex:1;min-width:180px;overflow-x:auto;display:flex;gap:5px;scrollbar-width:none;align-items:center}
+.crumbs::-webkit-scrollbar{display:none}
+.crumbs a{
+  white-space:nowrap;text-decoration:none;color:var(--ink-2);
+  padding:4px 12px;border-radius:4px;font-size:14.5px;border:1px solid transparent;
+  transition:all .16s;
+}
+.crumbs a:hover:not(.off){background:var(--wash);border-color:var(--line);color:var(--ink)}
+.crumbs a[aria-current="page"]{
+  background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700;
+}
+.crumbs a.off{color:var(--smoke);opacity:.65;cursor:pointer}
+.themeBtn{
+  border:1px solid var(--line-strong);background:var(--card);border-radius:4px;
+  padding:4px 12px;cursor:pointer;font-size:13.5px;white-space:nowrap;color:var(--gold);
+}
+.themeBtn:hover{background:var(--gold-soft)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--gold);background:var(--gold);color:#14120E;font-weight:700;
+  border-radius:4px;padding:7px 16px;cursor:pointer;font-size:14.5px;text-decoration:none;
+  transition:opacity .16s,transform .12s,background .16s;
+}
+.btn:hover{opacity:.9;color:#14120E}
+.btn:active{transform:translateY(1px)}
+.btn.seal-btn{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
+.btn.seal-btn:hover{color:var(--seal-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong);font-weight:400}
+.btn.ghost:hover{background:var(--wash);color:var(--gold)}
+.btn.sm{padding:4px 12px;font-size:13.5px}
+
+/* Wiki Ornate Frame */
+.wiki-box{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  box-shadow:var(--shadow);position:relative;
+}
+.wiki-box::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:6px;
+  background:
+    linear-gradient(var(--gold),var(--gold)) top left / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top left / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top right / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top right / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom left / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom left / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom right / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom right / 1.5px 14px no-repeat;
+  opacity:.72;
+}
+
+/* Home Hero & Handscroll */
+.home-hero{
+  margin:28px 0 22px;padding:34px 36px;overflow:hidden;
+  display:grid;grid-template-columns:1.25fr .95fr;gap:30px;align-items:center;
+}
+@media (max-width:860px){.home-hero{grid-template-columns:1fr;padding:24px 20px}}
+.home-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.22em;
+  color:var(--gold);margin-bottom:8px;
+}
+.home-kicker::before{content:"";width:20px;height:1px;background:var(--gold)}
+.home-hero h1{
+  font-family:var(--brush);font-weight:400;font-size:clamp(54px,8.5vw,104px);
+  line-height:1.02;margin:0;letter-spacing:.05em;
+}
+.home-hero p{margin:14px 0 18px;color:var(--ink-2);font-size:15.8px}
+.hero-art{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper-2)}
+.hero-art img{display:block;width:100%;height:auto}
+
+.scroll-hint{
+  color:var(--smoke);font-size:14px;margin:20px 0 10px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.handscroll{
+  display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;
+  border-top:3px double var(--line-strong);border-bottom:3px double var(--line-strong);
+  background:var(--paper-2);box-shadow:inset 0 10px 26px rgba(0,0,0,.18);
+}
+.panel{
+  flex:1 0 192px;min-height:420px;scroll-snap-align:start;
+  border-right:1px solid var(--line-soft);padding:26px 20px 58px;
+  display:flex;flex-direction:row-reverse;justify-content:space-between;gap:12px;
+  text-decoration:none;color:var(--ink);position:relative;transition:background .2s;
+  background-size:cover;background-position:center;
+}
+.panel:last-child{border-right:0}
+.panel .vt{writing-mode:vertical-rl;text-orientation:upright;position:relative;z-index:2}
+.panel .no{font-size:14.5px;color:var(--gold);letter-spacing:.3em;font-weight:700}
+.panel .ti{font-family:var(--brush);font-size:54px;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.panel .pl{font-size:15.5px;color:var(--ink-2);letter-spacing:.22em;align-self:flex-end}
+.panel .st{
+  position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
+  font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:7px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.panel.ready{cursor:pointer;background:linear-gradient(180deg, var(--gold-soft), transparent 58%)}
+.panel.ready:hover{background:linear-gradient(180deg, var(--seal-soft), var(--wash))}
+.panel.ready .stamp{
+  position:absolute;left:14px;top:18px;z-index:2;background:var(--seal);color:var(--seal-ink);
+  font-family:var(--brush);font-size:17px;padding:5px 6px;writing-mode:vertical-rl;border-radius:3px;
+}
+.panel.later .ti{color:var(--smoke);opacity:.65}
+.panel.later:hover{background:var(--wash)}
+
+.home-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:38px;padding:46px 0 34px}
+@media (max-width:860px){.home-grid{grid-template-columns:1fr;gap:30px}}
+
+h2.sec{
+  font-size:24px;font-weight:900;margin:0 0 6px;letter-spacing:.06em;
+  display:flex;align-items:center;gap:10px;
+}
+h2.sec::before{content:"";width:4px;height:20px;background:var(--gold);border-radius:2px}
+.sub{color:var(--ink-2);margin:0 0 18px;font-size:15px}
+
+.roots{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);
+}
+@media (max-width:560px){.roots{grid-template-columns:repeat(2,1fr)}}
+.roots div{padding:15px 14px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.roots div:nth-child(3n){border-right:0}
+.roots div:nth-last-child(-n+3){border-bottom:0}
+.roots b{display:block;font-family:var(--brush);font-weight:400;font-size:30px;line-height:1.18}
+.roots .active-root b{color:var(--gold)}
+.roots span{font-size:13.5px;color:var(--ink-2)}
+
+.track{margin:0;padding:4px 0 0;border-left:2px solid var(--gold);margin-left:8px}
+.track li{list-style:none;position:relative;padding:2px 0 13px 20px}
+.track li::before{
+  content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;
+  border-radius:50%;background:var(--paper);border:2px solid var(--gold);
+}
+.track li.goal::before{
+  left:-7px;width:12px;height:12px;border-radius:1px;background:var(--seal);
+  border-color:var(--seal);transform:rotate(45deg);
+}
+.track label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.track input{margin-top:6px;accent-color:var(--seal);width:16px;height:16px;flex:none}
+.track small{display:block;color:var(--smoke);font-size:13.5px;line-height:1.55}
+.track li.done > label > span{color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+
+.facts{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:6px;background:var(--card);
+  margin:10px 0 42px;overflow:hidden;
+}
+@media (max-width:700px){.facts{grid-template-columns:repeat(2,1fr)}}
+.facts div{padding:18px 16px;border-right:1px solid var(--line-soft)}
+.facts div:last-child{border-right:0}
+.facts b{font-family:var(--brush);font-weight:400;font-size:38px;color:var(--gold);display:block;line-height:1.1}
+.facts span{color:var(--ink-2);font-size:14px}
+
+/* Chapter Wiki Banner & Infobox */
+.ch-banner{
+  margin:22px 0 18px;padding:28px 30px;
+  display:grid;grid-template-columns:auto 1fr 290px;gap:28px;align-items:start;
+}
+@media (max-width:960px){.ch-banner{grid-template-columns:auto 1fr}}
+@media (max-width:700px){.ch-banner{grid-template-columns:1fr;padding:20px 18px}}
+.ch-title{
+  writing-mode:vertical-rl;text-orientation:upright;font-family:var(--brush);
+  font-size:clamp(68px,9vw,122px);line-height:1;margin:0;font-weight:400;
+  padding:6px 12px 6px 4px;border-right:2px solid var(--line);
+}
+@media (max-width:700px){
+  .ch-title{writing-mode:horizontal-tb;font-size:58px;border-right:0;border-bottom:2px solid var(--line);padding:0 0 10px}
+}
+.ch-title .fire{color:var(--seal)}
+.ch-title .sand{color:#E0AE56}
+.ch-title .frost{color:#88C9DF}
+:root[data-theme="light"] .ch-title .sand{color:#9C6818}
+:root[data-theme="light"] .ch-title .frost{color:#2E6478}
+
+.ch-meta .kicker{
+  display:inline-block;font-size:13px;color:var(--gold);letter-spacing:.24em;
+  border:1px solid var(--line-strong);padding:1px 10px;border-radius:3px;margin-bottom:8px;
+}
+.ch-meta h2{font-size:30px;margin:2px 0 12px;font-weight:900;letter-spacing:.05em}
+.ch-meta p{margin:0 0 11px;color:var(--ink-2);font-size:15.5px}
+.icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.icons span{
+  display:inline-flex;align-items:center;gap:7px;font-size:13.5px;
+  border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 4px;background:var(--paper-2);
+}
+.icons img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:var(--paper-3)}
+
+/* Wiki Infobox */
+.infobox{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:14px;
+}
+@media (max-width:960px){.infobox{grid-column:1 / -1}}
+.infobox .ib-head{
+  background:var(--gold-soft);border-bottom:1px solid var(--line);
+  padding:8px 12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-align:center;
+}
+.infobox .ib-img{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper-3)}
+.infobox .ib-img img{width:100%;height:100%;object-fit:cover;display:block}
+.infobox dl{display:grid;grid-template-columns:76px 1fr;margin:0}
+.infobox dt{padding:6px 10px;color:var(--smoke);border-bottom:1px solid var(--line-soft);background:var(--wash)}
+.infobox dd{padding:6px 10px;margin:0;color:var(--ink);border-bottom:1px solid var(--line-soft);font-weight:600}
+.infobox dt:last-of-type,.infobox dd:last-of-type{border-bottom:0}
+
+/* Sticky Sub-nav */
+.sectnav{
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:25;
+  background:color-mix(in srgb, var(--paper) 95%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.sectnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:7px 22px;align-items:center}
+.sectnav .wrap::-webkit-scrollbar{display:none}
+.sectnav button{
+  border:0;background:transparent;white-space:nowrap;padding:5px 12px;
+  border-radius:4px;cursor:pointer;font-size:14.5px;color:var(--ink-2);
+}
+.sectnav button:hover{background:var(--wash);color:var(--ink)}
+.sectnav button.cur{color:var(--gold);font-weight:700;box-shadow:inset 0 -2px 0 var(--gold)}
+.prog{
+  margin-left:auto;white-space:nowrap;font-size:13px;color:var(--gold);font-weight:700;
+  padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+}
+
+/* Section Headings */
+section.blk{padding:46px 0 8px;scroll-margin-top:130px}
+section.blk > .wrap > h3{
+  font-size:25px;font-weight:900;margin:0 0 6px;letter-spacing:.05em;
+  display:flex;align-items:baseline;gap:10px;
+  border-bottom:1px solid var(--line);padding-bottom:10px;
+}
+section.blk > .wrap > h3 .idx{font-family:var(--brush);font-weight:400;color:var(--seal);font-size:32px}
+.lede{color:var(--ink-2);margin:10px 0 20px;max-width:48em;font-size:15.5px}
+.grp{
+  font-size:18px;font-weight:900;color:var(--gold);margin:26px 0 12px;
+  padding-left:10px;border-left:3px solid var(--gold);
+}
+
+/* Story Tabs */
+.spoil{
+  border:1px solid var(--line);background:var(--card);padding:11px 16px;border-radius:6px;
+  display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;
+}
+.spoil span{font-size:14.5px;color:var(--ink-2)}
+.story{display:none}
+.story.open{display:block}
+.story-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.story-tabs button{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:5px 15px;border-radius:4px;cursor:pointer;font-size:14.5px;
+}
+.story-tabs button[aria-selected="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.story-pane{display:none}
+.story-pane.on{display:block}
+.story-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-bottom:16px}
+.story h4{font-size:19px;margin:0 0 10px;color:var(--gold)}
+.story p{margin:0 0 12px}
+.story p:last-child{margin-bottom:0}
+.pull{
+  font-family:var(--brush);font-size:clamp(24px,3.4vw,34px);line-height:1.4;
+  margin:14px 0 18px;padding:12px 18px;border-left:4px solid var(--seal);
+  background:var(--seal-soft);border-radius:0 6px 6px 0;
+}
+.pull small{display:block;font-family:var(--serif);font-size:13.5px;color:var(--smoke);margin-top:4px}
+
+/* Lore Cast Cards */
+.lore-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.lore-item{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:14px;display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:start;
+}
+.lore-item .fig{aspect-ratio:3/4;background:var(--paper-2)}
+.lore-item .fig img{object-fit:contain}
+.lore-item .fig figcaption{display:none}
+.lore-item h5{margin:0 0 4px;font-size:17.5px}
+.lore-item .role{
+  display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--line-strong);
+  padding:0 6px;border-radius:3px;margin-bottom:6px;
+}
+.lore-item p{margin:0;font-size:14.2px;line-height:1.7;color:var(--ink-2)}
+
+/* Warning Banner */
+.warn-banner{
+  background:var(--seal-soft);border:1px solid var(--seal);border-left:4px solid var(--seal);
+  border-radius:5px;padding:10px 14px;margin:8px 0 10px;font-size:14.5px;
+}
+.warn-banner b{color:var(--seal)}
+
+/* Route */
+.route{counter-reset:step;margin:0;padding:0;list-style:none;border-left:2px solid var(--line-strong);margin-left:14px}
+.route > li{position:relative;padding:0 0 28px 30px}
+.route > li::before{
+  counter-increment:step;content:counter(step);position:absolute;left:-15px;top:0;
+  width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--gold);
+  color:var(--gold);display:grid;place-items:center;font-size:13.5px;font-weight:700;
+}
+.route h5{margin:0 0 8px;font-size:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.route h5 small{font-weight:400;color:var(--smoke);font-size:13.5px}
+.todo{list-style:none;margin:8px 0 0;padding:0}
+.todo li{padding:3px 0}
+.todo label{display:flex;gap:9px;cursor:pointer;align-items:flex-start}
+.todo input{margin-top:7px;accent-color:var(--seal);width:15px;height:15px;flex:none}
+.todo li.done span{color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+.tag{
+  display:inline-block;font-size:11.5px;line-height:1.55;padding:0 6px;
+  border-radius:3px;margin-left:6px;vertical-align:1px;border:1px solid currentColor;
+}
+.tag.t-boss{color:var(--seal)}
+.tag.t-item{color:var(--gold)}
+.tag.t-med{color:var(--ink-2)}
+.tag.t-spirit{color:var(--wisp)}
+.tag.t-side{color:var(--patina)}
+.tag.t-warn{background:var(--seal);color:var(--seal-ink);border-color:var(--seal);font-weight:700}
+
+/* High-Quality Embedded Figures & Gallery Strips */
+.fig{
+  margin:0;position:relative;background:var(--paper-3);border:1px solid var(--line-soft);
+  border-radius:5px;overflow:hidden;cursor:zoom-in;
+}
+.fig img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.fig:hover img{transform:scale(1.02)}
+.fig figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 9px 6px;
+  font-size:12.5px;line-height:1.45;color:#F4EFE4;
+  background:linear-gradient(transparent,rgba(8,8,10,.86));
+}
+.fig figcaption small{opacity:.78;margin-left:5px}
+.fig.broken{cursor:default;display:grid;place-items:center;min-height:92px;border:1px dashed var(--line);background:var(--wash)}
+.fig.broken .fb{font-size:13px;color:var(--smoke);padding:10px;text-align:center}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0 8px;max-width:880px}
+.strip .fig{aspect-ratio:16/9}
+.wide{max-width:960px;margin:18px 0 0}
+.wide .fig{aspect-ratio:auto}
+.wide .fig img{height:auto}
+
+/* Interactive Map */
+.maptabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.maptabs button{border:1px solid var(--line-strong);background:var(--card);padding:5px 15px;border-radius:4px;cursor:pointer;font-size:14.5px}
+.maptabs button[aria-selected="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.artmap{display:none;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:12px}
+.artmap.on{display:block}
+.artmap .fig{aspect-ratio:auto}
+.artmap .fig img{height:auto}
+.mapbox{
+  display:grid;grid-template-columns:minmax(0,1fr) 330px;
+  border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;
+  background:var(--paper-2);box-shadow:var(--shadow);
+}
+@media (max-width:940px){.mapbox{grid-template-columns:1fr}}
+.mapbox.off{display:none}
+.mapstage{position:relative;overflow:auto;border-right:1px solid var(--line)}
+@media (max-width:940px){.mapstage{border-right:0;border-bottom:1px solid var(--line)}}
+.mapstage svg{display:block;width:100%;min-width:660px;height:auto}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card);align-items:center}
+.filters button{
+  border:1px solid var(--line-soft);background:var(--paper-2);border-radius:999px;
+  padding:3px 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+}
+.filters button[aria-pressed="false"]{opacity:.42}
+.filters .hide-done-btn{margin-left:auto;border-color:var(--patina);color:var(--patina)}
+.filters .hide-done-btn[aria-pressed="true"]{background:var(--patina);color:#111;font-weight:700;opacity:1}
+.filters .sw{width:10px;height:10px;display:inline-block}
+.side{padding:16px 18px;min-height:300px;background:var(--card)}
+.side h4{margin:6px 0 2px;font-size:21px}
+.side .loc{color:var(--smoke);font-size:13.5px;margin:0 0 10px}
+.side .fig{aspect-ratio:16/10;margin:6px 0 12px}
+.side .fig.tall{aspect-ratio:3/4;max-width:170px}
+.side .fig.tall img{object-fit:contain}
+.side p{margin:0 0 10px;font-size:14.8px;line-height:1.75}
+.side .empty{color:var(--ink-2);font-size:14.5px}
+.side .legend{margin-top:14px;font-size:13px;color:var(--smoke);line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
+.map-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.mk{cursor:pointer;transition:opacity .2s}
+svg.map-svg > path,svg.map-svg > rect,svg.map-svg > text{pointer-events:none}
+.mk .hit{pointer-events:all}
+.mk.sel .ring{stroke:var(--gold);stroke-width:2.6;opacity:1}
+.mk .ring{fill:none;opacity:0}
+.mk.donepin{opacity:.38}
+.mlabel{font-family:var(--serif);font-size:13.5px;fill:var(--ink-2);font-weight:600;pointer-events:none}
+.alabel{font-family:var(--brush);fill:var(--ink);pointer-events:none}
+.routeline,.bellline,.drumline{
+  fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:8 6;animation:dashflow 22s linear infinite;
+}
+.routeline{stroke:var(--seal)}
+.bellline{stroke:var(--patina)}
+.drumline{stroke:var(--wisp)}
+@keyframes dashflow{to{stroke-dashoffset:-280}}
+
+/* Bosses (BWIKI Compendium Cards) */
+.boss-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:4px 13px;font-size:13.5px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.boss-bar .right{margin-left:auto}
+.bosses{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:16px}
+@media (max-width:560px){.bosses{grid-template-columns:1fr}}
+.boss{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:18px 20px;box-shadow:var(--shadow);scroll-margin-top:130px;
+}
+.boss.hidden-card{display:none}
+.boss .portrait{float:right;width:104px;height:138px;margin:0 0 10px 14px;background:var(--paper-2)}
+.boss .portrait img{object-fit:contain}
+.boss .portrait figcaption{display:none}
+.boss .shot{clear:both;aspect-ratio:16/9;margin-top:12px}
+.boss header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.boss h4{margin:0;font-size:22px;font-weight:900}
+.tier{font-size:12px;color:var(--ink-2);border:1px solid var(--line-soft);padding:1px 7px;border-radius:3px}
+.tier.king{color:var(--seal);border-color:var(--seal);background:var(--seal-soft);font-weight:700}
+.diff{font-size:12.5px;color:var(--smoke)}
+.diff i{font-style:normal;color:var(--gold)}
+.boss dl{display:grid;grid-template-columns:52px 1fr;gap:3px 10px;margin:8px 0;font-size:14.5px;line-height:1.68}
+.boss dt{color:var(--smoke)}
+.boss dd{margin:0}
+.boss .note{clear:both;font-size:14px;background:var(--seal-soft);border-left:3px solid var(--seal);padding:7px 11px;margin:10px 0;border-radius:0 4px 4px 0}
+.boss details{clear:both;margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.boss summary{cursor:pointer;font-weight:700;font-size:14.8px;color:var(--gold)}
+.boss ol{margin:8px 0 10px;padding-left:1.35em;font-size:14.5px;line-height:1.78}
+.build{display:grid;grid-template-columns:74px 1fr;gap:3px 10px;font-size:14px;background:var(--paper-2);padding:10px 12px;border-radius:4px;border:1px solid var(--line-soft)}
+.build dt{color:var(--patina);font-weight:700}
+.build dd{margin:0}
+
+/* Tables */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line-soft);line-height:1.7}
+thead th{background:var(--paper-2);font-size:13.5px;color:var(--gold);font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--wash)}
+td.ck{width:46px;text-align:center}
+td.ck input{accent-color:var(--seal);width:16px;height:16px;cursor:pointer}
+tbody tr.done td:not(.ck){color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+
+/* Gourd Ladder, Simulators & Trackers */
+.ladder{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);margin:12px 0}
+.rung{flex:1 0 120px;padding:12px;border-right:1px solid var(--line-soft);position:relative}
+.rung:last-child{border-right:0}
+.rung img{width:48px;height:48px;object-fit:contain;display:block;margin-bottom:6px}
+.rung b{display:block;font-size:15px}
+.rung span{font-size:12.5px;color:var(--smoke)}
+.rung .sips{display:flex;gap:3px;margin:5px 0;flex-wrap:wrap}
+.rung .sips i{width:8px;height:13px;border-radius:4px;background:var(--gold);display:block}
+.rung.now{background:var(--gold-soft)}
+.calc{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:12px 0 18px;
+}
+.calc input{width:70px;padding:3px 8px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper-2);color:var(--ink);font:inherit}
+.calc output{font-weight:700;color:var(--gold)}
+
+.gw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:16px}
+.gw-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}
+.gw-card img{width:72px;height:72px;border-radius:6px;border:1px solid var(--line-soft);object-fit:cover}
+.gw-card h5{margin:0 0 6px;font-size:16.5px;color:var(--gold)}
+.gw-card p{margin:0 0 5px;font-size:14px;color:var(--ink-2);line-height:1.68}
+
+.elixir-sim{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.sim-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.sim-head input{width:68px;padding:3px 8px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper-2);color:var(--ink);font:inherit}
+.sim-stat{font-weight:700;color:var(--gold)}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.sim-item{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:5px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sim-item b{display:block;font-size:14.5px}
+.sim-item small{font-size:12px;color:var(--smoke)}
+.sim-ctrl{display:inline-flex;align-items:center;gap:6px}
+.sim-ctrl button{width:26px;height:26px;border-radius:4px;border:1px solid var(--line-strong);background:var(--card);cursor:pointer;font-weight:700}
+.sim-ctrl span{min-width:22px;text-align:center;font-weight:700;color:var(--gold)}
+.sim-summary{font-size:14px;color:var(--ink-2);padding-top:10px;border-top:1px dashed var(--line)}
+
+.tracker-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:13px 16px;margin:12px 0 14px;border-radius:6px;background:var(--card);border:1px solid var(--line-strong);
+}
+.tracker-bar.red{border-color:var(--seal);background:var(--seal-soft)}
+.tracker-bar.jade{border-color:var(--patina);background:var(--patina-soft)}
+.dot-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dot-pill{
+  min-width:26px;height:26px;padding:0 7px;border-radius:999px;
+  border:1.5px solid var(--line-strong);background:var(--paper-2);
+  display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;
+}
+.dot-pill.lit-gold{background:var(--gold);border-color:var(--gold);color:#14120E}
+.dot-pill.lit-red{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
+.dot-pill.lit-jade{background:var(--patina);border-color:var(--patina);color:#111}
+
+.village-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 20px}
+.village-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:15px}
+.village-card h5{margin:0 0 6px;font-size:17.5px;display:flex;align-items:center;gap:8px;color:var(--gold)}
+.village-card .vtag{font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line-strong);color:var(--gold)}
+.village-card p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.7}
+
+/* Meditation */
+.med{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.med > div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.med .glyph{
+  float:right;width:42px;height:42px;border-radius:50%;background:var(--gold-soft);
+  border:1px solid var(--gold);color:var(--gold);font-family:var(--brush);font-size:25px;display:grid;place-items:center;
+}
+.med h5{margin:0 0 6px;font-size:18px}
+.med p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.med .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.med .pair .fig{aspect-ratio:16/10}
+.med .single .fig{aspect-ratio:16/9;margin:8px 0 10px}
+
+/* Chain & Pager */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+@media (max-width:780px){.chain{grid-template-columns:repeat(2,1fr)}}
+.chain > div{background:var(--card);border:1px solid var(--line-soft);border-radius:6px;padding:12px}
+.chain > div.here{border:2px solid var(--gold);background:var(--gold-soft)}
+.chain .n{display:block;font-size:12px;color:var(--gold);font-weight:700}
+.chain b{display:block;font-size:17px;margin:2px 0}
+.chain span{font-size:13px;color:var(--ink-2)}
+
+.ch-pager{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:12px;margin:38px 0 10px;padding-top:20px;border-top:1px solid var(--line);
+}
+.src{margin:10px 0 32px;padding-left:1.35em;color:var(--ink-2);font-size:14px;line-height:1.85}
+
+/* Footer, Lightbox, Toast, Modal */
+footer{margin-top:40px;border-top:1px solid var(--line);background:var(--paper-2);padding:20px 0 28px;font-size:13.5px;color:var(--smoke)}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-tools{display:flex;gap:8px;flex-wrap:wrap}
+
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,7,9,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb img{max-width:min(1440px,95vw);max-height:80vh;object-fit:contain;border-radius:4px;box-shadow:0 14px 44px rgba(0,0,0,.7)}
+.lb p{color:#EBE4D4;font-size:14px;margin:12px 0 0;text-align:center}
+.lb p a{color:#E8C46A}
+.lb button{position:fixed;top:16px;right:20px;background:var(--seal);color:#fff;border:0;border-radius:4px;padding:5px 14px;cursor:pointer;font-size:14px}
+
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(14px);
+  background:var(--gold);color:#14120E;font-weight:700;padding:7px 18px;border-radius:999px;
+  font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.modal-bg{position:fixed;inset:0;z-index:95;background:rgba(6,7,9,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.on{display:flex}
+.modal{background:var(--card);border:1px solid var(--line-strong);border-radius:8px;max-width:520px;width:100%;padding:22px;box-shadow:var(--shadow)}
+.modal h4{margin:0 0 8px;font-size:20px;color:var(--gold)}
+.modal p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+.modal textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);color:var(--ink);font-family:monospace;font-size:12.5px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+
+
+/* Custom Uploaded Calligraphy Fonts (Headings Only) + System KaiTi (Body & UI) */
+@font-face{
+  font-family:"XiaXingKai";
+  src:local("演示夏行楷"), local("Slidexiaxing Regular"),
+      url("./fonts/XiaXingKai.woff2") format("woff2"),
+      url("./演示夏行楷.ttf") format("truetype"),
+      url("./fonts/演示夏行楷.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"ChunFengKai";
+  src:local("演示春风楷"), local("Slidechunfeng Regular"),
+      url("./fonts/ChunFengKai.woff2") format("woff2"),
+      url("./演示春风楷.ttf") format("truetype"),
+      url("./fonts/演示春风楷.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --brush:"XiaXingKai","演示夏行楷","Slidexiaxing Regular","KaiTi","STKaiti","Kaiti SC","楷体","华文楷体",serif;
+  --med:"ChunFengKai","演示春风楷","Slidechunfeng Regular","KaiTi","STKaiti","Kaiti SC","楷体","华文楷体",serif;
+  --body-font:"KaiTi","STKaiti","Kaiti SC","楷体","华文楷体","BiauKai","DFKai-SB","KaiTi_GB2312",serif;
+  --serif:var(--body-font);
+}
+/* 1. Large Display Headings -> XiaXingKai (演示夏行楷) */
+.home-hero h1,.ch-title,.panel .ti,.brand,.seal,.roots b,.facts b,
+section.blk > .wrap > h3 .idx,.pull,.alabel,.med .glyph,.panel.ready .stamp{
+  font-family:var(--brush);
+  font-weight:400;
+}
+/* Keep "天命人行记" strictly on a single line */
+.home-hero{
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+}
+.home-hero h1{
+  font-size:clamp(34px,5.2vw,76px);
+  line-height:1.12;
+  margin:4px 0 22px;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+/* 2. Medium Headings & Subheadings ONLY -> ChunFengKai (演示春风楷) */
+h2.sec,.ch-meta h2,section.blk > .wrap > h3,.grp,.story h4,.route h5,
+.boss h4,.side h4,.lore-item h5,.gw-card h5,.village-card h5,.med h5,
+.chain b,.infobox .ib-head,.modal h4{
+  font-family:var(--med);
+  font-weight:400;
+  letter-spacing:.04em;
+}
+/* 3. Body Text, Navigation, Buttons, Captions & Tables -> System KaiTi (系统楷体) */
+body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
+.brand small,.pull small,.route h5 small,.mlabel,.crumbs a,.sectnav button,
+.story-tabs button,.maptabs button,.btn,.themeBtn,.panel .no,.panel .pl{
+  font-family:var(--body-font);
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="seal">悟</span>天命人行记 <small>WIKI</small></a>
+    <nav class="crumbs" aria-label="章回导航">
+      <a href="index.html" aria-current="page">总目</a>
+      <a href="ch1.html">第一回 · 火照黑云</a>
+      <a href="ch2.html">第二回 · 风起黄昏</a>
+      <a href="ch3.html">第三回 · 夜生白露</a>
+      <a href="ch4.html">第四回 · 曲度紫鸳</a>
+      <a href="ch5.html">第五回 · 日落红尘</a>
+      <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
+    </nav>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="切换墨金暗调与宣纸昼览">墨金Wiki · 切宣纸</button>
+  </div>
+</header>
+
+
+<main aria-label="总目">
+  <div class="wrap">
+    <section class="home-hero wiki-box">
+      <div>
+        <div class="home-kicker">黑神话：悟空 · 图文攻略</div>
+        <h1>天命人行记</h1>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn seal-btn" href="ch1.html">第一回 · 火照黑云 →</a>
+          <a class="btn" href="ch2.html">第二回 · 风起黄昏 →</a>
+          <a class="btn ghost" href="ch3.html">第三回 · 夜生白露 →</a>
+          <a class="btn ghost" href="ch4.html">第四回 · 曲度紫鸳 →</a>
+          <a class="btn ghost" href="ch5.html">第五回 · 日落红尘 →</a>
+        </div>
+      </div>
+      <div class="hero-art" id="homeHeroArt"></div>
+    </section>
+
+    <div class="scroll-hint">
+      <span>展开六回手卷，择一回入山行旅</span>
+      <span id="homeSummaryBadge"></span>
+    </div>
+  </div>
+
+  <div class="handscroll" id="scroll" aria-label="六回手卷"></div>
+
+  <div class="wrap">
+    <div class="home-grid">
+      <div>
+        <h2 class="sec">六根图鉴</h2>
+        <p class="sub">大圣身陨花果山后，六根化作根器散落三界。前五回终章妖王各执其一；最后一件「意」，藏于小西天浮屠塔之后的隐·梅山。</p>
+        <div class="roots">
+          <div class="active-root"><b>眼看喜</b><span>第一回 · 黑熊精（<a href="ch1.html">入卷</a>）</span></div>
+          <div class="active-root"><b>耳听怒</b><span>第二回 · 黄风大圣（<a href="ch2.html">入卷</a>）</span></div>
+          <div class="active-root"><b>鼻嗅爱</b><span>第三回 · 黄眉（<a href="ch3.html">入卷</a>）</span></div>
+          <div class="active-root"><b>舌尝思</b><span>第四回 · 百眼魔君（<a href="ch4.html">入卷</a>）</span></div>
+          <div class="active-root"><b>身本忧</b><span>第五回 · 红孩儿（<a href="ch5.html">入卷</a>）</span></div>
+          <div><b>意见欲</b><span>二郎显圣真君 / 梅山真结局</span></div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sec">隐藏真结局总进度</h2>
+        <p class="sub">前五回隐藏关与浮屠塔进度自动保存，随时可于页脚导出备份。</p>
+        <ul class="track" id="endTrack"></ul>
+      </div>
+    </div>
+
+    <h2 class="sec">全篇要数</h2>
+    <div class="facts">
+      <div><b>24</b><span>处打坐蒲团，各得 1 灵光点</span></div>
+      <div><b>15 / 12</b><span>落伽香藤：可得 / 升满所需</span></div>
+      <div><b>54</b><span>种精魄可收服与炼精</span></div>
+      <div><b>5</b><span>大隐藏关卡（梅山真结局前置）</span></div>
+    </div>
+  </div>
+</main>
+
+
+<footer>
+  <div class="wrap foot-row">
+    <div>天命人行记 · 《黑神话：悟空》图文攻略</div>
+    <div class="foot-tools">
+      <button class="btn ghost sm" type="button" id="exportBtn">导出 / 备份进度</button>
+      <button class="btn ghost sm" type="button" id="importBtn">导入进度</button>
+      <button class="btn ghost sm" type="button" id="resetBtn">重置全部勾选</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button type="button" id="lbClose">关闭 (ESC)</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h4 id="modalTitle">进度管理</h4>
+    <p id="modalDesc"></p>
+    <textarea id="modalArea" style="display:none" spellcheck="false" aria-label="进度数据"></textarea>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* Shared Core Engine (Inline, Zero External JS) */
+var KEY = "wukong-guide-progress-v2";
+var OLD_KEY = "wukong-guide-progress-v1";
+var SVGNS = "http://www.w3.org/2000/svg";
+var YX_URL = "https://gl.ali213.net/z/47531/";
+var MED_URL = "https://wiki.biligame.com/wukong/%E6%89%93%E5%9D%90%E5%A4%84";
+
+var CHAPTER_IDS = {
+  ch1: [
+    "r-shrine1","r-seyun","b-guhuyuan","x-linwai","m-cangl","r-axe","b-guangzhi","bell-1","b-youhun",
+    "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
+    "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
+    "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+  ],
+  ch2: [
+    "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
+    "c2-sh-simen","c2-sh-dijiao","c2-sh-dingfengqiao","c2-sh-dingfengzhuang","c2-sh-zhenfengmen",
+    "c2-sh-shamenjie","c2-sh-zhenshigu",
+    "c2-b-langbo","c2-b-dilang","c2-b-shaguo","c2-b-shadalar","c2-b-huxianfeng",
+    "c2-b-shimu","c2-b-shizhongren","c2-b-shixianfeng","c2-b-shigandang","c2-b-huchang",
+    "c2-b-fenghu","c2-b-huangpao","c2-b-laohu","b-fuban","c2-b-xiaolilong","c2-b-huangfeng",
+    "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
+    "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
+    "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie"
+  ],
+  ch3: [
+    "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
+    "c3-sh-jingtong","c3-sh-fututa","c3-sh-anshen","c3-sh-guidao","c3-sh-beian",
+    "c3-sh-jieyu","c3-sh-yinian","c3-sh-kuaihuo","c3-sh-zuiye","c3-sh-wuyou",
+    "c3-sh-changsheng","c3-sh-simen","c3-sh-dadian","c3-sh-liuliu",
+    "c3-b-chikao","c3-b-kangjinlong","c3-b-lianyan","c3-b-miaoyin","c3-b-kangjinxing",
+    "c3-b-qingbeilong","c3-b-wuliangfu","c3-b-chenlong","c3-b-yinhu","c3-b-bubai",
+    "c3-b-langlilang","c3-b-renshen","end-cuili","c3-b-buneng","c3-b-jiebo",
+    "c3-b-bukong","c3-b-bujing","c3-b-huangmei",
+    "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
+    "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
+    "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin"
+  ],
+  ch4: [
+    "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
+    "c4-sh-juexiang","c4-sh-duolong","c4-sh-diceng","c4-sh-ruoxian","c4-sh-zhuogou",
+    "c4-sh-shandao","c4-sh-guanmen","c4-sh-jinguang","c4-sh-qianhua","c4-sh-raoxian",
+    "c4-sh-luohua","c4-sh-chaoyun",
+    "c4-b-erjie","c4-b-heishou1","c4-b-qinlang","c4-b-baizu","c4-b-youshou",
+    "c4-b-xiaohuanglong","c4-b-boligebo","c4-b-bajie","c4-b-zizhuer","c4-b-chongzongbing",
+    "c4-b-heishou2","c4-b-dudi","c4-b-midaoren","end-huiyue","c4-b-wanglingguan","c4-b-baiyan",
+    "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
+    "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
+    "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun"
+  ],
+  ch5: [
+    "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
+    "c5-sh-gukou","c5-sh-luocha","c5-sh-cuiyun",
+    "c5-sh-huoliao3","c5-sh-qingliang","c5-sh-yunzhuan",
+    "c5-sh-lianmo","c5-sh-dongtian","c5-sh-shuihuo",
+    "c5-b-haofu","c5-b-jiru","c5-b-shifu","c5-b-yunliwu","c5-b-suixianfeng",
+    "c5-b-tudi","c5-b-jiuye","c5-b-suitongling","c5-b-huoling","c5-b-bolang",
+    "c5-b-xinghong","end-bishui","c5-b-honghaier","c5-b-yechawang",
+    "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
+    "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
+    "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+  ]
+};
+
+var prog = {};
+function loadProg(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) {
+      var legacy = localStorage.getItem(OLD_KEY);
+      prog = legacy ? (JSON.parse(legacy) || {}) : {};
+      if (legacy) localStorage.setItem(KEY, JSON.stringify(prog));
+    } else {
+      prog = JSON.parse(raw) || {};
+    }
+    if (prog["end-fufu"] && !prog["b-fuban"]) {
+      prog["b-fuban"] = 1; delete prog["end-fufu"];
+      localStorage.setItem(KEY, JSON.stringify(prog));
+    }
+  } catch (e) { prog = {}; }
+}
+loadProg();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
+function isDone(id){ return !!prog[id]; }
+function setDone(id, v){ if (v) prog[id] = 1; else delete prog[id]; save(); syncAll(id); }
+var syncers = [];
+function syncAll(id){ for (var i = 0; i < syncers.length; i++) syncers[i](id); }
+window.addEventListener("storage", function(e){ if (e.key === KEY) { loadProg(); syncAll("*"); } });
+
+/* Theme Toggle (Default Dark BWIKI Ink-Gold, Toggle to Xuan-Paper Light) */
+var rootEl = document.documentElement;
+var themeBtn = document.getElementById("themeBtn");
+try {
+  var st = localStorage.getItem("wukong-theme");
+  if (st === "light" || st === "dark") rootEl.setAttribute("data-theme", st);
+} catch (e) {}
+function updThemeBtn(){
+  if (!themeBtn) return;
+  var light = rootEl.getAttribute("data-theme") === "light";
+  themeBtn.textContent = light ? "宣纸昼览 · 切墨金" : "墨金Wiki · 切宣纸";
+}
+updThemeBtn();
+if (themeBtn) {
+  themeBtn.addEventListener("click", function(){
+    var next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+    rootEl.setAttribute("data-theme", next);
+    try { localStorage.setItem("wukong-theme", next); } catch (e) {}
+    updThemeBtn();
+    toast(next === "light" ? "已切换至「宣纸昼览」" : "已切换至「墨金暗调」");
+  });
+}
+
+var toastEl = document.getElementById("toast"), toastTimer = null;
+function toast(msg){
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2000);
+}
+
+function el(tag, attrs, kids){
+  var n = document.createElement(tag);
+  if (attrs) for (var k in attrs) {
+    if (k === "text") n.textContent = attrs[k];
+    else if (k === "html") n.innerHTML = attrs[k];
+    else if (k === "cls") n.className = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(function(c){
+    if (c !== null && c !== undefined) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+  });
+  return n;
+}
+function sv(tag, attrs){
+  var n = document.createElementNS(SVGNS, tag);
+  for (var k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+function check(id){
+  var input = el("input", { type:"checkbox", "data-id":id });
+  input.checked = isDone(id);
+  input.addEventListener("change", function(){ setDone(id, input.checked); });
+  syncers.push(function(changed){ if (changed === id || changed === "*") input.checked = isDone(id); });
+  return input;
+}
+
+/* HD High-Craft SVG Data-URI Art Generator (Portrait 600x800 & Scene 1280x720) */
+function svgUri(svgStr){
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+}
+function hdPortraitArt(glyph, title, subtitle, palette){
+  var p = {
+    seal:  ["#281414","#5B1C19","#D44B3E","#E8C46A"],
+    gold:  ["#231B10","#594218","#D4AF5A","#F3DFAA"],
+    patina:["#122220","#234E46","#6FB09D","#CBE8DD"],
+    frost: ["#101E28","#1E4257","#7EC2DA","#D8F1FA"],
+    wisp:  ["#1D1628","#422D63","#AA8ED8","#E2D6F7"],
+    ink:   ["#17181C","#323640","#C8B07C","#EBE4D4"]
+  }[palette || "gold"];
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">'
+    + '<defs>'
+    + '<radialGradient id="bg" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="' + p[1] + '"/><stop offset="100%" stop-color="' + p[0] + '"/></radialGradient>'
+    + '<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + p[3] + '" stop-opacity=".85"/><stop offset="100%" stop-color="' + p[2] + '" stop-opacity=".35"/></linearGradient>'
+    + '</defs>'
+    + '<rect width="600" height="800" fill="url(#bg)"/>'
+    + '<circle cx="300" cy="300" r="210" fill="' + p[2] + '" opacity=".11"/>'
+    + '<circle cx="300" cy="300" r="158" fill="none" stroke="url(#rim)" stroke-width="2" stroke-dasharray="6 8" opacity=".65"/>'
+    + '<path d="M0 640 Q150 560 300 615 T600 585 L600 800 L0 800 Z" fill="#0B0C0E" opacity=".52"/>'
+    + '<path d="M0 700 Q190 645 370 690 T600 660 L600 800 L0 800 Z" fill="#08090B" opacity=".72"/>'
+    + '<rect x="24" y="24" width="552" height="752" rx="10" fill="none" stroke="url(#rim)" stroke-width="2.5"/>'
+    + '<rect x="38" y="38" width="524" height="724" rx="5" fill="none" stroke="' + p[3] + '" stroke-width="1" opacity=".35"/>'
+    + '<circle cx="300" cy="300" r="126" fill="' + p[0] + '" stroke="' + p[3] + '" stroke-width="3" opacity=".92"/>'
+    + '<circle cx="300" cy="300" r="114" fill="none" stroke="' + p[2] + '" stroke-width="1.2" opacity=".6"/>'
+    + '<text x="300" y="346" text-anchor="middle" fill="' + p[3] + '" font-family="XiaXingKai,演示夏行楷,STKaiti,KaiTi,serif" font-size="146">' + glyph + '</text>'
+    + '<rect x="478" y="64" width="54" height="120" rx="6" fill="' + p[2] + '" opacity=".92"/>'
+    + '<text x="505" y="138" text-anchor="middle" fill="#FFF8EE" font-family="XiaXingKai,演示夏行楷,STKaiti,serif" font-size="38" writing-mode="tb">影神</text>'
+    + '<text x="300" y="548" text-anchor="middle" fill="#F2ECE0" font-family="ChunFengKai,演示春风楷,STKaiti,serif" font-weight="900" font-size="44" letter-spacing="4">' + title + '</text>'
+    + '<line x1="170" y1="578" x2="430" y2="578" stroke="' + p[3] + '" stroke-width="1.5" opacity=".55"/>'
+    + '<text x="300" y="624" text-anchor="middle" fill="' + p[3] + '" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="24" letter-spacing="3" opacity=".9">' + subtitle + '</text>'
+    + '<text x="300" y="734" text-anchor="middle" fill="#A69D8D" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="18" letter-spacing="6">黑神话：悟空 · 影神图录</text>'
+    + '</svg>';
+  return svgUri(s);
+}
+
+function hdSceneArt(title, sub, glyph, mood){
+  var m = {
+    sand:  ["#21170C","#5D3E16","#D8A44B","#F6E2B3","M0 490 Q240 370 520 450 T1280 390 L1280 720 L0 720 Z","M0 570 Q360 490 720 555 T1280 510 L1280 720 L0 720 Z"],
+    frost: ["#0D1821","#1F455C","#80C5DD","#E2F5FC","M0 510 L190 340 L370 465 L610 275 L840 445 L1070 300 L1280 440 L1280 720 L0 720 Z","M0 595 Q320 530 640 585 T1280 555 L1280 720 L0 720 Z"],
+    ember: ["#1D0F0E","#591B17","#D94B3D","#F5D29A","M0 500 Q280 360 580 460 T1280 370 L1280 720 L0 720 Z","M0 585 Q340 505 700 570 T1280 525 L1280 720 L0 720 Z"],
+    jade:  ["#0F1D19","#214E43","#6FB09D","#D7F0E7","M0 505 Q260 390 540 470 T1280 400 L1280 720 L0 720 Z","M0 590 Q350 520 690 575 T1280 535 L1280 720 L0 720 Z"]
+  }[mood || "sand"];
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">'
+    + '<defs>'
+    + '<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + m[0] + '"/><stop offset="55%" stop-color="' + m[1] + '"/><stop offset="100%" stop-color="' + m[0] + '"/></linearGradient>'
+    + '<radialGradient id="orb" cx="76%" cy="28%" r="36%"><stop offset="0%" stop-color="' + m[3] + '" stop-opacity=".42"/><stop offset="100%" stop-color="' + m[2] + '" stop-opacity="0"/></radialGradient>'
+    + '</defs>'
+    + '<rect width="1280" height="720" fill="url(#sky)"/>'
+    + '<rect width="1280" height="720" fill="url(#orb)"/>'
+    + '<circle cx="972" cy="202" r="92" fill="' + m[3] + '" opacity=".24"/>'
+    + '<circle cx="972" cy="202" r="64" fill="' + m[3] + '" opacity=".38"/>'
+    + '<path d="' + m[4] + '" fill="#0A0B0D" opacity=".46"/>'
+    + '<path d="' + m[5] + '" fill="#07080A" opacity=".72"/>'
+    + '<rect x="26" y="26" width="1228" height="668" rx="8" fill="none" stroke="' + m[3] + '" stroke-width="2" opacity=".42"/>'
+    + '<rect x="74" y="84" width="108" height="196" rx="8" fill="#A8261D" opacity=".92"/>'
+    + '<rect x="82" y="92" width="92" height="180" rx="4" fill="none" stroke="#FFF4E6" stroke-width="1.5" opacity=".45"/>'
+    + '<text x="128" y="206" text-anchor="middle" fill="#FFF7EE" font-family="XiaXingKai,演示夏行楷,STKaiti,serif" font-size="88">' + glyph + '</text>'
+    + '<text x="220" y="168" fill="#F6F0E4" font-family="XiaXingKai,演示夏行楷,STKaiti,serif" font-size="76" letter-spacing="6">' + title + '</text>'
+    + '<text x="224" y="230" fill="' + m[3] + '" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="30" letter-spacing="3" opacity=".92">' + sub + '</text>'
+    + '<line x1="224" y1="262" x2="780" y2="262" stroke="' + m[2] + '" stroke-width="2" opacity=".6"/>'
+    + '<text x="1216" y="662" text-anchor="end" fill="' + m[3] + '" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="22" letter-spacing="5" opacity=".65">天命人行记 · 水墨绘卷</text>'
+    + '</svg>';
+  return svgUri(s);
+}
+
+/* Lightbox */
+var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lastFocus = null;
+function openLB(src, cap, credit, href){
+  if (!lb) return;
+  lastFocus = document.activeElement;
+  lbImg.setAttribute("referrerpolicy", "no-referrer");
+  lbImg.src = src; lbImg.alt = cap || "";
+  lbCap.textContent = "";
+  lbCap.appendChild(document.createTextNode((cap || "") + (credit ? "  ·  图源：" + credit + "  " : "")));
+  if (href) lbCap.appendChild(el("a", { href:href, target:"_blank", rel:"noopener", text:"打开原出处 ↗" }));
+  lb.classList.add("on");
+  var cb = document.getElementById("lbClose"); if (cb) cb.focus();
+}
+function closeLB(){
+  if (!lb) return;
+  lb.classList.remove("on"); lbImg.removeAttribute("src");
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+var lbClose = document.getElementById("lbClose");
+if (lbClose) lbClose.addEventListener("click", closeLB);
+if (lb) lb.addEventListener("click", function(e){ if (e.target === lb) closeLB(); });
+
+/* High-Res Picture Component with Auto-Fallback (HD Original -> Thumb -> Graceful Card) */
+function pic(src, cap, credit, href, full, cls, fallbackSrc){
+  var f = el("figure", { cls:"fig" + (cls ? " " + cls : ""), tabindex:"0", role:"button", "aria-label":"查看大图：" + (cap || "") });
+  var im = el("img", { alt:cap || "", loading:"lazy", decoding:"async", referrerpolicy:"no-referrer" });
+  var triedFallback = false;
+  im.addEventListener("error", function(){
+    if (!triedFallback && fallbackSrc && im.src !== fallbackSrc) {
+      triedFallback = true;
+      im.src = fallbackSrc;
+      return;
+    }
+    f.className = "fig broken" + (cls ? " " + cls : "");
+    f.innerHTML = "";
+    f.removeAttribute("role"); f.removeAttribute("tabindex");
+    var fb = el("div", { cls:"fb" });
+    fb.appendChild(document.createTextNode((cap || "图片") + " 离线或暂不可载"));
+    if (href) {
+      fb.appendChild(el("br"));
+      fb.appendChild(el("a", { href:href, target:"_blank", rel:"noopener", text:"前往 " + (credit || "原站") + " 查看 ↗" }));
+    }
+    f.appendChild(fb);
+  });
+  im.src = src;
+  f.appendChild(im);
+  if (cap) {
+    var fc = el("figcaption", { text:cap });
+    if (credit) fc.appendChild(el("small", { text:credit }));
+    f.appendChild(fc);
+  }
+  function go(){
+    if (!f.classList.contains("broken")) {
+      var targetSrc = triedFallback ? fallbackSrc : (full || src);
+      openLB(targetSrc, cap, credit, href);
+    }
+  }
+  f.addEventListener("click", go);
+  f.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  return f;
+}
+
+/* Modal Backup / Import / Reset */
+var modalBg = document.getElementById("modalBg"), modalTitle = document.getElementById("modalTitle"),
+    modalDesc = document.getElementById("modalDesc"), modalArea = document.getElementById("modalArea"),
+    modalActions = document.getElementById("modalActions");
+function closeModal(){ if (modalBg) modalBg.classList.remove("on"); }
+function openModal(title, desc, textVal, actions){
+  if (!modalBg) return;
+  modalTitle.textContent = title; modalDesc.textContent = desc;
+  if (textVal !== null && textVal !== undefined) { modalArea.style.display = "block"; modalArea.value = textVal; }
+  else { modalArea.style.display = "none"; modalArea.value = ""; }
+  modalActions.innerHTML = "";
+  (actions || []).forEach(function(act){
+    var b = el("button", { type:"button", cls:"btn sm " + (act.cls || "ghost"), text:act.text });
+    b.addEventListener("click", function(){ act.onClick(modalArea.value); });
+    modalActions.appendChild(b);
+  });
+  modalBg.classList.add("on");
+}
+if (modalBg) modalBg.addEventListener("click", function(e){ if (e.target === modalBg) closeModal(); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") {
+    if (lb && lb.classList.contains("on")) closeLB();
+    if (modalBg && modalBg.classList.contains("on")) closeModal();
+  }
+});
+
+[].slice.call(document.querySelectorAll(".crumbs a[data-soon]")).forEach(function(a){
+  a.addEventListener("click", function(e){ e.preventDefault(); toast(a.getAttribute("data-soon") + " · 正在编纂中"); });
+});
+var expBtn = document.getElementById("exportBtn");
+if (expBtn) expBtn.addEventListener("click", function(){
+  openModal("导出 / 备份进度", "复制下方 JSON 文本以备份当前进度。", JSON.stringify(prog, null, 2), [
+    { text:"复制", cls:"seal-btn", onClick:function(val){
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(function(){ toast("已复制到剪贴板"); });
+      else { modalArea.select(); document.execCommand("copy"); toast("已复制"); }
+    }},
+    { text:"关闭", cls:"ghost", onClick:closeModal }
+  ]);
+});
+var impBtn = document.getElementById("importBtn");
+if (impBtn) impBtn.addEventListener("click", function(){
+  openModal("导入进度备份", "粘贴此前导出的 JSON 进度文本并确认。", "", [
+    { text:"确认导入", cls:"seal-btn", onClick:function(val){
+      try {
+        var parsed = JSON.parse(val);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("bad");
+        prog = parsed; save(); syncAll("*"); closeModal(); toast("导入成功");
+      } catch (err) { toast("JSON 格式有误"); }
+    }},
+    { text:"取消", cls:"ghost", onClick:closeModal }
+  ]);
+});
+var rstBtn = document.getElementById("resetBtn");
+if (rstBtn) rstBtn.addEventListener("click", function(){
+  openModal("确认重置全部进度？", "将清空所有章回的勾选进度且无法撤销。", null, [
+    { text:"确认清空", cls:"seal-btn", onClick:function(){ prog = {}; save(); syncAll("*"); closeModal(); toast("已重置"); } },
+    { text:"取消", cls:"ghost", onClick:closeModal }
+  ]);
+});
+
+/* Shared Section Helpers */
+function bindSpoiler(btnId, bodyId){
+  var b = document.getElementById(btnId), d = document.getElementById(bodyId);
+  if (!b || !d) return;
+  b.addEventListener("click", function(){
+    var open = !d.classList.contains("open");
+    d.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", String(open));
+    b.textContent = open ? "收起剧透" : "展开剧情解析";
+  });
+}
+function bindTabs(attr, panes){
+  var btns = [].slice.call(document.querySelectorAll("[" + attr + "]"));
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute(attr);
+      btns.forEach(function(x){ x.setAttribute("aria-selected", String(x === b)); });
+      panes.forEach(function(pid){ var p = document.getElementById(pid); if (p) p.classList.toggle("on", pid === id); });
+    });
+  });
+}
+function bindSectNav(navId){
+  var nav = document.getElementById(navId); if (!nav) return;
+  var btns = [].slice.call(nav.querySelectorAll("button[data-go]"));
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = document.getElementById(b.getAttribute("data-go"));
+      if (t) t.scrollIntoView({ behavior:"smooth", block:"start" });
+      btns.forEach(function(x){ x.classList.toggle("cur", x === b); });
+    });
+  });
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute("data-go")); }).filter(Boolean);
+  if ("IntersectionObserver" in window && secs.length) {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if (en.isIntersecting) btns.forEach(function(b){ b.classList.toggle("cur", b.getAttribute("data-go") === en.target.id); });
+      });
+    }, { rootMargin:"-140px 0px -65% 0px" });
+    secs.forEach(function(s){ io.observe(s); });
+  }
+}
+function bindRouteToggle(btn, pathEl, showTxt, hideTxt){
+  if (!btn || !pathEl) return;
+  btn.addEventListener("click", function(){
+    var hidden = pathEl.getAttribute("visibility") === "hidden";
+    pathEl.setAttribute("visibility", hidden ? "visible" : "hidden");
+    btn.textContent = hidden ? hideTxt : showTxt;
+  });
+}
+function bindChapterProg(key, barId){
+  var ids = CHAPTER_IDS[key] || [];
+  function upd(){
+    var bar = document.getElementById(barId); if (!bar) return;
+    var done = ids.filter(isDone).length;
+    var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+    bar.textContent = "本回进度 " + done + " / " + ids.length + " (" + pct + "%)";
+  }
+  syncers.push(upd);
+}
+
+function renderTables(containerId, groups){
+  var box = document.getElementById(containerId); if (!box) return;
+  groups.forEach(function(grp){
+    box.appendChild(el("div", { cls:"grp", text:grp.g }));
+    var wrap = el("div", { cls:"tblwrap" });
+    var tb = el("table");
+    var th = el("tr"); th.appendChild(el("th", { text:"完成", scope:"col", style:"text-align:center" }));
+    grp.cols.forEach(function(c){ th.appendChild(el("th", { text:c, scope:"col" })); });
+    tb.appendChild(el("thead", null, [th]));
+    var body = el("tbody");
+    grp.rows.forEach(function(r){
+      var tr = el("tr");
+      var td = el("td", { cls:"ck" }); var cb = check(r[0]); cb.setAttribute("aria-label", r[1]); td.appendChild(cb); tr.appendChild(td);
+      for (var i = 1; i < r.length; i++) tr.appendChild(el("td", { text:r[i] }));
+      function upd(){ tr.classList.toggle("done", isDone(r[0])); }
+      upd(); syncers.push(function(c){ if (c === r[0] || c === "*") upd(); });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); wrap.appendChild(tb); box.appendChild(wrap);
+  });
+}
+
+function initMap(cfg){
+  var svg = document.getElementById(cfg.svgId), fl = document.getElementById(cfg.filtersId), side = document.getElementById(cfg.sideId);
+  if (!svg || !fl || !side) return;
+  var layer = sv("g", {}); svg.appendChild(layer);
+  var shown = {}; Object.keys(cfg.types).forEach(function(k){ shown[k] = true; });
+  var hideDone = false;
+
+  function shapeFor(m){
+    var g = sv("g", {}), c = cfg.types[m.type].c;
+    g.appendChild(sv("circle", { cx:0, cy:0, r:14, fill:"transparent", class:"hit" }));
+    g.appendChild(sv("circle", { cx:0, cy:0, r:15, class:"ring" }));
+    if (m.type === "shrine") {
+      g.appendChild(sv("path", { d:"M-9 -2 L0 -10 L9 -2 Z", fill:c }));
+      g.appendChild(sv("rect", { x:-6, y:-2, width:12, height:9, fill:"var(--paper)", stroke:c, "stroke-width":"1.8" }));
+    } else if (m.type === "boss") {
+      g.appendChild(sv("circle", { cx:0, cy:0, r:8, fill:c }));
+      g.appendChild(sv("circle", { cx:0, cy:0, r:11, fill:"none", stroke:c, "stroke-width":"1.2" }));
+      if (m.spirit) g.appendChild(sv("circle", { cx:8, cy:-8, r:3.6, fill:"var(--wisp)" }));
+    } else if (m.type === "warn") {
+      g.appendChild(sv("path", { d:"M0 -10 L10 8 L-10 8 Z", fill:c }));
+      var ex = sv("text", { x:0, y:5, "text-anchor":"middle", fill:"#fff", "font-size":"11", "font-weight":"900" }); ex.textContent = "!"; g.appendChild(ex);
+    } else if (m.type === "bell") {
+      g.appendChild(sv("path", { d:"M-7 6 C -7 -2 -5 -8 0 -8 C 5 -8 7 -2 7 6 Z", fill:c }));
+      g.appendChild(sv("rect", { x:-9, y:6, width:18, height:2.4, fill:c }));
+    } else if (m.type === "med") {
+      g.appendChild(sv("circle", { cx:0, cy:0, r:8, fill:"var(--paper)", stroke:c, "stroke-width":"2" }));
+      g.appendChild(sv("circle", { cx:0, cy:0, r:3.2, fill:c }));
+    } else if (m.type === "item") {
+      g.appendChild(sv("rect", { x:-6, y:-6, width:12, height:12, fill:c, transform:"rotate(45)" }));
+    } else if (m.type === "spirit") {
+      g.appendChild(sv("path", { d:"M0 -10 C 6 -3 8 3 0 9 C -8 3 -6 -3 0 -10 Z", fill:c }));
+    } else {
+      g.appendChild(sv("rect", { x:-6, y:-6, width:12, height:12, fill:"var(--paper)", stroke:c, "stroke-width":"2" }));
+    }
+    return g;
+  }
+
+  cfg.marks.forEach(function(m){
+    var g = sv("g", { class:"mk", transform:"translate(" + m.x + " " + m.y + ")", tabindex:"0", role:"button", "aria-label":cfg.types[m.type].n + "：" + m.n });
+    g.appendChild(shapeFor(m));
+    var lbl = sv("text", m.left ? { x:-13, y:4, class:"mlabel", "text-anchor":"end" } : { x:13, y:4, class:"mlabel" });
+    lbl.textContent = m.n.replace(/（.*）/, "");
+    g.appendChild(lbl);
+    g.addEventListener("click", function(){ selectPin(m.id); });
+    g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPin(m.id); } });
+    layer.appendChild(g); m._el = g;
+  });
+
+  function refresh(){
+    cfg.marks.forEach(function(m){
+      var vis = (shown[m.type] || (m.spirit && shown.spirit)) && !(hideDone && isDone(m.id));
+      m._el.style.display = vis ? "" : "none";
+      m._el.classList.toggle("donepin", isDone(m.id));
+    });
+  }
+  syncers.push(refresh);
+
+  Object.keys(cfg.types).forEach(function(k){
+    var b = el("button", { type:"button", "aria-pressed":"true" });
+    var sw = el("span", { cls:"sw" }); sw.style.background = cfg.types[k].c;
+    sw.style.borderRadius = (k === "boss" || k === "med") ? "50%" : "2px";
+    if (k === "item") sw.style.transform = "rotate(45deg) scale(.8)";
+    b.appendChild(sw); b.appendChild(document.createTextNode(cfg.types[k].n));
+    b.addEventListener("click", function(){ shown[k] = !shown[k]; b.setAttribute("aria-pressed", String(shown[k])); refresh(); });
+    fl.appendChild(b);
+  });
+
+  var hb = el("button", { type:"button", cls:"hide-done-btn", "aria-pressed":"false", text:"隐藏已完成" });
+  hb.addEventListener("click", function(){ hideDone = !hideDone; hb.setAttribute("aria-pressed", String(hideDone)); hb.textContent = hideDone ? "显示全部点位" : "隐藏已完成"; refresh(); });
+  fl.appendChild(hb);
+
+  var defHTML = side.innerHTML;
+  function selectPin(id){
+    var m = cfg.marks.filter(function(x){ return x.id === id; })[0];
+    cfg.marks.forEach(function(x){ x._el.classList.toggle("sel", x.id === id); });
+    side.innerHTML = "";
+    if (!m) { side.innerHTML = defHTML; return; }
+    var badge = el("span", { cls:"tag", text:cfg.types[m.type].n }); badge.style.color = cfg.types[m.type].c; badge.style.marginLeft = "0";
+    side.appendChild(badge);
+    side.appendChild(el("h4", { text:m.n }));
+    side.appendChild(el("div", { cls:"loc", text:m.a + (m.hidden ? " · 隐藏/回访" : "") }));
+    if (cfg.sideImg) {
+      var imgInfo = cfg.sideImg(m);
+      if (imgInfo) side.appendChild(pic(imgInfo[0], imgInfo[1], imgInfo[2], imgInfo[3], imgInfo[4] || null, imgInfo[5] || "", imgInfo[6] || null));
+    }
+    side.appendChild(el("p", { text:m.d }));
+    var lab = el("label", { style:"display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer;margin:8px 0 12px" });
+    lab.appendChild(check(m.id)); lab.appendChild(document.createTextNode("标记为已完成"));
+    side.appendChild(lab);
+    if (m.card) {
+      var go = el("button", { cls:"btn ghost sm", type:"button", text:"查看打法与配置 →" });
+      go.addEventListener("click", function(){
+        var c = document.getElementById("card-" + m.id);
+        if (c) { c.classList.remove("hidden-card"); var d = c.querySelector("details"); if (d) d.open = true; c.scrollIntoView({ behavior:"smooth", block:"start" }); }
+      });
+      side.appendChild(go);
+    }
+  }
+  var rb = document.getElementById(cfg.resetBtnId);
+  if (rb) rb.addEventListener("click", function(){ selectPin(null); });
+}
+
+
+/* High-res Chapter 1 official full-res scroll in hero (falls back to HD SVG art if offline) */
+var W = "https://patchwiki.biligame.com/images/wukong/";
+var heroArt = document.getElementById("homeHeroArt");
+heroArt.appendChild(pic(
+  W + "f/f5/rcizpb9ukxj912qjmv8z15z1bhhxyro.jpg",
+  "第一回章末原画长卷（点击查看大图）",
+  "B站悟空Wiki 原图",
+  "https://wiki.biligame.com/wukong/%E7%81%AB%E7%85%A7%E9%BB%91%E4%BA%91",
+  W + "f/f5/rcizpb9ukxj912qjmv8z15z1bhhxyro.jpg",
+  "",
+  hdSceneArt("天命人行记", "重走西游 · 六根重聚", "悟", "ember")
+));
+
+var chapters = [
+  { no:"第一回", ti:"火照黑云", pl:"黑风山", href:"ch1.html", key:"ch1" },
+  { no:"第二回", ti:"风起黄昏", pl:"黄风岭", href:"ch2.html", key:"ch2" },
+  { no:"第三回", ti:"夜生白露", pl:"小西天", href:"ch3.html", key:"ch3" },
+  { no:"第四回", ti:"曲度紫鸳", pl:"盘丝岭", href:"ch4.html", key:"ch4" },
+  { no:"第五回", ti:"日落红尘", pl:"火焰山", href:"ch5.html", key:"ch5" },
+  { no:"第六回", ti:"未竟",     pl:"花果山" }
+];
+var scrollEl = document.getElementById("scroll");
+chapters.forEach(function(c){
+  var p = el(c.href ? "a" : "div", { cls:"panel " + (c.href ? "ready" : "later"), href:c.href || undefined });
+  if (c.href) p.appendChild(el("span", { cls:"stamp", text:"已成卷" }));
+  else {
+    p.setAttribute("role", "button"); p.setAttribute("tabindex", "0");
+    p.addEventListener("click", function(){ toast(c.no + " " + c.ti + " · 正在编纂中"); });
+  }
+  p.appendChild(el("span", { cls:"vt no", text:c.no }));
+  p.appendChild(el("span", { cls:"vt ti", text:c.ti }));
+  p.appendChild(el("span", { cls:"vt pl", text:c.pl }));
+  var st = el("div", { cls:"st" });
+  if (c.key) {
+    st.appendChild(el("span", { id:"homeProg-" + c.key, text:"未开始 · 0%" }));
+    st.appendChild(el("span", { text:"入山 →" }));
+  } else {
+    st.appendChild(el("span", { text:"待续" }));
+  }
+  p.appendChild(st);
+  scrollEl.appendChild(p);
+});
+
+var endSteps = [
+  { id:"b-jinchi",   t:"第一回 · 金池长老", s:"隐·旧观音禅院（敲三钟 · 得辟火罩）", href:"ch1.html#s-hidden" },
+  { id:"b-fuban",    t:"第二回 · 蝜蝂",     s:"隐·斯哈哩国（黄袍员外线 · 得定风珠）", href:"ch2.html#c2-hidden" },
+  { id:"end-cuili",  t:"第三回 · 翠笠武师", s:"极乐谷瓜田（弥勒支线 · 得禁字法）", href:"ch3.html#c3-hidden" },
+  { id:"end-huiyue", t:"第四回 · 晦月魔君", s:"隐·紫云山（黑手道人线 · 得绣花针）", href:"ch4.html#c4-hidden" },
+  { id:"end-bishui", t:"第五回 · 璧水金睛兽", s:"隐·璧水洞（皓斧力士线）", href:"ch5.html#c5-hidden" },
+  { id:"end-mile",   t:"浮屠塔见弥勒，入「隐·梅山」战二郎神", s:"第三回小西天冲寒道一侧，取回「意」解锁真结局", goal:true, href:"ch3.html#c3-hidden" }
+];
+var tr = document.getElementById("endTrack");
+endSteps.forEach(function(step){
+  var li = el("li", { cls:step.goal ? "goal" : "" });
+  var lab = el("label"); lab.appendChild(check(step.id));
+  var sp = el("span"); sp.appendChild(document.createTextNode(step.t));
+  var sm = el("small"); sm.appendChild(document.createTextNode(step.s));
+  if (step.href) { sm.appendChild(document.createTextNode(" · ")); sm.appendChild(el("a", { href:step.href, text:"前往 →" })); }
+  sp.appendChild(sm); lab.appendChild(sp); li.appendChild(lab);
+  function upd(){ li.classList.toggle("done", isDone(step.id)); }
+  upd(); syncers.push(function(c){ if (c === step.id || c === "*") upd(); });
+  tr.appendChild(li);
+});
+
+syncers.push(function(){
+  var parts = [];
+  ["ch1","ch2","ch3","ch4","ch5"].forEach(function(k, i){
+    var ids = CHAPTER_IDS[k] || [];
+    var done = ids.filter(isDone).length;
+    var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+    var hp = document.getElementById("homeProg-" + k);
+    if (hp) hp.textContent = done ? ("已完成 " + done + "/" + ids.length + " · " + pct + "%") : "未开始 · 0%";
+    parts.push("第" + ["一","二","三","四","五"][i] + "回：" + done + "/" + ids.length);
+  });
+  var b = document.getElementById("homeSummaryBadge");
+  if (b) b.textContent = parts.join(" ｜ ");
+});
+
+syncAll("*");
+})();
+</script>
+</body>
+</html>

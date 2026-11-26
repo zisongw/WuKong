@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第二回 风起黄昏 · 天命人行记</title>
+<style>
+
+:root{
+  /* BWIKI Signature Obsidian Ink-Gold (Default Dark) */
+  --paper:#121316;
+  --paper-2:#1A1C21;
+  --paper-3:#23262D;
+  --card:#17191E;
+  --card-2:#1E2128;
+  --ink:#EBE4D4;
+  --ink-2:#BEB6A4;
+  --smoke:#8A8272;
+  --seal:#D44B3E;
+  --seal-soft:rgba(212,75,62,.15);
+  --seal-ink:#FFF7F0;
+  --patina:#6FB09D;
+  --patina-soft:rgba(111,176,157,.14);
+  --gold:#D4AF5A;
+  --gold-dim:#9B7B34;
+  --gold-soft:rgba(212,175,90,.13);
+  --wisp:#AA8ED8;
+  --line:rgba(212,175,90,.20);
+  --line-soft:rgba(235,228,212,.11);
+  --line-strong:rgba(212,175,90,.48);
+  --wash:rgba(235,228,212,.05);
+  --shadow:0 12px 34px rgba(0,0,0,.48);
+  --map-land:#202329;
+  --map-water:#283E42;
+  --map-hidden:rgba(212,75,62,.12);
+
+  --brush:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC",serif;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  /* Traditional Xuan-Paper (Light Mode) */
+  --paper:#E7E2D4;
+  --paper-2:#DCD6C4;
+  --paper-3:#CFC8B4;
+  --card:#F0ECE1;
+  --card-2:#E4DFD0;
+  --ink:#1C1B18;
+  --ink-2:#46433A;
+  --smoke:#756E60;
+  --seal:#A8261D;
+  --seal-soft:rgba(168,38,29,.10);
+  --seal-ink:#FCF7EF;
+  --patina:#356355;
+  --patina-soft:rgba(53,99,85,.12);
+  --gold:#8E6A20;
+  --gold-dim:#A38136;
+  --gold-soft:rgba(142,106,32,.12);
+  --wisp:#6A4E9A;
+  --line:rgba(142,106,32,.26);
+  --line-soft:rgba(28,27,24,.14);
+  --line-strong:rgba(142,106,32,.52);
+  --wash:rgba(28,27,24,.055);
+  --shadow:0 8px 24px rgba(28,27,24,.09);
+  --map-land:#D5CEBC;
+  --map-water:#A8BEB7;
+  --map-hidden:rgba(168,38,29,.08);
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 124px);
+  background:var(--paper);
+}
+body{
+  margin:0;
+  background:var(--paper);
+  background-image:
+    radial-gradient(ellipse at 14% 0%, var(--gold-soft), transparent 44%),
+    radial-gradient(ellipse at 86% 8%, var(--seal-soft), transparent 40%);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16.5px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+img,svg{max-width:100%}
+img{image-rendering:-webkit-optimize-contrast}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--seal)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.measure{max-width:44em}
+
+/* Wiki Sticky Header */
+.bar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:35;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:60px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  font-family:var(--brush);font-size:25px;letter-spacing:.06em;white-space:nowrap;
+}
+.brand small{
+  font-family:var(--serif);font-size:11.5px;color:var(--gold);
+  border:1px solid var(--line-strong);padding:1px 6px;border-radius:3px;letter-spacing:.1em;
+}
+.seal{
+  display:inline-grid;place-items:center;width:32px;height:32px;
+  background:var(--seal);color:var(--seal-ink);font-family:var(--brush);font-size:21px;line-height:1;
+  border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 2px 8px rgba(0,0,0,.35);
+  transform:rotate(-3deg);flex:none;
+}
+.crumbs{flex:1;min-width:180px;overflow-x:auto;display:flex;gap:5px;scrollbar-width:none;align-items:center}
+.crumbs::-webkit-scrollbar{display:none}
+.crumbs a{
+  white-space:nowrap;text-decoration:none;color:var(--ink-2);
+  padding:4px 12px;border-radius:4px;font-size:14.5px;border:1px solid transparent;
+  transition:all .16s;
+}
+.crumbs a:hover:not(.off){background:var(--wash);border-color:var(--line);color:var(--ink)}
+.crumbs a[aria-current="page"]{
+  background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700;
+}
+.crumbs a.off{color:var(--smoke);opacity:.65;cursor:pointer}
+.themeBtn{
+  border:1px solid var(--line-strong);background:var(--card);border-radius:4px;
+  padding:4px 12px;cursor:pointer;font-size:13.5px;white-space:nowrap;color:var(--gold);
+}
+.themeBtn:hover{background:var(--gold-soft)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--gold);background:var(--gold);color:#14120E;font-weight:700;
+  border-radius:4px;padding:7px 16px;cursor:pointer;font-size:14.5px;text-decoration:none;
+  transition:opacity .16s,transform .12s,background .16s;
+}
+.btn:hover{opacity:.9;color:#14120E}
+.btn:active{transform:translateY(1px)}
+.btn.seal-btn{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
+.btn.seal-btn:hover{color:var(--seal-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong);font-weight:400}
+.btn.ghost:hover{background:var(--wash);color:var(--gold)}
+.btn.sm{padding:4px 12px;font-size:13.5px}
+
+/* Wiki Ornate Frame */
+.wiki-box{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  box-shadow:var(--shadow);position:relative;
+}
+.wiki-box::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:6px;
+  background:
+    linear-gradient(var(--gold),var(--gold)) top left / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top left / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top right / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top right / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom left / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom left / 1.5px 14px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom right / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom right / 1.5px 14px no-repeat;
+  opacity:.72;
+}
+
+/* Home Hero & Handscroll */
+.home-hero{
+  margin:28px 0 22px;padding:34px 36px;overflow:hidden;
+  display:grid;grid-template-columns:1.25fr .95fr;gap:30px;align-items:center;
+}
+@media (max-width:860px){.home-hero{grid-template-columns:1fr;padding:24px 20px}}
+.home-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.22em;
+  color:var(--gold);margin-bottom:8px;
+}
+.home-kicker::before{content:"";width:20px;height:1px;background:var(--gold)}
+.home-hero h1{
+  font-family:var(--brush);font-weight:400;font-size:clamp(54px,8.5vw,104px);
+  line-height:1.02;margin:0;letter-spacing:.05em;
+}
+.home-hero p{margin:14px 0 18px;color:var(--ink-2);font-size:15.8px}
+.hero-art{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper-2)}
+.hero-art img{display:block;width:100%;height:auto}
+
+.scroll-hint{
+  color:var(--smoke);font-size:14px;margin:20px 0 10px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.handscroll{
+  display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;
+  border-top:3px double var(--line-strong);border-bottom:3px double var(--line-strong);
+  background:var(--paper-2);box-shadow:inset 0 10px 26px rgba(0,0,0,.18);
+}
+.panel{
+  flex:1 0 192px;min-height:420px;scroll-snap-align:start;
+  border-right:1px solid var(--line-soft);padding:26px 20px 58px;
+  display:flex;flex-direction:row-reverse;justify-content:space-between;gap:12px;
+  text-decoration:none;color:var(--ink);position:relative;transition:background .2s;
+  background-size:cover;background-position:center;
+}
+.panel:last-child{border-right:0}
+.panel .vt{writing-mode:vertical-rl;text-orientation:upright;position:relative;z-index:2}
+.panel .no{font-size:14.5px;color:var(--gold);letter-spacing:.3em;font-weight:700}
+.panel .ti{font-family:var(--brush);font-size:54px;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.panel .pl{font-size:15.5px;color:var(--ink-2);letter-spacing:.22em;align-self:flex-end}
+.panel .st{
+  position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
+  font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:7px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.panel.ready{cursor:pointer;background:linear-gradient(180deg, var(--gold-soft), transparent 58%)}
+.panel.ready:hover{background:linear-gradient(180deg, var(--seal-soft), var(--wash))}
+.panel.ready .stamp{
+  position:absolute;left:14px;top:18px;z-index:2;background:var(--seal);color:var(--seal-ink);
+  font-family:var(--brush);font-size:17px;padding:5px 6px;writing-mode:vertical-rl;border-radius:3px;
+}
+.panel.later .ti{color:var(--smoke);opacity:.65}
+.panel.later:hover{background:var(--wash)}
+
+.home-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:38px;padding:46px 0 34px}
+@media (max-width:860px){.home-grid{grid-template-columns:1fr;gap:30px}}
+
+h2.sec{
+  font-size:24px;font-weight:900;margin:0 0 6px;letter-spacing:.06em;
+  display:flex;align-items:center;gap:10px;
+}
+h2.sec::before{content:"";width:4px;height:20px;background:var(--gold);border-radius:2px}
+.sub{color:var(--ink-2);margin:0 0 18px;font-size:15px}
+
+.roots{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);
+}
+@media (max-width:560px){.roots{grid-template-columns:repeat(2,1fr)}}
+.roots div{padding:15px 14px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.roots div:nth-child(3n){border-right:0}
+.roots div:nth-last-child(-n+3){border-bottom:0}
+.roots b{display:block;font-family:var(--brush);font-weight:400;font-size:30px;line-height:1.18}
+.roots .active-root b{color:var(--gold)}
+.roots span{font-size:13.5px;color:var(--ink-2)}
+
+.track{margin:0;padding:4px 0 0;border-left:2px solid var(--gold);margin-left:8px}
+.track li{list-style:none;position:relative;padding:2px 0 13px 20px}
+.track li::before{
+  content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;
+  border-radius:50%;background:var(--paper);border:2px solid var(--gold);
+}
+.track li.goal::before{
+  left:-7px;width:12px;height:12px;border-radius:1px;background:var(--seal);
+  border-color:var(--seal);transform:rotate(45deg);
+}
+.track label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.track input{margin-top:6px;accent-color:var(--seal);width:16px;height:16px;flex:none}
+.track small{display:block;color:var(--smoke);font-size:13.5px;line-height:1.55}
+.track li.done > label > span{color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+
+.facts{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:6px;background:var(--card);
+  margin:10px 0 42px;overflow:hidden;
+}
+@media (max-width:700px){.facts{grid-template-columns:repeat(2,1fr)}}
+.facts div{padding:18px 16px;border-right:1px solid var(--line-soft)}
+.facts div:last-child{border-right:0}
+.facts b{font-family:var(--brush);font-weight:400;font-size:38px;color:var(--gold);display:block;line-height:1.1}
+.facts span{color:var(--ink-2);font-size:14px}
+
+/* Chapter Wiki Banner & Infobox */
+.ch-banner{
+  margin:22px 0 18px;padding:28px 30px;
+  display:grid;grid-template-columns:auto 1fr 290px;gap:28px;align-items:start;
+}
+@media (max-width:960px){.ch-banner{grid-template-columns:auto 1fr}}
+@media (max-width:700px){.ch-banner{grid-template-columns:1fr;padding:20px 18px}}
+.ch-title{
+  writing-mode:vertical-rl;text-orientation:upright;font-family:var(--brush);
+  font-size:clamp(68px,9vw,122px);line-height:1;margin:0;font-weight:400;
+  padding:6px 12px 6px 4px;border-right:2px solid var(--line);
+}
+@media (max-width:700px){
+  .ch-title{writing-mode:horizontal-tb;font-size:58px;border-right:0;border-bottom:2px solid var(--line);padding:0 0 10px}
+}
+.ch-title .fire{color:var(--seal)}
+.ch-title .sand{color:#E0AE56}
+.ch-title .frost{color:#88C9DF}
+:root[data-theme="light"] .ch-title .sand{color:#9C6818}
+:root[data-theme="light"] .ch-title .frost{color:#2E6478}
+
+.ch-meta .kicker{
+  display:inline-block;font-size:13px;color:var(--gold);letter-spacing:.24em;
+  border:1px solid var(--line-strong);padding:1px 10px;border-radius:3px;margin-bottom:8px;
+}
+.ch-meta h2{font-size:30px;margin:2px 0 12px;font-weight:900;letter-spacing:.05em}
+.ch-meta p{margin:0 0 11px;color:var(--ink-2);font-size:15.5px}
+.icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.icons span{
+  display:inline-flex;align-items:center;gap:7px;font-size:13.5px;
+  border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 4px;background:var(--paper-2);
+}
+.icons img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:var(--paper-3)}
+
+/* Wiki Infobox */
+.infobox{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:14px;
+}
+@media (max-width:960px){.infobox{grid-column:1 / -1}}
+.infobox .ib-head{
+  background:var(--gold-soft);border-bottom:1px solid var(--line);
+  padding:8px 12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-align:center;
+}
+.infobox .ib-img{aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper-3)}
+.infobox .ib-img img{width:100%;height:100%;object-fit:cover;display:block}
+.infobox dl{display:grid;grid-template-columns:76px 1fr;margin:0}
+.infobox dt{padding:6px 10px;color:var(--smoke);border-bottom:1px solid var(--line-soft);background:var(--wash)}
+.infobox dd{padding:6px 10px;margin:0;color:var(--ink);border-bottom:1px solid var(--line-soft);font-weight:600}
+.infobox dt:last-of-type,.infobox dd:last-of-type{border-bottom:0}
+
+/* Sticky Sub-nav */
+.sectnav{
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:25;
+  background:color-mix(in srgb, var(--paper) 95%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.sectnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:7px 22px;align-items:center}
+.sectnav .wrap::-webkit-scrollbar{display:none}
+.sectnav button{
+  border:0;background:transparent;white-space:nowrap;padding:5px 12px;
+  border-radius:4px;cursor:pointer;font-size:14.5px;color:var(--ink-2);
+}
+.sectnav button:hover{background:var(--wash);color:var(--ink)}
+.sectnav button.cur{color:var(--gold);font-weight:700;box-shadow:inset 0 -2px 0 var(--gold)}
+.prog{
+  margin-left:auto;white-space:nowrap;font-size:13px;color:var(--gold);font-weight:700;
+  padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+}
+
+/* Section Headings */
+section.blk{padding:46px 0 8px;scroll-margin-top:130px}
+section.blk > .wrap > h3{
+  font-size:25px;font-weight:900;margin:0 0 6px;letter-spacing:.05em;
+  display:flex;align-items:baseline;gap:10px;
+  border-bottom:1px solid var(--line);padding-bottom:10px;
+}
+section.blk > .wrap > h3 .idx{font-family:var(--brush);font-weight:400;color:var(--seal);font-size:32px}
+.lede{color:var(--ink-2);margin:10px 0 20px;max-width:48em;font-size:15.5px}
+.grp{
+  font-size:18px;font-weight:900;color:var(--gold);margin:26px 0 12px;
+  padding-left:10px;border-left:3px solid var(--gold);
+}
+
+/* Story Tabs */
+.spoil{
+  border:1px solid var(--line);background:var(--card);padding:11px 16px;border-radius:6px;
+  display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;
+}
+.spoil span{font-size:14.5px;color:var(--ink-2)}
+.story{display:none}
+.story.open{display:block}
+.story-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.story-tabs button{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:5px 15px;border-radius:4px;cursor:pointer;font-size:14.5px;
+}
+.story-tabs button[aria-selected="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.story-pane{display:none}
+.story-pane.on{display:block}
+.story-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-bottom:16px}
+.story h4{font-size:19px;margin:0 0 10px;color:var(--gold)}
+.story p{margin:0 0 12px}
+.story p:last-child{margin-bottom:0}
+.pull{
+  font-family:var(--brush);font-size:clamp(24px,3.4vw,34px);line-height:1.4;
+  margin:14px 0 18px;padding:12px 18px;border-left:4px solid var(--seal);
+  background:var(--seal-soft);border-radius:0 6px 6px 0;
+}
+.pull small{display:block;font-family:var(--serif);font-size:13.5px;color:var(--smoke);margin-top:4px}
+
+/* Lore Cast Cards */
+.lore-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.lore-item{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:14px;display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:start;
+}
+.lore-item .fig{aspect-ratio:3/4;background:var(--paper-2)}
+.lore-item .fig img{object-fit:contain}
+.lore-item .fig figcaption{display:none}
+.lore-item h5{margin:0 0 4px;font-size:17.5px}
+.lore-item .role{
+  display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--line-strong);
+  padding:0 6px;border-radius:3px;margin-bottom:6px;
+}
+.lore-item p{margin:0;font-size:14.2px;line-height:1.7;color:var(--ink-2)}
+
+/* Warning Banner */
+.warn-banner{
+  background:var(--seal-soft);border:1px solid var(--seal);border-left:4px solid var(--seal);
+  border-radius:5px;padding:10px 14px;margin:8px 0 10px;font-size:14.5px;
+}
+.warn-banner b{color:var(--seal)}
+
+/* Route */
+.route{counter-reset:step;margin:0;padding:0;list-style:none;border-left:2px solid var(--line-strong);margin-left:14px}
+.route > li{position:relative;padding:0 0 28px 30px}
+.route > li::before{
+  counter-increment:step;content:counter(step);position:absolute;left:-15px;top:0;
+  width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--gold);
+  color:var(--gold);display:grid;place-items:center;font-size:13.5px;font-weight:700;
+}
+.route h5{margin:0 0 8px;font-size:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.route h5 small{font-weight:400;color:var(--smoke);font-size:13.5px}
+.todo{list-style:none;margin:8px 0 0;padding:0}
+.todo li{padding:3px 0}
+.todo label{display:flex;gap:9px;cursor:pointer;align-items:flex-start}
+.todo input{margin-top:7px;accent-color:var(--seal);width:15px;height:15px;flex:none}
+.todo li.done span{color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+.tag{
+  display:inline-block;font-size:11.5px;line-height:1.55;padding:0 6px;
+  border-radius:3px;margin-left:6px;vertical-align:1px;border:1px solid currentColor;
+}
+.tag.t-boss{color:var(--seal)}
+.tag.t-item{color:var(--gold)}
+.tag.t-med{color:var(--ink-2)}
+.tag.t-spirit{color:var(--wisp)}
+.tag.t-side{color:var(--patina)}
+.tag.t-warn{background:var(--seal);color:var(--seal-ink);border-color:var(--seal);font-weight:700}
+
+/* High-Quality Embedded Figures & Gallery Strips */
+.fig{
+  margin:0;position:relative;background:var(--paper-3);border:1px solid var(--line-soft);
+  border-radius:5px;overflow:hidden;cursor:zoom-in;
+}
+.fig img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.fig:hover img{transform:scale(1.02)}
+.fig figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 9px 6px;
+  font-size:12.5px;line-height:1.45;color:#F4EFE4;
+  background:linear-gradient(transparent,rgba(8,8,10,.86));
+}
+.fig figcaption small{opacity:.78;margin-left:5px}
+.fig.broken{cursor:default;display:grid;place-items:center;min-height:92px;border:1px dashed var(--line);background:var(--wash)}
+.fig.broken .fb{font-size:13px;color:var(--smoke);padding:10px;text-align:center}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0 8px;max-width:880px}
+.strip .fig{aspect-ratio:16/9}
+.wide{max-width:960px;margin:18px 0 0}
+.wide .fig{aspect-ratio:auto}
+.wide .fig img{height:auto}
+
+/* Interactive Map */
+.maptabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.maptabs button{border:1px solid var(--line-strong);background:var(--card);padding:5px 15px;border-radius:4px;cursor:pointer;font-size:14.5px}
+.maptabs button[aria-selected="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.artmap{display:none;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:12px}
+.artmap.on{display:block}
+.artmap .fig{aspect-ratio:auto}
+.artmap .fig img{height:auto}
+.mapbox{
+  display:grid;grid-template-columns:minmax(0,1fr) 330px;
+  border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;
+  background:var(--paper-2);box-shadow:var(--shadow);
+}
+@media (max-width:940px){.mapbox{grid-template-columns:1fr}}
+.mapbox.off{display:none}
+.mapstage{position:relative;overflow:auto;border-right:1px solid var(--line)}
+@media (max-width:940px){.mapstage{border-right:0;border-bottom:1px solid var(--line)}}
+.mapstage svg{display:block;width:100%;min-width:660px;height:auto}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card);align-items:center}
+.filters button{
+  border:1px solid var(--line-soft);background:var(--paper-2);border-radius:999px;
+  padding:3px 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+}
+.filters button[aria-pressed="false"]{opacity:.42}
+.filters .hide-done-btn{margin-left:auto;border-color:var(--patina);color:var(--patina)}
+.filters .hide-done-btn[aria-pressed="true"]{background:var(--patina);color:#111;font-weight:700;opacity:1}
+.filters .sw{width:10px;height:10px;display:inline-block}
+.side{padding:16px 18px;min-height:300px;background:var(--card)}
+.side h4{margin:6px 0 2px;font-size:21px}
+.side .loc{color:var(--smoke);font-size:13.5px;margin:0 0 10px}
+.side .fig{aspect-ratio:16/10;margin:6px 0 12px}
+.side .fig.tall{aspect-ratio:3/4;max-width:170px}
+.side .fig.tall img{object-fit:contain}
+.side p{margin:0 0 10px;font-size:14.8px;line-height:1.75}
+.side .empty{color:var(--ink-2);font-size:14.5px}
+.side .legend{margin-top:14px;font-size:13px;color:var(--smoke);line-height:1.7;border-top:1px dashed var(--line);padding-top:10px}
+.map-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.mk{cursor:pointer;transition:opacity .2s}
+svg.map-svg > path,svg.map-svg > rect,svg.map-svg > text{pointer-events:none}
+.mk .hit{pointer-events:all}
+.mk.sel .ring{stroke:var(--gold);stroke-width:2.6;opacity:1}
+.mk .ring{fill:none;opacity:0}
+.mk.donepin{opacity:.38}
+.mlabel{font-family:var(--serif);font-size:13.5px;fill:var(--ink-2);font-weight:600;pointer-events:none}
+.alabel{font-family:var(--brush);fill:var(--ink);pointer-events:none}
+.routeline,.bellline,.drumline{
+  fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:8 6;animation:dashflow 22s linear infinite;
+}
+.routeline{stroke:var(--seal)}
+.bellline{stroke:var(--patina)}
+.drumline{stroke:var(--wisp)}
+@keyframes dashflow{to{stroke-dashoffset:-280}}
+
+/* Bosses (BWIKI Compendium Cards) */
+.boss-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:4px 13px;font-size:13.5px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.boss-bar .right{margin-left:auto}
+.bosses{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:16px}
+@media (max-width:560px){.bosses{grid-template-columns:1fr}}
+.boss{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:18px 20px;box-shadow:var(--shadow);scroll-margin-top:130px;
+}
+.boss.hidden-card{display:none}
+.boss .portrait{float:right;width:104px;height:138px;margin:0 0 10px 14px;background:var(--paper-2)}
+.boss .portrait img{object-fit:contain}
+.boss .portrait figcaption{display:none}
+.boss .shot{clear:both;aspect-ratio:16/9;margin-top:12px}
+.boss header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.boss h4{margin:0;font-size:22px;font-weight:900}
+.tier{font-size:12px;color:var(--ink-2);border:1px solid var(--line-soft);padding:1px 7px;border-radius:3px}
+.tier.king{color:var(--seal);border-color:var(--seal);background:var(--seal-soft);font-weight:700}
+.diff{font-size:12.5px;color:var(--smoke)}
+.diff i{font-style:normal;color:var(--gold)}
+.boss dl{display:grid;grid-template-columns:52px 1fr;gap:3px 10px;margin:8px 0;font-size:14.5px;line-height:1.68}
+.boss dt{color:var(--smoke)}
+.boss dd{margin:0}
+.boss .note{clear:both;font-size:14px;background:var(--seal-soft);border-left:3px solid var(--seal);padding:7px 11px;margin:10px 0;border-radius:0 4px 4px 0}
+.boss details{clear:both;margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.boss summary{cursor:pointer;font-weight:700;font-size:14.8px;color:var(--gold)}
+.boss ol{margin:8px 0 10px;padding-left:1.35em;font-size:14.5px;line-height:1.78}
+.build{display:grid;grid-template-columns:74px 1fr;gap:3px 10px;font-size:14px;background:var(--paper-2);padding:10px 12px;border-radius:4px;border:1px solid var(--line-soft)}
+.build dt{color:var(--patina);font-weight:700}
+.build dd{margin:0}
+
+/* Tables */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line-soft);line-height:1.7}
+thead th{background:var(--paper-2);font-size:13.5px;color:var(--gold);font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--wash)}
+td.ck{width:46px;text-align:center}
+td.ck input{accent-color:var(--seal);width:16px;height:16px;cursor:pointer}
+tbody tr.done td:not(.ck){color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+
+/* Gourd Ladder, Simulators & Trackers */
+.ladder{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);margin:12px 0}
+.rung{flex:1 0 120px;padding:12px;border-right:1px solid var(--line-soft);position:relative}
+.rung:last-child{border-right:0}
+.rung img{width:48px;height:48px;object-fit:contain;display:block;margin-bottom:6px}
+.rung b{display:block;font-size:15px}
+.rung span{font-size:12.5px;color:var(--smoke)}
+.rung .sips{display:flex;gap:3px;margin:5px 0;flex-wrap:wrap}
+.rung .sips i{width:8px;height:13px;border-radius:4px;background:var(--gold);display:block}
+.rung.now{background:var(--gold-soft)}
+.calc{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:12px 0 18px;
+}
+.calc input{width:70px;padding:3px 8px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper-2);color:var(--ink);font:inherit}
+.calc output{font-weight:700;color:var(--gold)}
+
+.gw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:16px}
+.gw-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}
+.gw-card img{width:72px;height:72px;border-radius:6px;border:1px solid var(--line-soft);object-fit:cover}
+.gw-card h5{margin:0 0 6px;font-size:16.5px;color:var(--gold)}
+.gw-card p{margin:0 0 5px;font-size:14px;color:var(--ink-2);line-height:1.68}
+
+.elixir-sim{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.sim-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.sim-head input{width:68px;padding:3px 8px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper-2);color:var(--ink);font:inherit}
+.sim-stat{font-weight:700;color:var(--gold)}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.sim-item{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:5px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sim-item b{display:block;font-size:14.5px}
+.sim-item small{font-size:12px;color:var(--smoke)}
+.sim-ctrl{display:inline-flex;align-items:center;gap:6px}
+.sim-ctrl button{width:26px;height:26px;border-radius:4px;border:1px solid var(--line-strong);background:var(--card);cursor:pointer;font-weight:700}
+.sim-ctrl span{min-width:22px;text-align:center;font-weight:700;color:var(--gold)}
+.sim-summary{font-size:14px;color:var(--ink-2);padding-top:10px;border-top:1px dashed var(--line)}
+
+.tracker-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:13px 16px;margin:12px 0 14px;border-radius:6px;background:var(--card);border:1px solid var(--line-strong);
+}
+.tracker-bar.red{border-color:var(--seal);background:var(--seal-soft)}
+.tracker-bar.jade{border-color:var(--patina);background:var(--patina-soft)}
+.dot-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dot-pill{
+  min-width:26px;height:26px;padding:0 7px;border-radius:999px;
+  border:1.5px solid var(--line-strong);background:var(--paper-2);
+  display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;
+}
+.dot-pill.lit-gold{background:var(--gold);border-color:var(--gold);color:#14120E}
+.dot-pill.lit-red{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
+.dot-pill.lit-jade{background:var(--patina);border-color:var(--patina);color:#111}
+
+.village-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 20px}
+.village-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:15px}
+.village-card h5{margin:0 0 6px;font-size:17.5px;display:flex;align-items:center;gap:8px;color:var(--gold)}
+.village-card .vtag{font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line-strong);color:var(--gold)}
+.village-card p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.7}
+
+/* Meditation */
+.med{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.med > div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.med .glyph{
+  float:right;width:42px;height:42px;border-radius:50%;background:var(--gold-soft);
+  border:1px solid var(--gold);color:var(--gold);font-family:var(--brush);font-size:25px;display:grid;place-items:center;
+}
+.med h5{margin:0 0 6px;font-size:18px}
+.med p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.med .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.med .pair .fig{aspect-ratio:16/10}
+.med .single .fig{aspect-ratio:16/9;margin:8px 0 10px}
+
+/* Chain & Pager */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+@media (max-width:780px){.chain{grid-template-columns:repeat(2,1fr)}}
+.chain > div{background:var(--card);border:1px solid var(--line-soft);border-radius:6px;padding:12px}
+.chain > div.here{border:2px solid var(--gold);background:var(--gold-soft)}
+.chain .n{display:block;font-size:12px;color:var(--gold);font-weight:700}
+.chain b{display:block;font-size:17px;margin:2px 0}
+.chain span{font-size:13px;color:var(--ink-2)}
+
+.ch-pager{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:12px;margin:38px 0 10px;padding-top:20px;border-top:1px solid var(--line);
+}
+.src{margin:10px 0 32px;padding-left:1.35em;color:var(--ink-2);font-size:14px;line-height:1.85}
+
+/* Footer, Lightbox, Toast, Modal */
+footer{margin-top:40px;border-top:1px solid var(--line);background:var(--paper-2);padding:20px 0 28px;font-size:13.5px;color:var(--smoke)}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-tools{display:flex;gap:8px;flex-wrap:wrap}
+
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,7,9,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb img{max-width:min(1440px,95vw);max-height:80vh;object-fit:contain;border-radius:4px;box-shadow:0 14px 44px rgba(0,0,0,.7)}
+.lb p{color:#EBE4D4;font-size:14px;margin:12px 0 0;text-align:center}
+.lb p a{color:#E8C46A}
+.lb button{position:fixed;top:16px;right:20px;background:var(--seal);color:#fff;border:0;border-radius:4px;padding:5px 14px;cursor:pointer;font-size:14px}
+
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(14px);
+  background:var(--gold);color:#14120E;font-weight:700;padding:7px 18px;border-radius:999px;
+  font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.modal-bg{position:fixed;inset:0;z-index:95;background:rgba(6,7,9,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.on{display:flex}
+.modal{background:var(--card);border:1px solid var(--line-strong);border-radius:8px;max-width:520px;width:100%;padding:22px;box-shadow:var(--shadow)}
+.modal h4{margin:0 0 8px;font-size:20px;color:var(--gold)}
+.modal p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+.modal textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);color:var(--ink);font-family:monospace;font-size:12.5px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+
+
+/* Official Journeyer's Chart Interactive Map Mode */
+.map-viewport{position:relative;background:var(--paper-2)}
+.map-scroll-wrap,.map-schem-wrap{display:none}
+.map-scroll-wrap.on,.map-schem-wrap.on{display:block}
+.map-scroll-wrap{overflow:auto;max-height:660px;cursor:grab;background:#16130F}
+.map-scroll-wrap.dragging{cursor:grabbing;user-select:none}
+.map-scroll-canvas{position:relative;width:100%;min-width:680px;aspect-ratio:1000/580;transition:width .18s ease}
+.map-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none}
+.map-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;min-width:0 !important}
+.map-overlay .mk{filter:drop-shadow(0 1.5px 3px rgba(0,0,0,.88))}
+.map-overlay .mlabel{
+  fill:#FAF3E3;font-size:13px;font-weight:700;
+  paint-order:stroke fill;stroke:rgba(14,11,9,.92);stroke-width:4.2px;stroke-linejoin:round;
+}
+.map-overlay .alabel{
+  fill:#F5DFB0;paint-order:stroke fill;stroke:rgba(16,11,8,.88);stroke-width:4px;stroke-linejoin:round;
+}
+.map-overlay .routeline,.map-overlay .bellline,.map-overlay .drumline{
+  stroke-width:3.4;filter:drop-shadow(0 1px 3px rgba(0,0,0,.85));
+}
+.map-zoom-bar{
+  position:absolute;right:12px;bottom:12px;z-index:8;
+  display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;
+  background:rgba(18,19,22,.86);border:1px solid var(--line-strong);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#EBE4D4;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.map-zoom-bar.off{display:none}
+.map-zoom-bar button{
+  border:1px solid rgba(212,175,90,.32);background:rgba(255,255,255,.06);
+  color:#F2E8D0;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:12.5px;line-height:1.5;
+  font-family:var(--body-font);
+}
+.map-zoom-bar button:hover{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.map-zoom-bar span{min-width:40px;text-align:center;color:var(--gold);font-weight:700}
+
+/* Custom Uploaded Calligraphy Fonts (Headings Only) + System KaiTi (Body & UI) */
+@font-face{
+  font-family:"XiaXingKai";
+  src:local("演示夏行楷"), local("Slidexiaxing Regular"),
+      url("./fonts/XiaXingKai.woff2") format("woff2"),
+      url("./演示夏行楷.ttf") format("truetype"),
+      url("./fonts/演示夏行楷.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"ChunFengKai";
+  src:local("演示春风楷"), local("Slidechunfeng Regular"),
+      url("./fonts/ChunFengKai.woff2") format("woff2"),
+      url("./演示春风楷.ttf") format("truetype"),
+      url("./fonts/演示春风楷.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --brush:"XiaXingKai","演示夏行楷","Slidexiaxing Regular","KaiTi","STKaiti","Kaiti SC","楷体","华文楷体",serif;
+  --med:"ChunFengKai","演示春风楷","Slidechunfeng Regular","KaiTi","STKaiti","Kaiti SC","楷体","华文楷体",serif;
+  --body-font:"KaiTi","STKaiti","Kaiti SC","楷体","华文楷体","BiauKai","DFKai-SB","KaiTi_GB2312",serif;
+  --serif:var(--body-font);
+}
+/* 1. Large Display Headings -> XiaXingKai (演示夏行楷) */
+.home-hero h1,.ch-title,.panel .ti,.brand,.seal,.roots b,.facts b,
+section.blk > .wrap > h3 .idx,.pull,.alabel,.med .glyph,.panel.ready .stamp{
+  font-family:var(--brush);
+  font-weight:400;
+}
+/* Keep "天命人行记" strictly on a single line */
+.home-hero{
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+}
+.home-hero h1{
+  font-size:clamp(34px,5.2vw,76px);
+  line-height:1.12;
+  margin:4px 0 22px;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+/* 2. Medium Headings & Subheadings ONLY -> ChunFengKai (演示春风楷) */
+h2.sec,.ch-meta h2,section.blk > .wrap > h3,.grp,.story h4,.route h5,
+.boss h4,.side h4,.lore-item h5,.gw-card h5,.village-card h5,.med h5,
+.chain b,.infobox .ib-head,.modal h4{
+  font-family:var(--med);
+  font-weight:400;
+  letter-spacing:.04em;
+}
+/* 3. Body Text, Navigation, Buttons, Captions & Tables -> System KaiTi (系统楷体) */
+body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
+.brand small,.pull small,.route h5 small,.mlabel,.crumbs a,.sectnav button,
+.story-tabs button,.maptabs button,.btn,.themeBtn,.panel .no,.panel .pl{
+  font-family:var(--body-font);
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="seal">悟</span>天命人行记 <small>WIKI</small></a>
+    <nav class="crumbs" aria-label="章回导航">
+      <a href="index.html">总目</a>
+      <a href="ch1.html">第一回 · 火照黑云</a>
+      <a href="ch2.html" aria-current="page">第二回 · 风起黄昏</a>
+      <a href="ch3.html">第三回 · 夜生白露</a>
+      <a href="ch4.html">第四回 · 曲度紫鸳</a>
+      <a href="ch5.html">第五回 · 日落红尘</a>
+      <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
+    </nav>
+    <button class="themeBtn" id="themeBtn" type="button" aria-label="切换墨金暗调与宣纸昼览">墨金Wiki · 切宣纸</button>
+  </div>
+</header>
+
+
+
+<main aria-label="第二回 风起黄昏">
+  <div class="wrap">
+    <section class="ch-banner wiki-box">
+      <h1 class="ch-title"><span class="sand">风起</span>黄昏</h1>
+      <div class="ch-meta">
+        <div class="kicker">第二回 · 黄风岭</div>
+        <h2>黄风岭</h2>
+        <p>黄沙漫卷八百里，无头僧人怀抱三弦、在黄土高坡唱起苍凉的陕北说书。百年前的黄金佛国「斯哈哩国」早已化作焦沙荒漠，卧虎寺血池腥风未息，黄风大圣手握第二件根器「耳听怒」据山为王。</p>
+        <p>本回开放「戌狗炼丹」与「身外身法」，并交织黄金古国定风珠、拨浪鼓疯虎枯井、六颗佛目珠石敢当与四渎龙神四条高能支线。</p>
+        <div class="icons" id="ch2HeroIcons"></div>
+      </div>
+      <aside class="infobox">
+        <div class="ib-head">章回档案 · 第二回</div>
+        <div class="ib-img" id="ch2InfoboxImg"></div>
+        <dl>
+          <dt>根器</dt><dd>耳听怒</dd>
+          <dt>终章妖王</dt><dd>黄风大圣</dd>
+          <dt>关键法术</dt><dd>身外身法 · 铜头铁臂</dd>
+          <dt>变身法宝</dt><dd>碧尘 · 定风珠（隐藏）</dd>
+          <dt>收集要数</dt><dd>打坐 6 ｜ 佛目珠 6 ｜ 香藤 2 ｜ 炼丹</dd>
+          <dt>隐藏关卡</dt><dd>隐·斯哈哩国（蝜蝂）</dd>
+        </dl>
+      </aside>
+    </section>
+  </div>
+
+  <nav class="sectnav" aria-label="第二回目录">
+    <div class="wrap" id="sectnav2">
+      <button data-go="c2-story">壹 剧情解析</button>
+      <button data-go="c2-route">贰 推荐路线</button>
+      <button data-go="c2-map">叁 互动地图</button>
+      <button data-go="c2-boss">肆 人物与Boss</button>
+      <button data-go="c2-loot">伍 收集与佛目珠</button>
+      <button data-go="c2-gourd">陆 葫芦酒与炼丹</button>
+      <button data-go="c2-med">柒 打坐处</button>
+      <button data-go="c2-hidden">捌 隐藏与真结局</button>
+      <span class="prog" id="ch2prog"></span>
+    </div>
+  </nav>
+
+  <section class="blk" id="c2-story">
+    <div class="wrap">
+      <h3><span class="idx">壹</span>剧情解析</h3>
+      <p class="lede">拆解斯哈哩国由盛转灭的百年因果、章末定格动画《屁》的冷峻讽喻、黄风岭虎沙石三家众生相与陕北说书美学。</p>
+      <div class="spoil">
+        <span>含第二回主线、隐·斯哈哩国真相、虎家父子悲剧与动画《屁》剧透，可按需折叠。</span>
+        <button class="btn sm" type="button" id="spoilBtn2" aria-expanded="true" aria-controls="storyBody2">收起剧透</button>
+      </div>
+      <div class="story open" id="storyBody2">
+        <div class="story-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-stab2="c2-t1">因果全貌</button>
+          <button type="button" role="tab" aria-selected="false" data-stab2="c2-t2">动画《屁》解析</button>
+          <button type="button" role="tab" aria-selected="false" data-stab2="c2-t3">黄风岭众生相</button>
+          <button type="button" role="tab" aria-selected="false" data-stab2="c2-t4">原著与陕北美学</button>
+        </div>
+        <div class="story-pane on" id="c2-t1">
+          <div class="story-card measure">
+            <h4>黄金佛国之陨：蝜蝂肆虐、灭佛令与鼠国天罚</h4>
+            <p>数百年前，黄风大圣携老虎先锋助西域黄金之国「斯哈哩国」击退巨虫「蝜蝂」，受赐镇国异宝「定风珠」。然国王自此敬鼠轻佛、颁布灭佛令，引来灵吉菩萨天罚，漫天黄沙将举国化为鼠妖。</p>
+          </div>
+          <div class="story-card measure">
+            <h4>斩佛首与「耳听怒」：冷酷的清理门户</h4>
+            <p>围剿花果山后，黄风大圣分得根器「耳听怒」，反被其不屈怒火唤醒怨愤，竟趁隙斩下灵吉菩萨佛头逃回黄风岭。失首的灵吉化作无头僧人怀抱三弦唱起陕北说书，一路授天命人「身外身法」，借天命人之手诛杀旧仆、夺回佛头。</p>
+          </div>
+        </div>
+        <div class="story-pane" id="c2-t2">
+          <div class="story-card measure">
+            <blockquote class="pull">“既见未来，为何不拜？”<small>—— 第二回章末定格动画《屁》 · 念起即罪的权势寓言</small></blockquote>
+            <p>落魄书生寒夜救下冻僵小狐狸，梦中享尽荣华却忽见狐妻噬子噬己；惊醒后望着安静取暖的小狐狸，书生认定噩梦即是注定灾祸，先下手为强将无辜小狐剥皮杀害——精准影射天庭与灵山仅因恐惧假想敌便围剿归隐的大圣。</p>
+            <div class="wide" id="ch2ScrollImg"></div>
+          </div>
+        </div>
+        <div class="story-pane" id="c2-t3"><div class="lore-grid" id="c2LoreCast"></div></div>
+        <div class="story-pane" id="c2-t4">
+          <div class="story-card measure">
+            <h4>《西游记》原著对照与陕北非遗美学</h4>
+            <p>主线取材自原著第二十、二十一回黄风怪与灵吉菩萨，并巧将第八十四回「灭法国」嫁接进斯哈哩国灭佛令。国家级非遗陕北说书配以山西/陕北黄土佛窟悬塑，将佛门六根「耳听怒」演绎得苍凉深沉。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="c2-route">
+    <div class="wrap">
+      <h3><span class="idx">贰</span>推荐流程路线（8 阶段防遗漏顺序）</h3>
+      <p class="lede">按顺序一次收齐沙二郎精魄、飞龙鳞片、6 颗佛目珠、虎舍利、五鬼葫芦、定风珠与全部 6 处打坐点。</p>
+      <ol class="route" id="c2RouteList"></ol>
+    </div>
+  </section>
+
+  <section class="blk" id="c2-map">
+    <div class="wrap">
+      <h3><span class="idx">叁</span>互动地图（黄风岭全境）</h3>
+      <p class="lede">默认展示官方行旅图卷《平沙落日图》互动标注版（自动同步 B 站 Wiki 官方高清行旅图，支持缩放与纯原画查看），也可一键切换至「水墨示意图」。3D 实景可搭配<a href="https://www.ali213.net/zt/blackmythwukong/map/" target="_blank" rel="noopener">游侠网地图助手 ↗</a>。</p>
+      <div class="maptabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-c2mapmode="scroll">官方行旅图卷（互动标注）</button>
+        <button type="button" role="tab" aria-selected="false" data-c2mapmode="schem">水墨示意图</button>
+      </div>
+      <div class="mapbox" id="c2Mapbox">
+        <div class="mapstage">
+          <div class="filters" id="c2Filters"></div>
+          <div class="map-viewport">
+            <div class="map-scroll-wrap on" id="c2ScrollWrap">
+              <div class="map-scroll-canvas" id="c2ScrollCanvas">
+                <img class="map-bg-img" id="c2BgImg" alt="第二回官方行旅图《平沙落日图》" referrerpolicy="no-referrer">
+                <svg id="c2ScrollSvg" class="map-svg map-overlay" viewBox="0 0 1000 580" role="group" aria-label="黄风岭官方行旅图互动标注"></svg>
+              </div>
+            </div>
+            <div class="map-schem-wrap" id="c2SchemWrap">
+              <svg id="c2Map" class="map-svg" viewBox="0 0 1040 720" role="group" aria-label="黄风岭示意地图"></svg>
+            </div>
+            <div class="map-zoom-bar" id="c2ZoomBar" aria-label="行旅图缩放控制">
+              <button type="button" data-zoom="out" title="缩小">−</button>
+              <span data-zoom-label>100%</span>
+              <button type="button" data-zoom="in" title="放大">+</button>
+              <button type="button" data-zoom="reset" title="复原">复原</button>
+              <button type="button" data-zoom="raw" title="查看无标注原画">纯原画</button>
+            </div>
+          </div>
+        </div>
+        <aside class="side" id="c2Side" aria-live="polite">
+          <p class="empty">点击左侧黄风岭地图任意点位，查看影神图绘卷、走法并勾选完成。</p>
+          <div class="legend">支持「官方行旅图卷」与「水墨示意图」双模式无缝切换。虚线框为隐·斯哈哩国、流沙瀑布·小骊龙与枯井·疯虎。</div>
+        </aside>
+      </div>
+      <div class="map-actions">
+        <button class="btn seal-btn sm" type="button" id="c2RouteMainBtn">显示主线路线</button>
+        <button class="btn ghost sm" type="button" id="c2RouteSecretBtn">显示斯哈哩国与飞龙鳞片线</button>
+        <button class="btn ghost sm" type="button" id="c2RouteDrumBtn">显示拨浪鼓疯虎支线</button>
+        <button class="btn ghost sm" type="button" id="c2ResetSel">清除选择</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="c2-boss">
+    <div class="wrap">
+      <h3><span class="idx">肆</span>人物与Boss · 影神图与实战配置（16 位）</h3>
+      <p class="lede">重点涵盖先杀沙国王、沙大郎撞墙取鳞片、石敢当单挑石先锋、锦鳞血池战虎先锋、小骊龙站石逃课与定风珠破黄风大圣。</p>
+      <div class="boss-bar">
+        <button class="pill" type="button" data-c2bfilter="all" aria-pressed="true">全部 (16)</button>
+        <button class="pill" type="button" data-c2bfilter="main" aria-pressed="false">主线必经</button>
+        <button class="pill" type="button" data-c2bfilter="side" aria-pressed="false">隐藏与支线</button>
+        <button class="pill" type="button" data-c2bfilter="spirit" aria-pressed="false">掉落精魄</button>
+        <button class="btn ghost sm right" type="button" id="c2ToggleAll">全部展开打法</button>
+      </div>
+      <div class="bosses" id="c2BossList"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="c2-loot">
+    <div class="wrap">
+      <h3><span class="idx">伍</span>收集清单与六颗佛目珠</h3>
+      <div class="tracker-bar">
+        <div>
+          <b id="c2EyeCountText" style="color:var(--gold)">佛目珠收集进度：0 / 6 颗</b>
+          <div style="font-size:13px;color:var(--ink-2)">集齐 6 颗去碎石台唤醒石敢当替你锤死石先锋！</div>
+        </div>
+        <div class="dot-row" id="c2EyeDots"></div>
+      </div>
+      <div id="c2LootTables"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="c2-gourd">
+    <div class="wrap">
+      <h3><span class="idx">陆</span>葫芦、佳酿与戌狗炼丹</h3>
+      <div class="gw-grid" id="c2GourdWine"></div>
+      <div class="grp">戌狗炼丹交互试算器（玲珑内丹 · 随时免费重洗）</div>
+      <div class="elixir-sim">
+        <div class="sim-head">
+          <label>现有玲珑内丹：<input type="number" id="c2ElixirTotal" min="1" max="99" value="9"></label>
+          <span class="sim-stat" id="c2ElixirRem">剩余：9 颗</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm" type="button" id="c2SimPreset">一键推荐配点</button>
+            <button class="btn ghost sm" type="button" id="c2SimReset">免费重洗</button>
+          </div>
+        </div>
+        <div class="sim-grid" id="c2SimGrid"></div>
+        <div class="sim-summary" id="c2SimSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="c2-med">
+    <div class="wrap">
+      <h3><span class="idx">柒</span>打坐处（6 处）</h3>
+      <div class="med" id="c2MedList"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="c2-hidden">
+    <div class="wrap">
+      <h3><span class="idx">捌</span>三大隐藏支线与真结局链条</h3>
+      <div class="story-card measure">
+        <h4>① 隐·斯哈哩国（真结局 2/5）</h4>
+        <p>枕石坪给黄袍员外醒酒石 → 卧虎寺赠碧藕 → 回枕石坪击败翻脸的黄袍员外撞门进黄金古国 → 沙门界打坐⑥、胜老虎先锋 → 联手黄风大圣击败<strong>蝜蝂</strong>得法宝<strong>「定风珠」</strong>！</p>
+        <h4>② 枯井疯虎（五鬼葫芦） & ③ 四渎龙神（飞龙鳞片）</h4>
+        <p>定风桥后杀虎伥拿旧拨浪鼓，依次在定风庄桥前树院 → 不济谷侧院 → 沙门村深处枯井旁摇鼓跳井战<strong>疯虎</strong>并开箱拿<strong>五鬼葫芦</strong>；不济谷撞破沙大郎佛像墙拿<strong>飞龙鳞片</strong>后可通杀第一回赤髯龙与枕石坪流沙瀑布<strong>小骊龙</strong>。</p>
+      </div>
+      <div class="chain">
+        <div><span class="n">第一回</span><b>金池长老</b><span><a href="ch1.html#s-hidden">隐·旧观音禅院</a></span></div>
+        <div class="here"><span class="n">第二回 · 本页</span><b>蝜蝂</b><span>隐·斯哈哩国</span></div>
+        <div><span class="n">第三回</span><b>翠笠武师</b><span><a href="ch3.html#c3-hidden">极乐谷瓜田</a></span></div>
+        <div><span class="n">第四回</span><b>晦月魔君</b><span><a href="ch4.html#c4-hidden">隐·紫云山</a></span></div>
+        <div><span class="n">第五回</span><b>璧水金睛兽</b><span><a href="ch5.html#c5-hidden">隐·璧水洞</a></span></div>
+      </div>
+      <div class="ch-pager">
+        <a class="btn ghost" href="ch1.html">← 上一回：第一回 · 火照黑云</a>
+        <a class="btn seal-btn" href="ch3.html">下一回：第三回 · 夜生白露 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<footer>
+  <div class="wrap foot-row">
+    <div>天命人行记 · 《黑神话：悟空》图文攻略</div>
+    <div class="foot-tools">
+      <button class="btn ghost sm" type="button" id="refreshImgBtn">刷新Wiki真图</button>
+      <button class="btn ghost sm" type="button" id="exportBtn">导出 / 备份进度</button>
+      <button class="btn ghost sm" type="button" id="importBtn">导入进度</button>
+      <button class="btn ghost sm" type="button" id="resetBtn">重置全部勾选</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button type="button" id="lbClose">关闭 (ESC)</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h4 id="modalTitle">进度管理</h4>
+    <p id="modalDesc"></p>
+    <textarea id="modalArea" style="display:none" spellcheck="false" aria-label="进度数据"></textarea>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* Shared Core Engine (Inline, Zero External JS) */
+var KEY = "wukong-guide-progress-v2";
+var OLD_KEY = "wukong-guide-progress-v1";
+var SVGNS = "http://www.w3.org/2000/svg";
+var YX_URL = "https://gl.ali213.net/z/47531/";
+var MED_URL = "https://wiki.biligame.com/wukong/%E6%89%93%E5%9D%90%E5%A4%84";
+
+var CHAPTER_IDS = {
+  ch1: [
+    "r-shrine1","r-seyun","b-guhuyuan","x-linwai","m-cangl","r-axe","b-guangzhi","bell-1","b-youhun",
+    "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
+    "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
+    "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+  ],
+  ch2: [
+    "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
+    "c2-sh-simen","c2-sh-dijiao","c2-sh-dingfengqiao","c2-sh-dingfengzhuang","c2-sh-zhenfengmen",
+    "c2-sh-shamenjie","c2-sh-zhenshigu",
+    "c2-b-langbo","c2-b-dilang","c2-b-shaguo","c2-b-shadalar","c2-b-huxianfeng",
+    "c2-b-shimu","c2-b-shizhongren","c2-b-shixianfeng","c2-b-shigandang","c2-b-huchang",
+    "c2-b-fenghu","c2-b-huangpao","c2-b-laohu","b-fuban","c2-b-xiaolilong","c2-b-huangfeng",
+    "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
+    "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
+    "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie"
+  ],
+  ch3: [
+    "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
+    "c3-sh-jingtong","c3-sh-fututa","c3-sh-anshen","c3-sh-guidao","c3-sh-beian",
+    "c3-sh-jieyu","c3-sh-yinian","c3-sh-kuaihuo","c3-sh-zuiye","c3-sh-wuyou",
+    "c3-sh-changsheng","c3-sh-simen","c3-sh-dadian","c3-sh-liuliu",
+    "c3-b-chikao","c3-b-kangjinlong","c3-b-lianyan","c3-b-miaoyin","c3-b-kangjinxing",
+    "c3-b-qingbeilong","c3-b-wuliangfu","c3-b-chenlong","c3-b-yinhu","c3-b-bubai",
+    "c3-b-langlilang","c3-b-renshen","end-cuili","c3-b-buneng","c3-b-jiebo",
+    "c3-b-bukong","c3-b-bujing","c3-b-huangmei",
+    "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
+    "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
+    "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin"
+  ],
+  ch4: [
+    "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
+    "c4-sh-juexiang","c4-sh-duolong","c4-sh-diceng","c4-sh-ruoxian","c4-sh-zhuogou",
+    "c4-sh-shandao","c4-sh-guanmen","c4-sh-jinguang","c4-sh-qianhua","c4-sh-raoxian",
+    "c4-sh-luohua","c4-sh-chaoyun",
+    "c4-b-erjie","c4-b-heishou1","c4-b-qinlang","c4-b-baizu","c4-b-youshou",
+    "c4-b-xiaohuanglong","c4-b-boligebo","c4-b-bajie","c4-b-zizhuer","c4-b-chongzongbing",
+    "c4-b-heishou2","c4-b-dudi","c4-b-midaoren","end-huiyue","c4-b-wanglingguan","c4-b-baiyan",
+    "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
+    "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
+    "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun"
+  ],
+  ch5: [
+    "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
+    "c5-sh-gukou","c5-sh-luocha","c5-sh-cuiyun",
+    "c5-sh-huoliao3","c5-sh-qingliang","c5-sh-yunzhuan",
+    "c5-sh-lianmo","c5-sh-dongtian","c5-sh-shuihuo",
+    "c5-b-haofu","c5-b-jiru","c5-b-shifu","c5-b-yunliwu","c5-b-suixianfeng",
+    "c5-b-tudi","c5-b-jiuye","c5-b-suitongling","c5-b-huoling","c5-b-bolang",
+    "c5-b-xinghong","end-bishui","c5-b-honghaier","c5-b-yechawang",
+    "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
+    "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
+    "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+  ]
+};
+
+var prog = {};
+function loadProg(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) {
+      var legacy = localStorage.getItem(OLD_KEY);
+      prog = legacy ? (JSON.parse(legacy) || {}) : {};
+      if (legacy) localStorage.setItem(KEY, JSON.stringify(prog));
+    } else {
+      prog = JSON.parse(raw) || {};
+    }
+    if (prog["end-fufu"] && !prog["b-fuban"]) {
+      prog["b-fuban"] = 1; delete prog["end-fufu"];
+      localStorage.setItem(KEY, JSON.stringify(prog));
+    }
+  } catch (e) { prog = {}; }
+}
+loadProg();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
+function isDone(id){ return !!prog[id]; }
+function setDone(id, v){ if (v) prog[id] = 1; else delete prog[id]; save(); syncAll(id); }
+var syncers = [];
+function syncAll(id){ for (var i = 0; i < syncers.length; i++) syncers[i](id); }
+window.addEventListener("storage", function(e){ if (e.key === KEY) { loadProg(); syncAll("*"); } });
+
+/* Theme Toggle (Default Dark BWIKI Ink-Gold, Toggle to Xuan-Paper Light) */
+var rootEl = document.documentElement;
+var themeBtn = document.getElementById("themeBtn");
+try {
+  var st = localStorage.getItem("wukong-theme");
+  if (st === "light" || st === "dark") rootEl.setAttribute("data-theme", st);
+} catch (e) {}
+function updThemeBtn(){
+  if (!themeBtn) return;
+  var light = rootEl.getAttribute("data-theme") === "light";
+  themeBtn.textContent = light ? "宣纸昼览 · 切墨金" : "墨金Wiki · 切宣纸";
+}
+updThemeBtn();
+if (themeBtn) {
+  themeBtn.addEventListener("click", function(){
+    var next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+    rootEl.setAttribute("data-theme", next);
+    try { localStorage.setItem("wukong-theme", next); } catch (e) {}
+    updThemeBtn();
+    toast(next === "light" ? "已切换至「宣纸昼览」" : "已切换至「墨金暗调」");
+  });
+}
+
+var toastEl = document.getElementById("toast"), toastTimer = null;
+function toast(msg){
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2000);
+}
+
+function el(tag, attrs, kids){
+  var n = document.createElement(tag);
+  if (attrs) for (var k in attrs) {
+    if (k === "text") n.textContent = attrs[k];
+    else if (k === "html") n.innerHTML = attrs[k];
+    else if (k === "cls") n.className = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(function(c){
+    if (c !== null && c !== undefined) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+  });
+  return n;
+}
+function sv(tag, attrs){
+  var n = document.createElementNS(SVGNS, tag);
+  for (var k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+function check(id){
+  var input = el("input", { type:"checkbox", "data-id":id });
+  input.checked = isDone(id);
+  input.addEventListener("change", function(){ setDone(id, input.checked); });
+  syncers.push(function(changed){ if (changed === id || changed === "*") input.checked = isDone(id); });
+  return input;
+}
+
+/* HD High-Craft SVG Data-URI Art Generator (Portrait 600x800 & Scene 1280x720) */
+function svgUri(svgStr){
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+}
+function hdPortraitArt(glyph, title, subtitle, palette){
+  var p = {
+    seal:  ["#281414","#5B1C19","#D44B3E","#E8C46A"],
+    gold:  ["#231B10","#594218","#D4AF5A","#F3DFAA"],
+    patina:["#122220","#234E46","#6FB09D","#CBE8DD"],
+    frost: ["#101E28","#1E4257","#7EC2DA","#D8F1FA"],
+    wisp:  ["#1D1628","#422D63","#AA8ED8","#E2D6F7"],
+    ink:   ["#17181C","#323640","#C8B07C","#EBE4D4"]
+  }[palette || "gold"];
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">'
+    + '<defs>'
+    + '<radialGradient id="bg" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="' + p[1] + '"/><stop offset="100%" stop-color="' + p[0] + '"/></radialGradient>'
+    + '<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + p[3] + '" stop-opacity=".85"/><stop offset="100%" stop-color="' + p[2] + '" stop-opacity=".35"/></linearGradient>'
+    + '</defs>'
+    + '<rect width="600" height="800" fill="url(#bg)"/>'
+    + '<circle cx="300" cy="300" r="210" fill="' + p[2] + '" opacity=".11"/>'
+    + '<circle cx="300" cy="300" r="158" fill="none" stroke="url(#rim)" stroke-width="2" stroke-dasharray="6 8" opacity=".65"/>'
+    + '<path d="M0 640 Q150 560 300 615 T600 585 L600 800 L0 800 Z" fill="#0B0C0E" opacity=".52"/>'
+    + '<path d="M0 700 Q190 645 370 690 T600 660 L600 800 L0 800 Z" fill="#08090B" opacity=".72"/>'
+    + '<rect x="24" y="24" width="552" height="752" rx="10" fill="none" stroke="url(#rim)" stroke-width="2.5"/>'
+    + '<rect x="38" y="38" width="524" height="724" rx="5" fill="none" stroke="' + p[3] + '" stroke-width="1" opacity=".35"/>'
+    + '<circle cx="300" cy="300" r="126" fill="' + p[0] + '" stroke="' + p[3] + '" stroke-width="3" opacity=".92"/>'
+    + '<circle cx="300" cy="300" r="114" fill="none" stroke="' + p[2] + '" stroke-width="1.2" opacity=".6"/>'
+    + '<text x="300" y="346" text-anchor="middle" fill="' + p[3] + '" font-family="XiaXingKai,演示夏行楷,STKaiti,KaiTi,serif" font-size="146">' + glyph + '</text>'
+    + '<rect x="478" y="64" width="54" height="120" rx="6" fill="' + p[2] + '" opacity=".92"/>'
+    + '<text x="505" y="138" text-anchor="middle" fill="#FFF8EE" font-family="XiaXingKai,演示夏行楷,STKaiti,serif" font-size="38" writing-mode="tb">影神</text>'
+    + '<text x="300" y="548" text-anchor="middle" fill="#F2ECE0" font-family="ChunFengKai,演示春风楷,STKaiti,serif" font-weight="900" font-size="44" letter-spacing="4">' + title + '</text>'
+    + '<line x1="170" y1="578" x2="430" y2="578" stroke="' + p[3] + '" stroke-width="1.5" opacity=".55"/>'
+    + '<text x="300" y="624" text-anchor="middle" fill="' + p[3] + '" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="24" letter-spacing="3" opacity=".9">' + subtitle + '</text>'
+    + '<text x="300" y="734" text-anchor="middle" fill="#A69D8D" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="18" letter-spacing="6">黑神话：悟空 · 影神图录</text>'
+    + '</svg>';
+  return svgUri(s);
+}
+
+function hdSceneArt(title, sub, glyph, mood){
+  var m = {
+    sand:  ["#21170C","#5D3E16","#D8A44B","#F6E2B3","M0 490 Q240 370 520 450 T1280 390 L1280 720 L0 720 Z","M0 570 Q360 490 720 555 T1280 510 L1280 720 L0 720 Z"],
+    frost: ["#0D1821","#1F455C","#80C5DD","#E2F5FC","M0 510 L190 340 L370 465 L610 275 L840 445 L1070 300 L1280 440 L1280 720 L0 720 Z","M0 595 Q320 530 640 585 T1280 555 L1280 720 L0 720 Z"],
+    ember: ["#1D0F0E","#591B17","#D94B3D","#F5D29A","M0 500 Q280 360 580 460 T1280 370 L1280 720 L0 720 Z","M0 585 Q340 505 700 570 T1280 525 L1280 720 L0 720 Z"],
+    jade:  ["#0F1D19","#214E43","#6FB09D","#D7F0E7","M0 505 Q260 390 540 470 T1280 400 L1280 720 L0 720 Z","M0 590 Q350 520 690 575 T1280 535 L1280 720 L0 720 Z"]
+  }[mood || "sand"];
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">'
+    + '<defs>'
+    + '<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + m[0] + '"/><stop offset="55%" stop-color="' + m[1] + '"/><stop offset="100%" stop-color="' + m[0] + '"/></linearGradient>'
+    + '<radialGradient id="orb" cx="76%" cy="28%" r="36%"><stop offset="0%" stop-color="' + m[3] + '" stop-opacity=".42"/><stop offset="100%" stop-color="' + m[2] + '" stop-opacity="0"/></radialGradient>'
+    + '</defs>'
+    + '<rect width="1280" height="720" fill="url(#sky)"/>'
+    + '<rect width="1280" height="720" fill="url(#orb)"/>'
+    + '<circle cx="972" cy="202" r="92" fill="' + m[3] + '" opacity=".24"/>'
+    + '<circle cx="972" cy="202" r="64" fill="' + m[3] + '" opacity=".38"/>'
+    + '<path d="' + m[4] + '" fill="#0A0B0D" opacity=".46"/>'
+    + '<path d="' + m[5] + '" fill="#07080A" opacity=".72"/>'
+    + '<rect x="26" y="26" width="1228" height="668" rx="8" fill="none" stroke="' + m[3] + '" stroke-width="2" opacity=".42"/>'
+    + '<rect x="74" y="84" width="108" height="196" rx="8" fill="#A8261D" opacity=".92"/>'
+    + '<rect x="82" y="92" width="92" height="180" rx="4" fill="none" stroke="#FFF4E6" stroke-width="1.5" opacity=".45"/>'
+    + '<text x="128" y="206" text-anchor="middle" fill="#FFF7EE" font-family="XiaXingKai,演示夏行楷,STKaiti,serif" font-size="88">' + glyph + '</text>'
+    + '<text x="220" y="168" fill="#F6F0E4" font-family="XiaXingKai,演示夏行楷,STKaiti,serif" font-size="76" letter-spacing="6">' + title + '</text>'
+    + '<text x="224" y="230" fill="' + m[3] + '" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="30" letter-spacing="3" opacity=".92">' + sub + '</text>'
+    + '<line x1="224" y1="262" x2="780" y2="262" stroke="' + m[2] + '" stroke-width="2" opacity=".6"/>'
+    + '<text x="1216" y="662" text-anchor="end" fill="' + m[3] + '" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-size="22" letter-spacing="5" opacity=".65">天命人行记 · 水墨绘卷</text>'
+    + '</svg>';
+  return svgUri(s);
+}
+
+/* Lightbox */
+var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lastFocus = null;
+function openLB(src, cap, credit, href){
+  if (!lb) return;
+  lastFocus = document.activeElement;
+  lbImg.setAttribute("referrerpolicy", "no-referrer");
+  lbImg.src = src; lbImg.alt = cap || "";
+  lbCap.textContent = "";
+  lbCap.appendChild(document.createTextNode((cap || "") + (credit ? "  ·  图源：" + credit + "  " : "")));
+  if (href) lbCap.appendChild(el("a", { href:href, target:"_blank", rel:"noopener", text:"打开原出处 ↗" }));
+  lb.classList.add("on");
+  var cb = document.getElementById("lbClose"); if (cb) cb.focus();
+}
+function closeLB(){
+  if (!lb) return;
+  lb.classList.remove("on"); lbImg.removeAttribute("src");
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+var lbClose = document.getElementById("lbClose");
+if (lbClose) lbClose.addEventListener("click", closeLB);
+if (lb) lb.addEventListener("click", function(e){ if (e.target === lb) closeLB(); });
+
+/* High-Res Picture Component with Auto-Fallback (HD Original -> Thumb -> Graceful Card) */
+function pic(src, cap, credit, href, full, cls, fallbackSrc){
+  var f = el("figure", { cls:"fig" + (cls ? " " + cls : ""), tabindex:"0", role:"button", "aria-label":"查看大图：" + (cap || "") });
+  var im = el("img", { alt:cap || "", loading:"lazy", decoding:"async", referrerpolicy:"no-referrer" });
+  var triedFallback = false;
+  im.addEventListener("error", function(){
+    if (!triedFallback && fallbackSrc && im.src !== fallbackSrc) {
+      triedFallback = true;
+      im.src = fallbackSrc;
+      return;
+    }
+    f.className = "fig broken" + (cls ? " " + cls : "");
+    f.innerHTML = "";
+    f.removeAttribute("role"); f.removeAttribute("tabindex");
+    var fb = el("div", { cls:"fb" });
+    fb.appendChild(document.createTextNode((cap || "图片") + " 离线或暂不可载"));
+    if (href) {
+      fb.appendChild(el("br"));
+      fb.appendChild(el("a", { href:href, target:"_blank", rel:"noopener", text:"前往 " + (credit || "原站") + " 查看 ↗" }));
+    }
+    f.appendChild(fb);
+  });
+  im.src = src;
+  f.appendChild(im);
+  if (cap) {
+    var fc = el("figcaption", { text:cap });
+    if (credit) fc.appendChild(el("small", { text:credit }));
+    f.appendChild(fc);
+  }
+  function go(){
+    if (!f.classList.contains("broken")) {
+      var targetSrc = triedFallback ? fallbackSrc : (full || src);
+      openLB(targetSrc, cap, credit, href);
+    }
+  }
+  f.addEventListener("click", go);
+  f.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  return f;
+}
+
+/* Modal Backup / Import / Reset */
+var modalBg = document.getElementById("modalBg"), modalTitle = document.getElementById("modalTitle"),
+    modalDesc = document.getElementById("modalDesc"), modalArea = document.getElementById("modalArea"),
+    modalActions = document.getElementById("modalActions");
+function closeModal(){ if (modalBg) modalBg.classList.remove("on"); }
+function openModal(title, desc, textVal, actions){
+  if (!modalBg) return;
+  modalTitle.textContent = title; modalDesc.textContent = desc;
+  if (textVal !== null && textVal !== undefined) { modalArea.style.display = "block"; modalArea.value = textVal; }
+  else { modalArea.style.display = "none"; modalArea.value = ""; }
+  modalActions.innerHTML = "";
+  (actions || []).forEach(function(act){
+    var b = el("button", { type:"button", cls:"btn sm " + (act.cls || "ghost"), text:act.text });
+    b.addEventListener("click", function(){ act.onClick(modalArea.value); });
+    modalActions.appendChild(b);
+  });
+  modalBg.classList.add("on");
+}
+if (modalBg) modalBg.addEventListener("click", function(e){ if (e.target === modalBg) closeModal(); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") {
+    if (lb && lb.classList.contains("on")) closeLB();
+    if (modalBg && modalBg.classList.contains("on")) closeModal();
+  }
+});
+
+[].slice.call(document.querySelectorAll(".crumbs a[data-soon]")).forEach(function(a){
+  a.addEventListener("click", function(e){ e.preventDefault(); toast(a.getAttribute("data-soon") + " · 正在编纂中"); });
+});
+var expBtn = document.getElementById("exportBtn");
+if (expBtn) expBtn.addEventListener("click", function(){
+  openModal("导出 / 备份进度", "复制下方 JSON 文本以备份当前进度。", JSON.stringify(prog, null, 2), [
+    { text:"复制", cls:"seal-btn", onClick:function(val){
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(function(){ toast("已复制到剪贴板"); });
+      else { modalArea.select(); document.execCommand("copy"); toast("已复制"); }
+    }},
+    { text:"关闭", cls:"ghost", onClick:closeModal }
+  ]);
+});
+var impBtn = document.getElementById("importBtn");
+if (impBtn) impBtn.addEventListener("click", function(){
+  openModal("导入进度备份", "粘贴此前导出的 JSON 进度文本并确认。", "", [
+    { text:"确认导入", cls:"seal-btn", onClick:function(val){
+      try {
+        var parsed = JSON.parse(val);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("bad");
+        prog = parsed; save(); syncAll("*"); closeModal(); toast("导入成功");
+      } catch (err) { toast("JSON 格式有误"); }
+    }},
+    { text:"取消", cls:"ghost", onClick:closeModal }
+  ]);
+});
+var rstBtn = document.getElementById("resetBtn");
+if (rstBtn) rstBtn.addEventListener("click", function(){
+  openModal("确认重置全部进度？", "将清空所有章回的勾选进度且无法撤销。", null, [
+    { text:"确认清空", cls:"seal-btn", onClick:function(){ prog = {}; save(); syncAll("*"); closeModal(); toast("已重置"); } },
+    { text:"取消", cls:"ghost", onClick:closeModal }
+  ]);
+});
+
+/* Shared Section Helpers */
+function bindSpoiler(btnId, bodyId){
+  var b = document.getElementById(btnId), d = document.getElementById(bodyId);
+  if (!b || !d) return;
+  b.addEventListener("click", function(){
+    var open = !d.classList.contains("open");
+    d.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", String(open));
+    b.textContent = open ? "收起剧透" : "展开剧情解析";
+  });
+}
+function bindTabs(attr, panes){
+  var btns = [].slice.call(document.querySelectorAll("[" + attr + "]"));
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute(attr);
+      btns.forEach(function(x){ x.setAttribute("aria-selected", String(x === b)); });
+      panes.forEach(function(pid){ var p = document.getElementById(pid); if (p) p.classList.toggle("on", pid === id); });
+    });
+  });
+}
+function bindSectNav(navId){
+  var nav = document.getElementById(navId); if (!nav) return;
+  var btns = [].slice.call(nav.querySelectorAll("button[data-go]"));
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = document.getElementById(b.getAttribute("data-go"));
+      if (t) t.scrollIntoView({ behavior:"smooth", block:"start" });
+      btns.forEach(function(x){ x.classList.toggle("cur", x === b); });
+    });
+  });
+  var secs = btns.map(function(b){ return document.getElementById(b.getAttribute("data-go")); }).filter(Boolean);
+  if ("IntersectionObserver" in window && secs.length) {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if (en.isIntersecting) btns.forEach(function(b){ b.classList.toggle("cur", b.getAttribute("data-go") === en.target.id); });
+      });
+    }, { rootMargin:"-140px 0px -65% 0px" });
+    secs.forEach(function(s){ io.observe(s); });
+  }
+}
+function bindRouteToggle(btn, pathEls, showTxt, hideTxt){
+  if (!btn || !pathEls) return;
+  var list = Array.isArray(pathEls) ? pathEls.filter(Boolean) : [pathEls];
+  if (!list.length) return;
+  btn.addEventListener("click", function(){
+    var hidden = list[0].getAttribute("visibility") === "hidden";
+    list.forEach(function(p){ p.setAttribute("visibility", hidden ? "visible" : "hidden"); });
+    btn.textContent = hidden ? hideTxt : showTxt;
+  });
+}
+function bindChapterProg(key, barId){
+  var ids = CHAPTER_IDS[key] || [];
+  function upd(){
+    var bar = document.getElementById(barId); if (!bar) return;
+    var done = ids.filter(isDone).length;
+    var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+    bar.textContent = "本回进度 " + done + " / " + ids.length + " (" + pct + "%)";
+  }
+  syncers.push(upd);
+}
+
+function renderTables(containerId, groups){
+  var box = document.getElementById(containerId); if (!box) return;
+  groups.forEach(function(grp){
+    box.appendChild(el("div", { cls:"grp", text:grp.g }));
+    var wrap = el("div", { cls:"tblwrap" });
+    var tb = el("table");
+    var th = el("tr"); th.appendChild(el("th", { text:"完成", scope:"col", style:"text-align:center" }));
+    grp.cols.forEach(function(c){ th.appendChild(el("th", { text:c, scope:"col" })); });
+    tb.appendChild(el("thead", null, [th]));
+    var body = el("tbody");
+    grp.rows.forEach(function(r){
+      var tr = el("tr");
+      var td = el("td", { cls:"ck" }); var cb = check(r[0]); cb.setAttribute("aria-label", r[1]); td.appendChild(cb); tr.appendChild(td);
+      for (var i = 1; i < r.length; i++) tr.appendChild(el("td", { text:r[i] }));
+      function upd(){ tr.classList.toggle("done", isDone(r[0])); }
+      upd(); syncers.push(function(c){ if (c === r[0] || c === "*") upd(); });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); wrap.appendChild(tb); box.appendChild(wrap);
+  });
+}
+
+/* High-craft Qinglv / Parchment Journeyer's Chart fallback artwork */
+function hdScrollMapArt(chapterKey){
+  if (chapterKey === "ch1") {
+    return svgUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">'
+      + '<defs>'
+      + '<linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3A3122"/><stop offset="45%" stop-color="#6A5B40"/><stop offset="100%" stop-color="#8C7B5C"/></linearGradient>'
+      + '<radialGradient id="mist1" cx="84%" cy="55%" r="36%"><stop offset="0%" stop-color="#D9CCA9" stop-opacity=".62"/><stop offset="100%" stop-color="#D9CCA9" stop-opacity="0"/></radialGradient>'
+      + '</defs>'
+      + '<rect width="1000" height="580" fill="url(#p1)"/>'
+      + '<rect width="1000" height="580" fill="url(#mist1)"/>'
+      + '<path d="M220 50 Q360 110 520 70 T840 160 L790 520 Q560 545 310 515 L120 470 Q60 330 140 180 Z" fill="#2F4D42" opacity=".78"/>'
+      + '<path d="M180 120 Q340 190 560 140 Q670 250 610 430 Q430 500 220 460 Z" fill="#3D6352" opacity=".68"/>'
+      + '<path d="M310 125 C340 170 430 195 545 170 C475 235 470 325 548 398 C510 445 390 455 215 442 C135 432 95 415 105 345 C120 275 185 260 110 215" fill="none" stroke="#D7A74E" stroke-width="14" stroke-linecap="round" opacity=".72"/>'
+      + '<rect x="468" y="140" width="102" height="72" rx="4" transform="rotate(-24 519 176)" fill="#C9963D" stroke="#4D2B16" stroke-width="3"/>'
+      + '<circle cx="88" cy="245" r="56" fill="#202832" stroke="#D4AF5A" stroke-width="2" opacity=".75"/>'
+      + '<rect x="230" y="54" width="32" height="96" rx="3" fill="#5A251C" stroke="#D4AF5A" stroke-width="1.4"/>'
+      + '<text x="246" y="106" text-anchor="middle" fill="#F2E4C8" font-family="XiaXingKai,STKaiti,serif" font-size="22" writing-mode="tb">苍狼林</text>'
+      + '<rect x="652" y="290" width="32" height="96" rx="3" fill="#5A251C" stroke="#D4AF5A" stroke-width="1.4"/>'
+      + '<text x="668" y="342" text-anchor="middle" fill="#F2E4C8" font-family="XiaXingKai,STKaiti,serif" font-size="22" writing-mode="tb">翠竹林</text>'
+      + '<rect x="92" y="452" width="32" height="96" rx="3" fill="#5A251C" stroke="#D4AF5A" stroke-width="1.4"/>'
+      + '<text x="108" y="504" text-anchor="middle" fill="#F2E4C8" font-family="XiaXingKai,STKaiti,serif" font-size="22" writing-mode="tb">黑风洞</text>'
+      + '<rect x="14" y="14" width="972" height="552" fill="none" stroke="#D4AF5A" stroke-width="1.5" opacity=".38"/>'
+      + '</svg>'
+    );
+  }
+  if (chapterKey === "ch2") {
+    return svgUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">'
+      + '<defs>'
+      + '<linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3E2A16"/><stop offset="52%" stop-color="#75532A"/><stop offset="100%" stop-color="#A6824E"/></linearGradient>'
+      + '<radialGradient id="sun2" cx="48%" cy="22%" r="42%"><stop offset="0%" stop-color="#F2CE84" stop-opacity=".42"/><stop offset="100%" stop-color="#F2CE84" stop-opacity="0"/></radialGradient>'
+      + '</defs>'
+      + '<rect width="1000" height="580" fill="url(#p2)"/>'
+      + '<rect width="1000" height="580" fill="url(#sun2)"/>'
+      + '<path d="M40 530 Q140 310 260 220 Q410 120 620 150 Q730 270 695 495 Q420 555 40 530 Z" fill="#5C3F1E" opacity=".76"/>'
+      + '<path d="M90 480 Q210 380 340 420 Q480 450 610 355 Q650 225 490 120 Q300 130 220 265 Z" fill="#7D582C" opacity=".68"/>'
+      + '<path d="M125 490 C215 450 310 445 345 435 C280 365 255 305 295 255 C355 235 455 340 545 385 C590 345 550 250 515 195 C540 135 510 95 475 82" fill="none" stroke="#E0AE52" stroke-width="13" stroke-linecap="round" opacity=".78"/>'
+      + '<rect x="520" y="340" width="96" height="66" rx="4" fill="#9A4128" stroke="#E8C46A" stroke-width="2.2" opacity=".9"/>'
+      + '<rect x="440" y="56" width="76" height="54" rx="4" fill="#8B3720" stroke="#E8C46A" stroke-width="2" opacity=".9"/>'
+      + '<rect x="66" y="425" width="30" height="92" rx="3" fill="#5B241B" stroke="#D4AF5A" stroke-width="1.3"/>'
+      + '<text x="81" y="474" text-anchor="middle" fill="#F5E6C8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">沙门村</text>'
+      + '<rect x="175" y="210" width="30" height="92" rx="3" fill="#5B241B" stroke="#D4AF5A" stroke-width="1.3"/>'
+      + '<text x="190" y="259" text-anchor="middle" fill="#F5E6C8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">挟魂崖</text>'
+      + '<rect x="635" y="355" width="30" height="92" rx="3" fill="#5B241B" stroke="#D4AF5A" stroke-width="1.3"/>'
+      + '<text x="650" y="404" text-anchor="middle" fill="#F5E6C8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">卧虎寺</text>'
+      + '<rect x="385" y="64" width="30" height="92" rx="3" fill="#5B241B" stroke="#D4AF5A" stroke-width="1.3"/>'
+      + '<text x="400" y="113" text-anchor="middle" fill="#F5E6C8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">黄风阵</text>'
+      + '<text x="965" y="555" text-anchor="end" fill="#F3DEAE" font-family="XiaXingKai,STKaiti,serif" font-size="26" opacity=".62">平沙落日图</text>'
+      + '<rect x="14" y="14" width="972" height="552" fill="none" stroke="#D4AF5A" stroke-width="1.5" opacity=".42"/>'
+      + '</svg>'
+    );
+  }
+  return svgUri(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">'
+    + '<defs>'
+    + '<linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E2C36"/><stop offset="50%" stop-color="#3B5361"/><stop offset="100%" stop-color="#798E96"/></linearGradient>'
+    + '<radialGradient id="snow3" cx="55%" cy="32%" r="48%"><stop offset="0%" stop-color="#E7F4FA" stop-opacity=".35"/><stop offset="100%" stop-color="#E7F4FA" stop-opacity="0"/></radialGradient>'
+    + '</defs>'
+    + '<rect width="1000" height="580" fill="url(#p3)"/>'
+    + '<rect width="1000" height="580" fill="url(#snow3)"/>'
+    + '<path d="M35 540 L110 215 L230 120 L480 42 L720 140 L745 480 Q500 550 35 540 Z" fill="#2A404D" opacity=".78"/>'
+    + '<path d="M335 430 Q475 395 610 432 T755 445 L740 500 Q540 515 340 480 Z" fill="#204D59" opacity=".82"/>'
+    + '<path d="M115 510 C190 450 235 435 160 355 C140 280 215 215 340 270 C425 365 495 455 590 415 C615 335 565 265 495 165 C465 110 495 75 515 55" fill="none" stroke="#DEC282" stroke-width="11" stroke-linecap="round" opacity=".74"/>'
+    + '<rect x="462" y="34" width="104" height="54" rx="4" fill="#9A3B28" stroke="#E8C46A" stroke-width="2" opacity=".9"/>'
+    + '<rect x="210" y="250" width="30" height="92" rx="3" fill="#4E221D" stroke="#D4AF5A" stroke-width="1.3"/>'
+    + '<text x="225" y="299" text-anchor="middle" fill="#F2EFE8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">浮屠界</text>'
+    + '<rect x="64" y="455" width="30" height="92" rx="3" fill="#4E221D" stroke="#D4AF5A" stroke-width="1.3"/>'
+    + '<text x="79" y="504" text-anchor="middle" fill="#F2EFE8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">雪山径</text>'
+    + '<rect x="445" y="380" width="30" height="72" rx="3" fill="#4E221D" stroke="#D4AF5A" stroke-width="1.3"/>'
+    + '<text x="460" y="418" text-anchor="middle" fill="#F2EFE8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">苦海</text>'
+    + '<rect x="665" y="210" width="30" height="92" rx="3" fill="#4E221D" stroke="#D4AF5A" stroke-width="1.3"/>'
+    + '<text x="680" y="259" text-anchor="middle" fill="#F2EFE8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">极乐谷</text>'
+    + '<rect x="342" y="42" width="30" height="106" rx="3" fill="#4E221D" stroke="#D4AF5A" stroke-width="1.3"/>'
+    + '<text x="357" y="96" text-anchor="middle" fill="#F2EFE8" font-family="XiaXingKai,STKaiti,serif" font-size="19" writing-mode="tb">小雷音寺</text>'
+    + '<text x="965" y="555" text-anchor="end" fill="#DCEEF5" font-family="XiaXingKai,STKaiti,serif" font-size="26" opacity=".62">雪霁寒林图</text>'
+    + '<rect x="14" y="14" width="972" height="552" fill="none" stroke="#D4AF5A" stroke-width="1.5" opacity=".42"/>'
+    + '</svg>'
+  );
+}
+
+function initMap(cfg){
+  var svg = document.getElementById(cfg.svgId),
+      scrollSvg = cfg.scrollSvgId ? document.getElementById(cfg.scrollSvgId) : null,
+      fl = document.getElementById(cfg.filtersId),
+      side = document.getElementById(cfg.sideId);
+  if (!svg || !fl || !side) return;
+
+  var layer = sv("g", {}); svg.appendChild(layer);
+  var scrollLayer = scrollSvg ? sv("g", {}) : null;
+  if (scrollSvg && scrollLayer) scrollSvg.appendChild(scrollLayer);
+
+  var shown = {}; Object.keys(cfg.types).forEach(function(k){ shown[k] = true; });
+  var hideDone = false;
+
+  function shapeFor(m, isScroll){
+    var g = sv("g", {}), c = cfg.types[m.type].c;
+    g.appendChild(sv("circle", { cx:0, cy:0, r:15, fill:"transparent", class:"hit" }));
+    g.appendChild(sv("circle", { cx:0, cy:0, r:15, class:"ring" }));
+    if (isScroll) {
+      /* Authentic in-game circular backing disc for high contrast on painted scroll */
+      g.appendChild(sv("circle", { cx:0, cy:0, r:11.5, fill:"rgba(22,19,16,.84)", stroke: m.type === "shrine" ? "#F3E8CE" : c, "stroke-width":"1.8" }));
+    }
+    if (m.type === "shrine") {
+      g.appendChild(sv("path", { d:"M-7.5 -1.5 L0 -8.5 L7.5 -1.5 Z", fill: isScroll ? "#F3E8CE" : c }));
+      g.appendChild(sv("rect", { x:-5, y:-1.5, width:10, height:7.5, fill: isScroll ? "#241E17" : "var(--paper)", stroke: isScroll ? "#F3E8CE" : c, "stroke-width":"1.6" }));
+    } else if (m.type === "boss") {
+      g.appendChild(sv("circle", { cx:0, cy:0, r: isScroll ? 6.8 : 8, fill:c }));
+      if (!isScroll) g.appendChild(sv("circle", { cx:0, cy:0, r:11, fill:"none", stroke:c, "stroke-width":"1.2" }));
+      if (m.spirit) g.appendChild(sv("circle", { cx:8, cy:-8, r:3.6, fill:"var(--wisp)" }));
+    } else if (m.type === "warn") {
+      g.appendChild(sv("path", { d:"M0 -8.5 L8.5 7 L-8.5 7 Z", fill:c }));
+      var ex = sv("text", { x:0, y:4.5, "text-anchor":"middle", fill:"#fff", "font-size":"10.5", "font-weight":"900" }); ex.textContent = "!"; g.appendChild(ex);
+    } else if (m.type === "bell") {
+      g.appendChild(sv("path", { d:"M-6 5 C -6 -2 -4.5 -7 0 -7 C 4.5 -7 6 -2 6 5 Z", fill:c }));
+      g.appendChild(sv("rect", { x:-7.5, y:5, width:15, height:2.2, fill:c }));
+    } else if (m.type === "med") {
+      g.appendChild(sv("circle", { cx:0, cy:0, r:7, fill: isScroll ? "#1E1A15" : "var(--paper)", stroke: isScroll ? "#E8D5A8" : c, "stroke-width":"2" }));
+      g.appendChild(sv("circle", { cx:0, cy:0, r:3, fill: isScroll ? "#E8D5A8" : c }));
+    } else if (m.type === "item") {
+      g.appendChild(sv("rect", { x:-5.5, y:-5.5, width:11, height:11, fill:c, transform:"rotate(45)" }));
+    } else if (m.type === "spirit") {
+      g.appendChild(sv("path", { d:"M0 -8.5 C 5 -2.5 7 2.5 0 8 C -7 2.5 -5 -2.5 0 -8.5 Z", fill:c }));
+    } else {
+      g.appendChild(sv("rect", { x:-5.5, y:-5.5, width:11, height:11, fill: isScroll ? "#1E1A15" : "var(--paper)", stroke:c, "stroke-width":"2" }));
+    }
+    return g;
+  }
+
+  function makePin(m, x, y, leftFlag, isScroll){
+    var g = sv("g", { class:"mk", transform:"translate(" + x + " " + y + ")", tabindex:"0", role:"button", "aria-label":cfg.types[m.type].n + "：" + m.n });
+    g.appendChild(shapeFor(m, isScroll));
+    var lbl = sv("text", leftFlag ? { x:-14, y:4.5, class:"mlabel", "text-anchor":"end" } : { x:14, y:4.5, class:"mlabel" });
+    lbl.textContent = m.n.replace(/（.*）/, "");
+    g.appendChild(lbl);
+    g.addEventListener("click", function(ev){ ev.stopPropagation(); selectPin(m.id); });
+    g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPin(m.id); } });
+    return g;
+  }
+
+  cfg.marks.forEach(function(m){
+    var g1 = makePin(m, m.x, m.y, !!m.left, false);
+    layer.appendChild(g1);
+    m._el = g1;
+    if (scrollLayer) {
+      var sx = (typeof m.sx === "number") ? m.sx : Math.round(m.x * (1000 / (cfg.schemW || 1000)));
+      var sy = (typeof m.sy === "number") ? m.sy : Math.round(m.y * (580 / (cfg.schemH || 700)));
+      var sleft = (typeof m.sleft === "boolean") ? m.sleft : !!m.left;
+      var g2 = makePin(m, sx, sy, sleft, true);
+      scrollLayer.appendChild(g2);
+      m._selEl = g2;
+    }
+  });
+
+  function refresh(){
+    cfg.marks.forEach(function(m){
+      var vis = (shown[m.type] || (m.spirit && shown.spirit)) && !(hideDone && isDone(m.id));
+      m._el.style.display = vis ? "" : "none";
+      m._el.classList.toggle("donepin", isDone(m.id));
+      if (m._selEl) {
+        m._selEl.style.display = vis ? "" : "none";
+        m._selEl.classList.toggle("donepin", isDone(m.id));
+      }
+    });
+  }
+  syncers.push(refresh);
+
+  Object.keys(cfg.types).forEach(function(k){
+    var b = el("button", { type:"button", "aria-pressed":"true" });
+    var sw = el("span", { cls:"sw" }); sw.style.background = cfg.types[k].c;
+    sw.style.borderRadius = (k === "boss" || k === "med") ? "50%" : "2px";
+    if (k === "item") sw.style.transform = "rotate(45deg) scale(.8)";
+    b.appendChild(sw); b.appendChild(document.createTextNode(cfg.types[k].n));
+    b.addEventListener("click", function(){ shown[k] = !shown[k]; b.setAttribute("aria-pressed", String(shown[k])); refresh(); });
+    fl.appendChild(b);
+  });
+
+  var hb = el("button", { type:"button", cls:"hide-done-btn", "aria-pressed":"false", text:"隐藏已完成" });
+  hb.addEventListener("click", function(){ hideDone = !hideDone; hb.setAttribute("aria-pressed", String(hideDone)); hb.textContent = hideDone ? "显示全部点位" : "隐藏已完成"; refresh(); });
+  fl.appendChild(hb);
+
+  var defHTML = side.innerHTML;
+  function selectPin(id){
+    var m = cfg.marks.filter(function(x){ return x.id === id; })[0];
+    cfg.marks.forEach(function(x){
+      x._el.classList.toggle("sel", x.id === id);
+      if (x._selEl) x._selEl.classList.toggle("sel", x.id === id);
+    });
+    side.innerHTML = "";
+    if (!m) { side.innerHTML = defHTML; return; }
+    var badge = el("span", { cls:"tag", text:cfg.types[m.type].n }); badge.style.color = cfg.types[m.type].c; badge.style.marginLeft = "0";
+    side.appendChild(badge);
+    side.appendChild(el("h4", { text:m.n }));
+    side.appendChild(el("div", { cls:"loc", text:m.a + (m.hidden ? " · 隐藏/回访" : "") }));
+    if (cfg.sideImg) {
+      var imgInfo = cfg.sideImg(m);
+      if (imgInfo) side.appendChild(pic(imgInfo[0], imgInfo[1], imgInfo[2], imgInfo[3], imgInfo[4] || null, imgInfo[5] || "", imgInfo[6] || null));
+    }
+    side.appendChild(el("p", { text:m.d }));
+    var lab = el("label", { style:"display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer;margin:8px 0 12px" });
+    lab.appendChild(check(m.id)); lab.appendChild(document.createTextNode("标记为已完成"));
+    side.appendChild(lab);
+    if (m.card) {
+      var go = el("button", { cls:"btn ghost sm", type:"button", text:"查看打法与配置 →" });
+      go.addEventListener("click", function(){
+        var c = document.getElementById("card-" + m.id);
+        if (c) { c.classList.remove("hidden-card"); var d = c.querySelector("details"); if (d) d.open = true; c.scrollIntoView({ behavior:"smooth", block:"start" }); }
+      });
+      side.appendChild(go);
+    }
+  }
+  var rb = document.getElementById(cfg.resetBtnId);
+  if (rb) rb.addEventListener("click", function(){ selectPin(null); });
+
+  /* Dual-Mode Tab Switcher + Zoom & Drag-to-Pan for Official Scroll View */
+  if (cfg.scrollWrapId && cfg.schemWrapId && cfg.tabAttr) {
+    var swEl = document.getElementById(cfg.scrollWrapId),
+        scEl = document.getElementById(cfg.schemWrapId),
+        zmBar = cfg.zoomBarId ? document.getElementById(cfg.zoomBarId) : null,
+        cnv = cfg.scrollCanvasId ? document.getElementById(cfg.scrollCanvasId) : null,
+        bgImg = cfg.bgImgId ? document.getElementById(cfg.bgImgId) : null;
+
+    var tabBtns = [].slice.call(document.querySelectorAll("[" + cfg.tabAttr + "]"));
+    tabBtns.forEach(function(b){
+      b.addEventListener("click", function(){
+        var mode = b.getAttribute(cfg.tabAttr);
+        tabBtns.forEach(function(x){ x.setAttribute("aria-selected", String(x === b)); });
+        var isScroll = mode === "scroll";
+        if (swEl) swEl.classList.toggle("on", isScroll);
+        if (scEl) scEl.classList.toggle("on", !isScroll);
+        if (zmBar) zmBar.classList.toggle("off", !isScroll);
+      });
+    });
+
+    if (bgImg && cfg.scrollArt) {
+      var fbUrl = cfg.scrollFallback || "";
+      bgImg.addEventListener("error", function(){
+        if (fbUrl && bgImg.src !== fbUrl) bgImg.src = fbUrl;
+      });
+      bgImg.src = cfg.scrollArt;
+      if (cfg.scrollSlotKey && typeof registerSlot === "function") {
+        registerSlot(cfg.scrollSlotKey, bgImg, null, cfg.scrollTitle || "官方行旅图", cfg.scrollHref || "");
+      }
+    }
+
+    /* Zoom levels & mouse drag-to-pan */
+    if (zmBar && cnv && swEl) {
+      var levels = [100, 135, 175, 220], zIdx = 0;
+      var zLbl = zmBar.querySelector("[data-zoom-label]");
+      function applyZoom(nextIdx){
+        zIdx = Math.max(0, Math.min(levels.length - 1, nextIdx));
+        var pct = levels[zIdx];
+        cnv.style.width = pct + "%";
+        if (zLbl) zLbl.textContent = pct + "%";
+      }
+      zmBar.addEventListener("click", function(ev){
+        var act = ev.target && ev.target.getAttribute("data-zoom");
+        if (!act) return;
+        if (act === "in") applyZoom(zIdx + 1);
+        else if (act === "out") applyZoom(zIdx - 1);
+        else if (act === "reset") { applyZoom(0); swEl.scrollTo({ left:0, top:0, behavior:"smooth" }); }
+        else if (act === "raw" && bgImg) {
+          openLB(bgImg.src, cfg.scrollTitle || "官方行旅图原画", cfg.scrollCredit || "B站悟空Wiki", cfg.scrollHref || "");
+        }
+      });
+
+      var dragging = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+      swEl.addEventListener("mousedown", function(e){
+        if (e.target && e.target.closest && e.target.closest(".mk")) return;
+        dragging = true; swEl.classList.add("dragging");
+        startX = e.clientX; startY = e.clientY;
+        scrollL = swEl.scrollLeft; scrollT = swEl.scrollTop;
+      });
+      window.addEventListener("mousemove", function(e){
+        if (!dragging) return;
+        swEl.scrollLeft = scrollL - (e.clientX - startX);
+        swEl.scrollTop = scrollT - (e.clientY - startY);
+      });
+      window.addEventListener("mouseup", function(){
+        if (!dragging) return;
+        dragging = false; swEl.classList.remove("dragging");
+      });
+    }
+  }
+}
+
+
+
+/* =========================================================
+   BWIKI Live Real-Image Resolver (JSONP + localStorage Cache)
+   Automatically fetches real in-game 影神图 / scene / item images
+   from wiki.biligame.com/wukong/api.php and upgrades every slot.
+   ========================================================= */
+var IMG_CACHE_KEY = "wukong-bwiki-realimg-cache-v1";
+var imgSlots = {}; /* key -> [{ imgEl, figEl, credit, href }] */
+var imgCache = {};
+try { imgCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || "{}") || {}; } catch (e) { imgCache = {}; }
+
+function registerSlot(key, imgEl, figEl, cap, href){
+  if (!key || !imgEl) return;
+  if (!imgSlots[key]) imgSlots[key] = [];
+  imgSlots[key].push({ imgEl:imgEl, figEl:figEl, cap:cap, href:href });
+  var direct = (typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[key]) || imgCache[key];
+  if (direct) applyRealImg(key, direct);
+}
+
+function applyRealImg(key, url){
+  if (!url || !imgSlots[key]) return;
+  imgSlots[key].forEach(function(slot){
+    var pre = new Image();
+    pre.referrerPolicy = "no-referrer";
+    pre.onload = function(){
+      slot.imgEl.src = url;
+      if (slot.figEl) {
+        slot.figEl.setAttribute("data-real-src", url);
+        var sm = slot.figEl.querySelector("figcaption small");
+        if (sm) sm.textContent = "B站悟空Wiki 原图";
+      }
+    };
+    pre.src = url;
+  });
+}
+
+/* Override pic() click behavior slightly via live attribute lookup */
+function bindRealPic(key, fallbackSrc, cap, credit, href, cls){
+  var initial = (typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[key]) || imgCache[key] || fallbackSrc;
+  var initialCredit = ((typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[key]) || imgCache[key]) ? "B站悟空Wiki" : credit;
+  var f = pic(initial, cap, initialCredit, href, initial, cls || "", fallbackSrc);
+  var im = f.querySelector("img");
+  if (im) {
+    f.setAttribute("data-real-src", initial);
+    /* Ensure lightbox opens latest upgraded real URL */
+    f.addEventListener("click", function(ev){
+      var realNow = f.getAttribute("data-real-src");
+      if (realNow && lb && lb.classList.contains("on") && lbImg.src !== realNow) {
+        lbImg.src = realNow;
+      }
+    });
+    registerSlot(key, im, f, cap, href);
+  }
+  return f;
+}
+
+var jsonpSeq = 0;
+function bwikiJsonp(params, onOk, onErr){
+  var cbName = "__wkJsonp_" + (++jsonpSeq) + "_" + Date.now();
+  var qs = [];
+  for (var k in params) qs.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+  qs.push("format=json");
+  qs.push("callback=" + cbName);
+  var sc = document.createElement("script");
+  var done = false;
+  var timer = setTimeout(function(){
+    if (done) return; done = true;
+    cleanup();
+    if (onErr) onErr("timeout");
+  }, 9000);
+  function cleanup(){
+    clearTimeout(timer);
+    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+    if (sc.parentNode) sc.parentNode.removeChild(sc);
+  }
+  window[cbName] = function(data){
+    if (done) return; done = true;
+    cleanup();
+    if (onOk) onOk(data);
+  };
+  sc.onerror = function(){
+    if (done) return; done = true;
+    cleanup();
+    if (onErr) onErr("network");
+  };
+  sc.src = "https://wiki.biligame.com/wukong/api.php?" + qs.join("&");
+  document.head.appendChild(sc);
+}
+
+var NOISE_RE = /(logo|icon|ui|nav|btn|arrow|star|bg|border|frame|divider|title|banner|loading|placeholder|qq|wechat|bilibili|qrcode|edit|search|close|menu|header|footer|top|vip|badge|装饰|边框|底图|按钮|图标|分割线|二维码)/i;
+
+function pickBestFile(fileTitles, pageTitle, kind){
+  if (!fileTitles || !fileTitles.length) return null;
+  var scored = fileTitles.map(function(ft){
+    var name = ft.replace(/^([^:]+:)/, "");
+    var score = 0;
+    if (/\.(png|jpg|jpeg|webp)$/i.test(name)) score += 10;
+    else return { ft:ft, score:-999 };
+    if (NOISE_RE.test(name)) score -= 50;
+    if (name.indexOf(pageTitle) !== -1) score += 45;
+    if (kind === "portrait") {
+      if (/影神图|立绘|头目|妖王|人物|小妖/.test(name)) score += 40;
+      if (/\.png$/i.test(name)) score += 12;
+      if (/地图|位置|成就|界面/.test(name)) score -= 25;
+    } else if (kind === "scroll") {
+      if (/画卷|壁画|章末|插画/.test(name)) score += 55;
+      if (/\.jpg$/i.test(name)) score += 10;
+    } else if (kind === "scene") {
+      if (/\.jpg$/i.test(name)) score += 18;
+      if (/影神图|图标/.test(name)) score -= 20;
+    } else if (kind === "icon") {
+      if (/\.png$/i.test(name)) score += 20;
+      if (/葫芦|酒|法术|法宝|丹|根器/.test(name)) score += 25;
+    } else if (kind === "map") {
+      if (/行旅图|落日图|寒林图|翠松隐院图|地图/.test(name)) score += 65;
+      if (/\.(jpg|jpeg|png)$/i.test(name)) score += 12;
+      if (/影神图|头像|图标/.test(name)) score -= 30;
+    } else if (kind === "med") {
+      if (/打坐/.test(name)) score += 45;
+    }
+    return { ft:ft, score:score };
+  }).filter(function(x){ return x.score > 0; });
+  scored.sort(function(a, b){ return b.score - a.score; });
+  return scored.length ? scored[0].ft : null;
+}
+
+function hydrateWikiTargets(targets, forceRefresh){
+  /* targets: [{ key, page, kind, fileHint? }] */
+  var pending = targets.filter(function(t){
+    if (typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[t.key]) return false;
+    if (!forceRefresh && imgCache[t.key]) return false;
+    return true;
+  });
+  if (!pending.length) return;
+
+  /* Group by unique wiki page titles in batches of 15 */
+  var byPage = {};
+  pending.forEach(function(t){
+    if (!byPage[t.page]) byPage[t.page] = [];
+    byPage[t.page].push(t);
+  });
+  var pages = Object.keys(byPage);
+  var resolvedCount = 0;
+
+  function resolveBatch(idx){
+    if (idx >= pages.length) {
+      if (resolvedCount > 0) toast("已从 B站悟空Wiki 同步 " + resolvedCount + " 张真实游戏图像");
+      return;
+    }
+    var batch = pages.slice(idx, idx + 15);
+    bwikiJsonp({
+      action:"query",
+      titles:batch.join("|"),
+      prop:"images",
+      imlimit:"max",
+      redirects:"1"
+    }, function(res){
+      var pagesObj = res && res.query && res.query.pages ? res.query.pages : {};
+      var redirMap = {};
+      ((res && res.query && res.query.redirects) || []).forEach(function(r){ redirMap[r.to] = r.from; });
+
+      var wantedFiles = [];
+      var fileToTargets = {};
+
+      Object.keys(pagesObj).forEach(function(pid){
+        var pObj = pagesObj[pid];
+        if (!pObj || !pObj.images) return;
+        var origTitle = redirMap[pObj.title] || pObj.title;
+        var tList = byPage[origTitle] || byPage[pObj.title] || [];
+        var fNames = pObj.images.map(function(x){ return x.title; });
+        tList.forEach(function(t){
+          var chosen = null;
+          if (t.fileHint) {
+            chosen = fNames.filter(function(fn){ return fn.indexOf(t.fileHint) !== -1; })[0] || null;
+          }
+          if (!chosen) chosen = pickBestFile(fNames, t.page, t.kind);
+          if (chosen) {
+            if (!fileToTargets[chosen]) { fileToTargets[chosen] = []; wantedFiles.push(chosen); }
+            fileToTargets[chosen].push(t);
+          }
+        });
+      });
+
+      if (!wantedFiles.length) { resolveBatch(idx + 15); return; }
+
+      /* Fetch real CDN URLs for chosen files */
+      function fetchUrls(fIdx){
+        if (fIdx >= wantedFiles.length) { resolveBatch(idx + 15); return; }
+        var fBatch = wantedFiles.slice(fIdx, fIdx + 20);
+        bwikiJsonp({
+          action:"query",
+          titles:fBatch.join("|"),
+          prop:"imageinfo",
+          iiprop:"url"
+        }, function(ires){
+          var ipages = ires && ires.query && ires.query.pages ? ires.query.pages : {};
+          Object.keys(ipages).forEach(function(pid){
+            var fp = ipages[pid];
+            var url = fp && fp.imageinfo && fp.imageinfo[0] && fp.imageinfo[0].url;
+            if (!url) return;
+            url = url.replace(/^http:/, "https:");
+            var list = fileToTargets[fp.title] || [];
+            list.forEach(function(t){
+              imgCache[t.key] = url;
+              applyRealImg(t.key, url);
+              resolvedCount++;
+            });
+          });
+          try { localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imgCache)); } catch (e) {}
+          fetchUrls(fIdx + 20);
+        }, function(){ fetchUrls(fIdx + 20); });
+      }
+      fetchUrls(0);
+    }, function(){ resolveBatch(idx + 15); });
+  }
+  resolveBatch(0);
+}
+
+
+/* Real BWIKI image overrides (auto-populated by sync_real_images.py or live JSONP) */
+var IMG_OVERRIDE = {};
+var W2_URL = "https://wiki.biligame.com/wukong/%E9%BB%84%E9%A3%8E%E5%B2%AD";
+
+var WIKI_TARGETS = [
+  { key:"cover",  page:"黄风岭", kind:"scene" },
+  { key:"map-scroll", page:"平沙落日图", kind:"map" },
+  { key:"map-scroll", page:"黄风岭", kind:"map", fileHint:"图" },
+  { key:"scroll", page:"风起黄昏", kind:"scroll", fileHint:"画卷" },
+  /* Hero Icons */
+  { key:"ic-er",  page:"耳听怒", kind:"icon" },
+  { key:"ic-mao", page:"身外身法", kind:"icon" },
+  { key:"ic-tie", page:"铜头铁臂", kind:"icon" },
+  { key:"ic-ding",page:"定风珠", kind:"icon" },
+  { key:"ic-dan", page:"戌狗", kind:"portrait" },
+  /* Lore Cast */
+  { key:"cast-huangfeng", page:"黄风大圣", kind:"portrait" },
+  { key:"cast-lingji",    page:"灵吉菩萨", kind:"portrait" },
+  { key:"cast-huxianfeng",page:"虎先锋", kind:"portrait" },
+  { key:"cast-shaguo",    page:"沙国王", kind:"portrait" },
+  { key:"cast-huangpao",  page:"黄袍员外", kind:"portrait" },
+  { key:"cast-xugou",     page:"戌狗", kind:"portrait" },
+  /* Route Scenes */
+  { key:"rt-shamen",   page:"沙门村", kind:"scene" },
+  { key:"rt-xiehun",   page:"挟魂崖", kind:"scene" },
+  { key:"rt-wohu",     page:"卧虎寺", kind:"scene" },
+  { key:"rt-huangfeng",page:"黄风阵", kind:"scene" },
+  { key:"rt-fenghu",   page:"疯虎",   kind:"portrait" },
+  { key:"rt-sihali",   page:"斯哈哩国", kind:"scene" },
+  { key:"rt-xiaolilong",page:"小骊龙", kind:"portrait" },
+  { key:"rt-zhenfeng", page:"黄风大圣", kind:"portrait" },
+  /* All 16 Bosses */
+  { key:"c2-b-langbo",      page:"浪里个波", kind:"portrait" },
+  { key:"c2-b-dilang",      page:"地狼", kind:"portrait" },
+  { key:"c2-b-shaguo",      page:"沙二郎", kind:"portrait" },
+  { key:"c2-b-shadalar",    page:"沙大郎", kind:"portrait" },
+  { key:"c2-b-huxianfeng",  page:"虎先锋", kind:"portrait" },
+  { key:"c2-b-shimu",       page:"石母", kind:"portrait" },
+  { key:"c2-b-shizhongren", page:"石中人", kind:"portrait" },
+  { key:"c2-b-shixianfeng", page:"石先锋", kind:"portrait" },
+  { key:"c2-b-shigandang",  page:"石敢当", kind:"portrait" },
+  { key:"c2-b-huchang",     page:"虎伥", kind:"portrait" },
+  { key:"c2-b-fenghu",      page:"疯虎", kind:"portrait" },
+  { key:"c2-b-huangpao",    page:"黄袍员外", kind:"portrait" },
+  { key:"c2-b-laohu",       page:"“虎先锋”", kind:"portrait" },
+  { key:"b-fuban",          page:"蝜蝂", kind:"portrait" },
+  { key:"c2-b-xiaolilong",  page:"小骊龙", kind:"portrait" },
+  { key:"c2-b-huangfeng",   page:"黄风大圣", kind:"portrait" },
+  /* Gourds & Wines */
+  { key:"gw-gaoer", page:"羔儿酿", kind:"icon" },
+  { key:"gw-wugui", page:"五鬼葫芦", kind:"icon" },
+  /* 6 Meditations from 打坐处 */
+  { key:"c2-m-cunkou",    page:"打坐处", kind:"med", fileHint:"沙门村" },
+  { key:"c2-m-suishi",    page:"打坐处", kind:"med", fileHint:"碎石台" },
+  { key:"c2-m-zhenshi",   page:"打坐处", kind:"med", fileHint:"枕石坪" },
+  { key:"c2-m-wohu",      page:"打坐处", kind:"med", fileHint:"卧虎寺" },
+  { key:"c2-m-dingfeng",  page:"打坐处", kind:"med", fileHint:"岩凹" },
+  { key:"c2-m-shamenjie", page:"打坐处", kind:"med", fileHint:"沙门界" }
+];
+
+document.getElementById("ch2InfoboxImg").appendChild(
+  bindRealPic("cover", hdSceneArt("黄风岭", "正在加载 B站悟空Wiki 真实场景图...", "风", "sand"), "第二回 · 黄风岭", "B站悟空Wiki", W2_URL)
+);
+
+var h2 = document.getElementById("ch2HeroIcons");
+[["ic-er","耳","耳听怒","seal"],["ic-mao","毛","身外身法","gold"],["ic-tie","铁","铜头铁臂","ink"],["ic-ding","定","定风珠","patina"],["ic-dan","丹","戌狗炼丹","wisp"]].forEach(function(x){
+  var sp = el("span");
+  var im = el("img", { src:hdPortraitArt(x[1], x[2], "第二回", x[3]), alt:x[2], referrerpolicy:"no-referrer" });
+  sp.appendChild(im); sp.appendChild(document.createTextNode(x[2]));
+  h2.appendChild(sp);
+  registerSlot(x[0], im, null, x[2], W2_URL);
+});
+
+bindSpoiler("spoilBtn2", "storyBody2");
+bindTabs("data-stab2", ["c2-t1","c2-t2","c2-t3","c2-t4"]);
+bindSectNav("sectnav2");
+
+document.getElementById("ch2ScrollImg").appendChild(
+  bindRealPic("scroll", hdSceneArt("风起黄昏 · 屁", "寒夜救狐 · 噩梦惊杀 · 既见未来为何不拜", "屁", "sand"), "第二回章末画卷《风起黄昏》（点开放大）", "B站悟空Wiki", "https://wiki.biligame.com/wukong/%E9%A3%8E%E8%B5%B7%E9%BB%84%E6%98%8F")
+);
+
+var c2CastEl = document.getElementById("c2LoreCast");
+[
+  ["cast-huangfeng","风","黄风大圣","耳听怒持有者","seal","斩下灵吉菩萨佛头据守黄风岭，以三昧神风卷动八百里黄沙。"],
+  ["cast-lingji","吉","灵吉菩萨","无头说书僧","gold","怀抱三弦弹唱陕北说书，授天命人身外身法借刀清理门户。"],
+  ["cast-huxianfeng","虎","虎家一门三虎","血池与枯井","seal","老虎先锋、血池虎先锋与枯井疯虎，一门忠烈尽碎于神佛棋局。"],
+  ["cast-shaguo","沙","沙国王父子","斯哈哩遗民","ink","灭佛令招天罚举国化鼠，先杀国王再杀沙二郎必得精魄。"],
+  ["cast-huangpao","猪","黄袍员外","古国引路人","patina","喂醒酒石与碧藕后在枕石坪击败，随其撞门入隐·斯哈哩国。"],
+  ["cast-xugou","戌","戌狗","天上仙丹","wisp","卧虎寺地窖开启玲珑内丹炼丹，且随时支持免费重洗加点。"]
+].forEach(function(c){
+  var box = el("article", { cls:"lore-item" });
+  box.appendChild(bindRealPic(c[0], hdPortraitArt(c[1], c[2], c[3], c[4]), c[2] + " · 影神图", "B站悟空Wiki", "https://wiki.biligame.com/wukong/" + encodeURIComponent(c[2])));
+  var bd = el("div");
+  bd.appendChild(el("h5", { text:c[2] }));
+  bd.appendChild(el("span", { cls:"role", text:c[3] }));
+  bd.appendChild(el("p", { text:c[5] }));
+  box.appendChild(bd); c2CastEl.appendChild(box);
+});
+
+var c2Route = [
+  { rkey:"rt-shamen", h:"沙门村 · 村口与不济谷", sub:"救戌狗 / 先杀沙国王 / 撞墙取鳞片", glyph:"沙", mood:"sand",
+    warn:"①【沙二郎精魄】必须先杀「沙国王」再杀暴走「沙二郎」！②【飞龙鳞片】在沙大郎战场引他撞破（或用幽魂头槌砸开）小佛像墙裂缝开箱必拿！",
+    items:[
+      { id:"c2-sh-cunkou", t:"点亮「村口」（出发点后陡坡石桌拿神酒【羔儿酿】），河沟杀「浪里个波」救戌狗解锁随身炼丹", tag:["side","羔儿酿+炼丹"] },
+      { id:"c2-m-cunkou", t:"村口佛亭前完成打坐①、枯树采落伽香藤①、亭柱旁与马天霸聊至重复", tag:["med","打坐①+藤1"] },
+      { id:"c2-b-dilang", t:"绕入大院击败「地狼」得精魄并开正门", tag:["spirit","精魄"] },
+      { id:"c2-b-shaguo", t:"大院战「沙国王与沙二郎」——务必【先杀沙国王】再杀暴走沙二郎拿精魄！", tag:["warn","先杀国王"] },
+      { id:"c2-sh-buji", t:"点亮「不济谷」，洞内战「沙大郎」拿阿罗金片", tag:["boss","主线"] },
+      { id:"c2-i-scale", t:"撞破沙大郎场地佛像墙裂缝开箱取【飞龙鳞片】！（旁绿缸拿三冬虫①）", tag:["warn","四渎核心"] }
+    ]},
+  { rkey:"rt-xiehun", h:"挟魂崖 · 藏风山凹、枕石坪与碎石台", sub:"6 佛目珠 / 碧尘 / 石敢当秒石先锋", glyph:"石", mood:"sand",
+    items:[
+      { id:"c2-sh-zangfeng", t:"点亮「藏风山凹」，洞杀石母回报河沟「石中人」击败得变身【碧尘】并解锁商店买醒酒石与铁弹", tag:["boss","碧尘+商店"] },
+      { id:"c2-sh-zhenshi", t:"点亮「枕石坪」，集齐沿途全部【6 颗佛目珠】；右侧空地给「黄袍员外」喂醒酒石", tag:["side","佛目珠+猪1"] },
+      { id:"c2-m-zhenshi", t:"顺路完成挟魂崖打坐②（碎石台）与打坐③（枕石坪）", tag:["med","打坐②③"] },
+      { id:"c2-sh-suishi", t:"点亮「碎石台」，入场先交 6 佛目珠唤醒【石敢当】替你锤死石先锋，再收石敢当得受蕴！", tag:["boss","坐山观虎斗"] }
+    ]},
+  { rkey:"rt-wohu", h:"卧虎寺 · 寺门与地窖", sub:"锦鳞血池战虎先锋 / 虎舍利 / 戌狗洗点", glyph:"虎", mood:"ember",
+    items:[
+      { id:"c2-sh-simen", t:"点亮「卧虎寺·寺门」，右阶送黄袍员外碧藕（2/3），塑像脚下完成打坐④", tag:["med","打坐④+猪2"] },
+      { id:"c2-b-huxianfeng", t:"穿「锦鳞套装」在血池自动回血战【虎先锋】→ 得法术【铜头铁臂】", tag:["boss","铜头铁臂"] },
+      { id:"c2-sh-dijiao", t:"由挟魂崖滑沙而下（途中起跳重击踏悬空石台拿暴击泡酒物【虎舍利】！）抵地窖见戌狗炼丹", tag:["item","虎舍利+炼丹"] }
+    ]},
+  { rkey:"rt-huangfeng", h:"黄风阵 · 定风桥与定风庄", sub:"身外身法 / 落伽香藤② / 虎伥旧拨浪鼓", glyph:"鼓", mood:"sand",
+    items:[
+      { id:"c2-sh-dingfengqiao", t:"抵黄风阵，无头僧授神技【身外身法】！点亮定风桥与定风庄", tag:["item","身外身法"] },
+      { id:"c2-m-dingfeng", t:"定风庄大门枯树采落伽香藤②，庄外岩凹完成打坐⑤", tag:["med","打坐⑤+藤2"] },
+      { id:"c2-b-huchang", t:"过定风庄在独木桥击败「虎伥」，必得精魄与【旧拨浪鼓】", tag:["boss","旧拨浪鼓"] }
+    ]},
+  { rkey:"rt-fenghu", h:"隐藏 · 枯井疯虎（五鬼葫芦）", sub:"三摇拨浪鼓跳井", glyph:"井", mood:"jade",
+    items:[
+      { id:"c2-b-fenghu", t:"依次在①定风庄桥前树院 → ②不济谷侧院 → ③沙门村最深处枯井旁摇鼓跳井击败「疯虎」", tag:["boss","精魄"] },
+      { id:"c2-i-wugui", t:"开井底洞窟宝箱必拿爆发神器【五鬼葫芦】", tag:["item","五鬼葫芦"] }
+    ]},
+  { rkey:"rt-sihali", h:"隐 · 斯哈哩国（真结局 2/5）", sub:"黄袍员外 / 老虎先锋 / 蝜蝂定风珠", glyph:"珠", mood:"sand",
+    items:[
+      { id:"c2-b-huangpao", t:"传回枕石坪右行高台击败翻脸「黄袍员外」，撞门进入【隐·斯哈哩国】", tag:["boss","黄金古国"] },
+      { id:"c2-m-shamenjie", t:"沙门界入口右侧石坡完成打坐⑥，随后击败百年前「老虎先锋」", tag:["med","打坐⑥+虎将"] },
+      { id:"b-fuban", t:"联手昔日黄风大圣击败巨虫【蝜蝂】→ 得镇关法宝【定风珠】（真结局 2/5！）", tag:["warn","真结局 2/5"] }
+    ]},
+  { rkey:"rt-xiaolilong", h:"流沙瀑布 · 小骊龙", sub:"飞龙鳞片四渎战", glyph:"骊", mood:"frost",
+    items:[
+      { id:"c2-b-xiaolilong", t:"枕石坪阶梯顶震开流沙瀑布战【小骊龙】（敲地放雷环时跳上大石块完美逃课！）得龙珠与砗磲佩", tag:["boss","站石逃课"] }
+    ]},
+  { rkey:"rt-zhenfeng", h:"黄风阵 · 镇风门终战", sub:"定风珠破三昧神风 · 夺「耳听怒」", glyph:"圣", mood:"ember",
+    items:[
+      { id:"c2-sh-zhenfengmen", t:"点亮「镇风门」，戌狗调好内丹并装备【定风珠】" },
+      { id:"c2-b-huangfeng", t:"击败章末妖王「黄风大圣」（二阶段刮三昧神风瞬间按【定风珠】破风硬直！）→ 收回【耳听怒】！", tag:["boss","章末"] }
+    ]}
+];
+var c2rl = document.getElementById("c2RouteList");
+c2Route.forEach(function(st){
+  var li = el("li");
+  li.appendChild(el("h5", null, [st.h, el("small", { text:st.sub })]));
+  if (st.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 防遗漏：</b>" + st.warn }));
+  var stp = el("div", { cls:"strip" });
+  stp.appendChild(bindRealPic(st.rkey, hdSceneArt(st.h.split(" · ")[0], st.sub, st.glyph, st.mood), st.h, "B站悟空Wiki", W2_URL));
+  li.appendChild(stp);
+  var ul = el("ul", { cls:"todo" });
+  st.items.forEach(function(it){
+    var row = el("li"), lab = el("label");
+    lab.appendChild(check(it.id));
+    var sp = el("span", { text:it.t });
+    if (it.tag) sp.appendChild(el("span", { cls:"tag t-" + it.tag[0], text:it.tag[1] }));
+    lab.appendChild(sp); row.appendChild(lab);
+    function upd(){ row.classList.toggle("done", isDone(it.id)); }
+    upd(); syncers.push(function(c){ if (c === it.id || c === "*") upd(); });
+    ul.appendChild(row);
+  });
+  li.appendChild(ul); c2rl.appendChild(li);
+});
+
+var c2Bosses = [
+  { id:"c2-b-langbo", wiki:"浪里个波", cat:"side", glyph:"波", tone:"patina", name:"浪里个波", tier:"头目 · 支线", area:"沙门村河沟", quest:"救戌狗", reward:"《避凶药》丹方、戌狗炼丹", diff:2, tips:["雷蛙，贴侧身定身重击速杀后找河沟亭中戌狗。"], build:[["法术","定身法 + 聚形散气"],["精魄","幽魂"]] },
+  { id:"c2-b-dilang", wiki:"地狼", cat:"side", spirit:1, glyph:"狼", tone:"ink", name:"地狼", tier:"头目 · 支线", area:"沙门村大院", quest:"开正门", reward:"地狼精魄（攻击多涨棍势）", diff:2, tips:["弱火，开赤潮或定身迅速带走。"], build:[["法术","定身法 + 赤潮"],["精魄","幽魂"]] },
+  { id:"c2-b-shaguo", wiki:"沙二郎", cat:"main", spirit:1, glyph:"沙", tone:"seal", name:"沙国王 & 沙二郎", tier:"妖王 · 主线", king:1, area:"沙门村大院", quest:"鼠国父子", reward:"沙二郎精魄（须先杀国王！）", diff:3, note:"必须先集火杀掉瘦小「沙国王」，再杀暴走「沙二郎」才会掉精魄！", tips:["进场直奔沙国王定身秒掉，再拉扯蓄力收割暴走沙二郎。"], build:[["法术","定身法 + 聚形散气"],["要点","严禁先杀沙二郎！"]] },
+  { id:"c2-b-shadalar", wiki:"沙大郎", cat:"main", glyph:"郎", tone:"gold", name:"沙大郎", tier:"妖王 · 主线", king:1, area:"不济谷石洞", quest:"阿罗金片 / 飞龙鳞片", reward:"阿罗金片、暗墙【飞龙鳞片】", diff:3, note:"引它撞破（或用幽魂头槌砸开）小佛像墙裂缝拿【飞龙鳞片】！", tips:["站墙前骗冲锋撞出墙缝，绕侧身修脚击杀。"], build:[["法术","定身法 + 聚形散气"],["精魄","幽魂（兼可砸墙）"]] },
+  { id:"c2-b-huxianfeng", wiki:"虎先锋", cat:"main", glyph:"虎", tone:"seal", name:"虎先锋", tier:"妖王 · 主线", king:1, area:"卧虎寺血池", quest:"血池问拳", reward:"法术【铜头铁臂】、虎之锋", diff:5, note:"穿上【锦鳞套装】在血池判定水中自动回血，容错翻倍！", tips:["见他全身变灰施展铜头铁臂立刻停手防弹刀！","聚形散气躲连段 + 三段蓄力抢先手，搭配锦鳞套极稳。"], build:[["披挂","必穿锦鳞套装（血池回血）"],["法术","定身法 + 聚形散气 + 赤潮"]] },
+  { id:"c2-b-shimu", wiki:"石母", cat:"side", glyph:"母", tone:"ink", name:"石母", tier:"头目 · 支线", area:"藏风山凹洞窟", quest:"石中人线", reward:"石之精魄", diff:1, tips:["清刷出的小石精猛敲石母即可。"], build:[["要点","拿完回报河沟石中人"]] },
+  { id:"c2-b-shizhongren", wiki:"石中人", cat:"side", glyph:"石", tone:"gold", name:"石中人", tier:"头目 · 支线", area:"藏风山凹河沟", quest:"解锁商店", reward:"变身【碧尘】、商店（醒酒石/铁弹）", diff:1, tips:["交完石之精魄后挥棍打服，原地坐火刷新买醒酒石与铁弹。"], build:[["要点","买醒酒石开启斯哈哩国"]] },
+  { id:"c2-b-shixianfeng", wiki:"石先锋", cat:"main", glyph:"先", tone:"ink", name:"石先锋", tier:"妖王 · 主线", king:1, area:"碎石台广场", quest:"石之厉", reward:"石之厉", diff:3, note:"集齐 6 颗佛目珠直接交互左大石块唤【石敢当】替你锤死石先锋！", tips:["坐山观虎斗零消耗通关！"], build:[["要点","先集齐 6 颗佛目珠"]] },
+  { id:"c2-b-shigandang", wiki:"石敢当", cat:"side", glyph:"敢", tone:"gold", name:"石敢当", tier:"妖王 · 隐藏", king:1, area:"碎石台广场", quest:"六目唤醒", reward:"五蕴之一【受蕴】、铁石心", diff:4, tips:["锤死石先锋后残血；见其连锤地板放全场震波立起立棍或隐身避开。"], build:[["法术","定身法 + 身外身法"],["棍法","立棍避震波"]] },
+  { id:"c2-b-huchang", wiki:"虎伥", cat:"side", spirit:1, glyph:"伥", tone:"wisp", name:"虎伥", tier:"头目 · 支线", area:"定风庄独木桥", quest:"疯虎前置", reward:"虎伥精魄、【旧拨浪鼓】", diff:3, tips:["桥窄防坠崖！贴中线开猴毛+定身速秒。"], build:[["法术","身外身法 + 定身法"],["要点","必拿旧拨浪鼓"]] },
+  { id:"c2-b-fenghu", wiki:"疯虎", cat:"side", spirit:1, glyph:"疯", tone:"seal", name:"疯虎", tier:"妖王 · 隐藏", king:1, area:"沙门村枯井底", quest:"三摇拨浪鼓", reward:"疯虎精魄、洞箱【五鬼葫芦】", diff:4, tips:["三连扑杀爆发极高，开局猴毛+定身+幽魂抢半血，战后开箱拿五鬼葫芦！"], build:[["法术","身外身法 + 定身法 + 聚形散气"],["酒","羔儿酿 + 虎舍利"]] },
+  { id:"c2-b-huangpao", wiki:"黄袍员外", cat:"side", glyph:"员", tone:"patina", name:"黄袍员外", tier:"头目 · 隐藏前置", area:"枕石坪右高台", quest:"斯哈哩国 3/3", reward:"撞门入隐·斯哈哩国", diff:2, tips:["给完醒酒石与碧藕后高台击败即可撞开古国大门。"], build:[["法术","定身法 + 身外身法"]] },
+  { id:"c2-b-laohu", wiki:"“虎先锋”", cat:"side", glyph:"老", tone:"gold", name:"老虎先锋", tier:"妖王 · 斯哈哩国", king:1, area:"隐·斯哈哩国沙门界", quest:"黄金古国旧事", reward:"通往蝜蝂", diff:3, tips:["重刀慢速高伤，抓收刀硬直开猴毛定身速杀；战前别忘入口打坐⑥。"], build:[["法术","身外身法 + 定身法"]] },
+  { id:"b-fuban", wiki:"蝜蝂", cat:"side", glyph:"蝂", tone:"gold", name:"蝜蝂", tier:"妖王 · 隐藏真结局", king:1, area:"隐·斯哈哩国沙海", quest:"真结局 2/5", reward:"法宝【定风珠】、真结局进度+1", diff:3, tips:["二阶段俯身趴地立刻爬上背拔出佛头【定风珠】，昔日黄风大圣擂鼓砸翻巨虫痛打收官！"], build:[["法术","定身法 + 身外身法"],["奖励","定风珠完克黄风大圣"]] },
+  { id:"c2-b-xiaolilong", wiki:"小骊龙", cat:"side", glyph:"骊", tone:"wisp", name:"小骊龙", tier:"妖王 · 四渎龙神", king:1, area:"枕石坪流沙瀑布", quest:"四渎失管·其二", reward:"龙珠、珍玩【砗磲佩】", diff:4, note:"【绝技逃课】举锤敲地放满屏扩散雷环时，直接跳上场地四周的大石头喝茶免疫全部雷环！", tips:["雷环结束跳下接三段重棍与身外身法，轻松拿下。"], build:[["法术","身外身法 + 定身法"],["抗性","戌狗临时洗几点雷抗"]] },
+  { id:"c2-b-huangfeng", wiki:"黄风大圣", cat:"main", glyph:"圣", tone:"seal", name:"黄风大圣", tier:"妖王 · 章末", king:1, area:"黄风阵·镇风门", quest:"风起黄昏（章末）", reward:"根器【耳听怒】", diff:5, note:"二阶段刮三昧神风瞬间立刻按【定风珠】震散狂风使其跪地大硬直！", tips:["一阶段小心沙化脚踢抓取；二阶段按定风珠→身外身法→定身→幽魂→三段蓄力一套带走大半管血！"], build:[["法宝","必带【定风珠】"],["法术","身外身法 + 定身法 + 聚形散气"],["酒","羔儿酿（虎舍利 + 梭罗琼芽）"]] }
+];
+var c2bl = document.getElementById("c2BossList"), c2Cards = [];
+c2Bosses.forEach(function(b){
+  var card = el("article", { cls:"boss", id:"card-" + b.id, "data-cat":b.cat, "data-spirit":b.spirit ? "1" : "0" });
+  var wikiHref = "https://wiki.biligame.com/wukong/" + encodeURIComponent(b.wiki);
+  card.appendChild(bindRealPic(b.id, hdPortraitArt(b.glyph, b.name, b.area, b.tone), b.name + " · 影神图", "B站悟空Wiki", wikiHref, "portrait"));
+  var hd = el("header");
+  hd.appendChild(el("h4", { text:b.name }));
+  hd.appendChild(el("span", { cls:"tier" + (b.king ? " king" : ""), text:b.tier }));
+  if (b.spirit) hd.appendChild(el("span", { cls:"tag t-spirit", text:"精魄" }));
+  var df = el("span", { cls:"diff" }); df.appendChild(document.createTextNode("难度 ")); df.appendChild(el("i", { text:"●".repeat(b.diff) })); df.appendChild(document.createTextNode("○".repeat(5 - b.diff)));
+  hd.appendChild(df); card.appendChild(hd);
+  var dl = el("dl"); [["位置",b.area],["任务",b.quest],["奖励",b.reward]].forEach(function(p){ dl.appendChild(el("dt",{text:p[0]})); dl.appendChild(el("dd",{text:p[1]})); }); card.appendChild(dl);
+  if (b.note) card.appendChild(el("div", { cls:"note", text:b.note }));
+  var det = el("details"); det.appendChild(el("summary", { text:"打法拆解与推荐配置" }));
+  var ol = el("ol"); b.tips.forEach(function(t){ ol.appendChild(el("li", { text:t })); }); det.appendChild(ol);
+  var bd = el("dl", { cls:"build" }); b.build.forEach(function(p){ bd.appendChild(el("dt",{text:p[0]})); bd.appendChild(el("dd",{text:p[1]})); }); det.appendChild(bd);
+  card.appendChild(det);
+  var lab = el("label", { style:"display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--ink-2);cursor:pointer" });
+  lab.appendChild(check(b.id)); lab.appendChild(document.createTextNode("标记已击败")); card.appendChild(lab);
+  c2bl.appendChild(card); c2Cards.push(card);
+});
+var c2fb = [].slice.call(document.querySelectorAll("[data-c2bfilter]"));
+c2fb.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var f = btn.getAttribute("data-c2bfilter");
+    c2fb.forEach(function(x){ x.setAttribute("aria-pressed", String(x === btn)); });
+    c2Cards.forEach(function(c){
+      var ok = f === "all" || (f === "main" && c.getAttribute("data-cat") === "main") || (f === "side" && c.getAttribute("data-cat") === "side") || (f === "spirit" && c.getAttribute("data-spirit") === "1");
+      c.classList.toggle("hidden-card", !ok);
+    });
+  });
+});
+var allOpen2 = false;
+document.getElementById("c2ToggleAll").addEventListener("click", function(){
+  allOpen2 = !allOpen2; c2Cards.forEach(function(c){ var d = c.querySelector("details"); if (d) d.open = allOpen2; });
+  this.textContent = allOpen2 ? "全部收起打法" : "全部展开打法";
+});
+
+var c2EyeIds = ["c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6"];
+renderTables("c2LootTables", [
+  { g:"六颗佛目珠定位（唤醒石敢当）", cols:["编号","区域","精确位置"], rows:[
+    ["c2-eye-1","佛目珠 ①","藏风山凹","土地庙前大路左侧佛头"],
+    ["c2-eye-2","佛目珠 ②","藏风山凹","土地庙右侧洞口高台佛头"],
+    ["c2-eye-3","佛目珠 ③","藏风山凹","石母洞口日光石台佛头"],
+    ["c2-eye-4","佛目珠 ④","枕石坪","土地庙左前大树/石壁佛头"],
+    ["c2-eye-5","佛目珠 ⑤","枕石坪","石先锋阶梯左悬崖佛头"],
+    ["c2-eye-6","佛目珠 ⑥","碎石台","土地庙旁/木桥尽头佛头"]
+  ]},
+  { g:"土地庙（12）与核心金丹/法宝/材料", cols:["名称","位置","要点"], rows:[
+    ["c2-sh-cunkou","村口 · 土地庙","沙门村","后坡羔儿酿、救戌狗、打坐①、香藤①"],
+    ["c2-sh-buji","不济谷 · 土地庙","沙门村","先杀沙国王、撞墙取飞龙鳞片"],
+    ["c2-sh-zangfeng","藏风山凹","挟魂崖","石母、石中人商店"],
+    ["c2-sh-zhenshi","枕石坪","挟魂崖","黄袍员外、打坐③、小骊龙"],
+    ["c2-sh-suishi","碎石台","挟魂崖","打坐②、石敢当秒石先锋"],
+    ["c2-sh-simen","寺门","卧虎寺","打坐④、虎先锋铜头铁臂"],
+    ["c2-sh-dijiao","地窖","卧虎寺","戌狗炼丹、滑沙拿虎舍利"],
+    ["c2-sh-dingfengqiao","定风桥","黄风阵","无头僧授身外身法"],
+    ["c2-sh-dingfengzhuang","定风庄","黄风阵","香藤②、打坐⑤、虎伥拨浪鼓"],
+    ["c2-sh-zhenfengmen","镇风门","黄风阵","章末黄风大圣"],
+    ["c2-sh-shamenjie","沙门界","隐·斯哈哩国","打坐⑥、老虎先锋"],
+    ["c2-sh-zhenshigu","枕石坪古阵","隐·斯哈哩国","蝜蝂定风珠"],
+    ["c2-i-biou","碧藕金丹","挟魂崖/黄风阵神龛","永久生命上限"],
+    ["c2-i-taiyi","太乙紫金丹","卧虎寺地窖佛龛","永久法力上限"],
+    ["c2-i-jiuzhuan","九转金丹","黄风阵探索金盒","永久气力上限"],
+    ["c2-i-scale","飞龙鳞片","沙大郎佛像墙暗室","开启前两回双龙"],
+    ["c2-i-gaoer","神酒 · 羔儿酿","沙门村起点后陡坡石桌","2槽持续回血神酒"],
+    ["c2-i-wugui","五鬼葫芦","沙门村枯井底宝箱","饮酒大幅加攻"],
+    ["c2-i-sheli","泡酒物 · 虎舍利","卧虎寺滑沙悬空石台","大幅加暴击率"]
+  ]}
+]);
+var eyeBox = document.getElementById("c2EyeDots"), eyeTxt = document.getElementById("c2EyeCountText");
+var eyeEls = c2EyeIds.map(function(id, i){
+  var d = el("span", { cls:"dot-pill", text:String(i + 1) });
+  d.addEventListener("click", function(){ setDone(id, !isDone(id)); });
+  eyeBox.appendChild(d); return d;
+});
+syncers.push(function(){
+  var c = 0; c2EyeIds.forEach(function(id, i){ var ok = isDone(id); if (ok) c++; eyeEls[i].classList.toggle("lit-gold", ok); });
+  eyeTxt.textContent = "佛目珠收集进度：" + c + " / 6 颗" + (c === 6 ? "（已集齐！速去碎石台唤石敢当）" : "");
+});
+
+var gw2 = document.getElementById("c2GourdWine");
+[
+  ["gw-gaoer","羔","羔儿酿（上品 · 2槽神酒）","gold","沙门村起点后陡坡石桌直接拾取。","瞬回 20% + 缓回 25%（共 45%），前中期最强神酒。"],
+  ["gw-wugui","鬼","五鬼葫芦（特品 · 5口）","seal","三摇拨浪鼓跳枯井击败疯虎后开箱。","回复量减半但饮后 20 秒大幅加攻，爆发流神器。"]
+].forEach(function(g){
+  var c = el("div", { cls:"gw-card" });
+  var im = el("img", { src:hdPortraitArt(g[1], g[2].split("（")[0], "第二回", g[3]), alt:g[2], referrerpolicy:"no-referrer" });
+  c.appendChild(im);
+  registerSlot(g[0], im, null, g[2], W2_URL);
+  var bd = el("div"); bd.appendChild(el("h5", { text:g[2] })); bd.appendChild(el("p", { text:g[4] })); bd.appendChild(el("p", { text:g[5] }));
+  c.appendChild(bd); gw2.appendChild(c);
+});
+
+(function initSim(){
+  var attrs = [
+    { k:"hp", n:"五蕴丹 · 生命上限", u:"+15/颗", m:9, r:3 },
+    { k:"mp", n:"太乙丹 · 法力上限", u:"+10/颗", m:9, r:3 },
+    { k:"st", n:"九转丹 · 气力上限", u:"+10/颗", m:9, r:1 },
+    { k:"df", n:"固本丹 · 防御力",   u:"+5/颗",  m:9, r:2 },
+    { k:"th", n:"避雷丹 · 雷蛰耐性", u:"+4/颗",  m:6, r:0 },
+    { k:"fr", n:"四灾耐性丹",       u:"+4/颗",  m:6, r:0 }
+  ];
+  var st = {}, spans = {}; attrs.forEach(function(a){ st[a.k] = 0; });
+  var totIn = document.getElementById("c2ElixirTotal"), remEl = document.getElementById("c2ElixirRem"), grid = document.getElementById("c2SimGrid"), sumEl = document.getElementById("c2SimSummary");
+  function used(){ return attrs.reduce(function(s,a){ return s + st[a.k]; }, 0); }
+  function draw(){
+    var tot = Math.max(1, Math.min(99, parseInt(totIn.value, 10) || 9));
+    remEl.textContent = "剩余：" + (tot - used()) + " 颗（已用 " + used() + "/" + tot + "）";
+    attrs.forEach(function(a){ spans[a.k].textContent = String(st[a.k]); });
+    var out = [];
+    if (st.hp) out.push("生命+" + st.hp*15); if (st.mp) out.push("法力+" + st.mp*10); if (st.st) out.push("气力+" + st.st*10);
+    if (st.df) out.push("防御+" + st.df*5); if (st.th) out.push("雷抗+" + st.th*4); if (st.fr) out.push("灾抗+" + st.fr*4);
+    sumEl.textContent = out.length ? ("总加成：" + out.join(" ｜ ")) : "点击 +/- 或一键推荐配点模拟戌狗炼丹。";
+  }
+  attrs.forEach(function(a){
+    var item = el("div", { cls:"sim-item" });
+    item.appendChild(el("div", null, [el("b",{text:a.n}), el("small",{text:a.u + "（上限" + a.m + "）"})]));
+    var ctrl = el("div", { cls:"sim-ctrl" });
+    var mn = el("button", { type:"button", text:"−" }), vl = el("span", { text:"0" }), pl = el("button", { type:"button", text:"+" });
+    spans[a.k] = vl;
+    mn.addEventListener("click", function(){ if (st[a.k] > 0) { st[a.k]--; draw(); } });
+    pl.addEventListener("click", function(){ var tot = Math.max(1, Math.min(99, parseInt(totIn.value, 10) || 9)); if (st[a.k] < a.m && used() < tot) { st[a.k]++; draw(); } });
+    ctrl.appendChild(mn); ctrl.appendChild(vl); ctrl.appendChild(pl); item.appendChild(ctrl); grid.appendChild(item);
+  });
+  totIn.addEventListener("input", draw);
+  document.getElementById("c2SimPreset").addEventListener("click", function(){
+    var tot = Math.max(1, Math.min(99, parseInt(totIn.value, 10) || 9));
+    attrs.forEach(function(a){ st[a.k] = 0; });
+    var left = tot;
+    attrs.slice(0,4).forEach(function(a){ var add = Math.min(left, a.r); st[a.k] = add; left -= add; });
+    while (left > 0) { var ch = false; for (var i = 0; i < 4 && left > 0; i++) { if (st[attrs[i].k] < attrs[i].m) { st[attrs[i].k]++; left--; ch = true; } } if (!ch) break; }
+    draw();
+  });
+  document.getElementById("c2SimReset").addEventListener("click", function(){ attrs.forEach(function(a){ st[a.k] = 0; }); draw(); toast("已模拟免费重洗"); });
+  draw();
+})();
+
+var c2ml = document.getElementById("c2MedList");
+[
+  ["c2-m-cunkou","亭","① 沙门村·佛亭前","村内佛塔凉亭下方正对神像。"],
+  ["c2-m-suishi","台","② 挟魂崖·碎石台","碎石台土地庙左前方石崖高台。"],
+  ["c2-m-zhenshi","崖","③ 挟魂崖·枕石坪","枕石坪旁荒芜石崖边。"],
+  ["c2-m-wohu","寺","④ 卧虎寺·塑像底","寺门上阶右侧走廊尽头大塑像脚下。"],
+  ["c2-m-dingfeng","凹","⑤ 黄风阵·岩凹内","定风庄大门外右侧岩壁凹槽空地。"],
+  ["c2-m-shamenjie","沙","⑥ 隐·斯哈哩国","沙门界入口右侧石坡上（战老虎先锋前）。"]
+].forEach(function(m){
+  var d = el("div");
+  d.appendChild(el("div", { cls:"glyph", text:m[1] }));
+  d.appendChild(el("h5", { text:m[2] }));
+  d.appendChild(el("p", { text:m[3] }));
+  d.appendChild(el("div", { cls:"single" }, [bindRealPic(m[0], hdSceneArt(m[2], m[3], m[1], "sand"), m[2], "B站悟空Wiki", MED_URL)]));
+  var lab = el("label", { style:"display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-2);cursor:pointer" });
+  lab.appendChild(check(m[0])); lab.appendChild(document.createTextNode("已打坐（+1 灵光点）")); d.appendChild(lab);
+  c2ml.appendChild(d);
+});
+
+var c2ScrollSvg = document.getElementById("c2ScrollSvg");
+function fr2s(x,y,w,h,lbl,st){
+  c2ScrollSvg.appendChild(sv("rect",{x:x,y:y,width:w,height:h,fill:"rgba(22,16,12,.52)",stroke:st,"stroke-dasharray":"5 5","stroke-width":"1.5",rx:"6"}));
+  var t = sv("text",{x:x+10,y:y+22,class:"alabel","font-size":"16",fill:st}); t.textContent = lbl; c2ScrollSvg.appendChild(t);
+}
+fr2s(762,50,214,142,"隐·斯哈哩国","#F6C1B8");
+fr2s(762,232,214,110,"流沙瀑布·小骊龙","#A9E2D1");
+fr2s(762,386,214,124,"枯井·疯虎","#D9C4F8");
+var c2P1s = sv("path",{d:"M125 500 L226 455 L337 439 L236 334 L279 258 L365 234 L534 383 L587 330 L495 197 L543 129 L471 73",class:"routeline",visibility:"hidden"});
+var c2P2s = sv("path",{d:"M337 439 L279 258 L534 383 L851 125 L856 294",class:"bellline",visibility:"hidden"});
+var c2P3s = sv("path",{d:"M611 153 L543 129 L337 439 L226 455 L861 455",class:"drumline",visibility:"hidden"});
+c2ScrollSvg.appendChild(c2P1s); c2ScrollSvg.appendChild(c2P2s); c2ScrollSvg.appendChild(c2P3s);
+
+var c2Svg = document.getElementById("c2Map");
+var d2 = sv("defs",{}), f2 = sv("filter",{id:"sblur",x:"-20%",y:"-20%",width:"140%",height:"140%"}); f2.appendChild(sv("feGaussianBlur",{stdDeviation:"11"})); d2.appendChild(f2); c2Svg.appendChild(d2);
+c2Svg.appendChild(sv("rect",{x:0,y:0,width:1040,height:720,fill:"var(--paper-2)"}));
+c2Svg.appendChild(sv("path",{d:"M55 680 C 40 500 85 260 190 120 C 340 40 580 40 725 135 C 785 265 765 505 685 655 C 515 705 225 705 55 680 Z",fill:"var(--map-land)",filter:"url(#sblur)"}));
+function fr2(x,y,w,h,lbl,st){
+  c2Svg.appendChild(sv("rect",{x:x,y:y,width:w,height:h,fill:"var(--map-hidden)",stroke:st,"stroke-dasharray":"5 5","stroke-width":"1.5",rx:"6"}));
+  var t = sv("text",{x:x+10,y:y+22,class:"alabel","font-size":"18",fill:st}); t.textContent = lbl; c2Svg.appendChild(t);
+}
+fr2(795,65,220,175,"隐·斯哈哩国","var(--seal)"); fr2(795,295,220,130,"流沙瀑布·小骊龙","var(--patina)"); fr2(795,490,220,145,"枯井·疯虎","var(--wisp)");
+[["沙门村",110,648,34],["挟魂崖",125,335,36],["卧虎寺",585,555,34],["黄风阵",385,112,36]].forEach(function(l){
+  var t = sv("text",{x:l[1],y:l[2],class:"alabel","font-size":l[3],opacity:".8"}); t.textContent = l[0]; c2Svg.appendChild(t);
+});
+var c2P1 = sv("path",{d:"M130 620 L235 565 L350 545 L245 415 L290 320 L380 290 L555 475 L610 410 L515 245 L565 160 L490 90",class:"routeline",visibility:"hidden"});
+var c2P2 = sv("path",{d:"M350 545 L290 320 L555 475 L885 155 L890 365",class:"bellline",visibility:"hidden"});
+var c2P3 = sv("path",{d:"M635 190 L565 160 L350 545 L235 565 L895 565",class:"drumline",visibility:"hidden"});
+c2Svg.appendChild(c2P1); c2Svg.appendChild(c2P2); c2Svg.appendChild(c2P3);
+
+initMap({
+  svgId:"c2Map", scrollSvgId:"c2ScrollSvg", filtersId:"c2Filters", sideId:"c2Side", resetBtnId:"c2ResetSel",
+  scrollWrapId:"c2ScrollWrap", schemWrapId:"c2SchemWrap", scrollCanvasId:"c2ScrollCanvas",
+  bgImgId:"c2BgImg", zoomBarId:"c2ZoomBar", tabAttr:"data-c2mapmode",
+  scrollArt:(IMG_OVERRIDE["map-scroll"] || imgCache["map-scroll"] || hdScrollMapArt("ch2")),
+  scrollFallback:hdScrollMapArt("ch2"), scrollSlotKey:"map-scroll",
+  scrollTitle:"第二回官方行旅图《平沙落日图》", scrollCredit:"B站悟空Wiki", scrollHref:W2_URL,
+  schemW:1040, schemH:720,
+  types:{ shrine:{n:"土地庙",c:"var(--gold)"}, boss:{n:"Boss",c:"var(--seal)"}, warn:{n:"防遗漏",c:"#D44B3E"}, med:{n:"打坐",c:"var(--ink-2)"}, item:{n:"道具",c:"var(--gold)"}, spirit:{n:"精魄",c:"var(--wisp)"}, npc:{n:"人物",c:"var(--patina)"} },
+  sideImg:function(m){
+    var b = c2Bosses.filter(function(x){ return x.id === m.id; })[0];
+    var real = IMG_OVERRIDE[m.id] || imgCache[m.id];
+    if (b) return [real || hdPortraitArt(b.glyph, b.name, b.area, b.tone), b.name + " · 影神图", "B站悟空Wiki", "https://wiki.biligame.com/wukong/" + encodeURIComponent(b.wiki), null, "tall", hdPortraitArt(b.glyph, b.name, b.area, b.tone)];
+    return [real || hdSceneArt(m.n, m.a, m.n.slice(0,1), "sand"), m.n, "B站悟空Wiki", W2_URL, null, "", hdSceneArt(m.n, m.a, m.n.slice(0,1), "sand")];
+  },
+  marks:[
+    {id:"c2-sh-cunkou",type:"shrine",x:130,y:620,n:"村口",a:"沙门村",d:"后坡拿羔儿酿，河沟救戌狗。"},
+    {id:"c2-b-shaguo",type:"warn",x:235,y:565,n:"沙国王父子",a:"沙门村大院",d:"先杀沙国王再杀沙二郎必得精魄！",card:1,spirit:1},
+    {id:"c2-sh-buji",type:"shrine",x:350,y:545,n:"不济谷",a:"沙门村",d:"沙大郎撞佛像墙取飞龙鳞片。"},
+    {id:"c2-i-scale",type:"warn",x:410,y:575,n:"飞龙鳞片",a:"沙大郎墙缝",d:"引撞或幽魂头槌砸开小佛像墙开箱。"},
+    {id:"c2-sh-zangfeng",type:"shrine",x:245,y:415,n:"藏风山凹",a:"挟魂崖",d:"石母、石中人商店（醒酒石）、佛目珠①②③。"},
+    {id:"c2-sh-zhenshi",type:"shrine",x:290,y:320,n:"枕石坪",a:"挟魂崖",d:"黄袍员外、佛目珠④⑤、流沙瀑布入口。"},
+    {id:"c2-sh-suishi",type:"shrine",x:380,y:290,n:"碎石台",a:"挟魂崖",d:"交 6 颗佛目珠唤石敢当锤死石先锋！"},
+    {id:"c2-b-shigandang",type:"boss",x:375,y:248,n:"石敢当",a:"碎石台",d:"得受蕴。",card:1},
+    {id:"c2-sh-simen",type:"shrine",x:555,y:475,n:"寺门",a:"卧虎寺",d:"赠黄袍员外碧藕、血池虎先锋。"},
+    {id:"c2-b-huxianfeng",type:"boss",x:615,y:460,n:"虎先锋",a:"卧虎寺血池",d:"穿锦鳞套血池回血！得铜头铁臂。",card:1},
+    {id:"c2-sh-dijiao",type:"shrine",x:610,y:410,n:"地窖",a:"卧虎寺",d:"戌狗炼丹与滑沙拿虎舍利。"},
+    {id:"c2-sh-dingfengqiao",type:"shrine",x:515,y:245,n:"定风桥",a:"黄风阵",d:"无头僧授身外身法。"},
+    {id:"c2-sh-dingfengzhuang",type:"shrine",x:565,y:160,n:"定风庄",a:"黄风阵",d:"落伽香藤②、打坐⑤、摇鼓点①。"},
+    {id:"c2-b-huchang",type:"boss",x:635,y:190,n:"虎伥",a:"独木桥",d:"得旧拨浪鼓。",card:1,spirit:1},
+    {id:"c2-b-huangfeng",type:"boss",x:490,y:90,n:"黄风大圣",a:"镇风门",d:"定风珠破三昧神风夺耳听怒。",card:1},
+    {id:"b-fuban",type:"boss",x:885,y:155,n:"蝜蝂",a:"隐·斯哈哩国",d:"得定风珠，真结局 2/5。",card:1,hidden:1},
+    {id:"c2-b-xiaolilong",type:"boss",x:890,y:365,n:"小骊龙",a:"流沙瀑布",d:"敲地放雷环跳大石头逃课！",card:1,hidden:1},
+    {id:"c2-b-fenghu",type:"boss",x:895,y:565,n:"疯虎",a:"沙门村枯井",d:"三摇拨浪鼓跳井，开箱拿五鬼葫芦！",card:1,spirit:1,hidden:1},
+    {id:"c2-m-cunkou",type:"med",x:165,y:578,n:"打坐①",left:1,a:"沙门村",d:"+1 灵光点。"},
+    {id:"c2-m-wohu",type:"med",x:535,y:525,n:"打坐④",left:1,a:"卧虎寺",d:"+1 灵光点。"}
+  ]
+});
+bindRouteToggle(document.getElementById("c2RouteMainBtn"), [c2P1, c2P1s], "显示主线路线", "隐藏主线路线");
+bindRouteToggle(document.getElementById("c2RouteSecretBtn"), [c2P2, c2P2s], "显示斯哈哩国与飞龙鳞片线", "隐藏斯哈哩国线");
+bindRouteToggle(document.getElementById("c2RouteDrumBtn"), [c2P3, c2P3s], "显示拨浪鼓疯虎支线", "隐藏拨浪鼓路线");
+bindChapterProg("ch2", "ch2prog");
+
+/* Automatically resolve real game images from BWIKI on load */
+hydrateWikiTargets(WIKI_TARGETS, false);
+var rbtn2 = document.getElementById("refreshImgBtn");
+if (rbtn2) rbtn2.addEventListener("click", function(){ toast("正在从 B站悟空Wiki 拉取最新游戏原图..."); hydrateWikiTargets(WIKI_TARGETS, true); });
+
+syncAll("*");
+})();
+</script>
+</body>
+</html>
