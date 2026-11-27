@@ -705,6 +705,65 @@ footer{margin-top:40px;border-top:1px solid var(--line);background:var(--paper-2
 .map-zoom-bar button:hover{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
 .map-zoom-bar span{min-width:40px;text-align:center;color:var(--gold);font-weight:700}
 
+
+/* Ali213-Inspired Interactive Map Console & Fullscreen Upgrade */
+.map-zones{
+  display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;
+  border-bottom:1px solid var(--line);background:var(--paper-2);align-items:center;
+}
+.map-zones .z-lbl{font-size:12.5px;color:var(--smoke);margin-right:4px;white-space:nowrap}
+.map-zones button{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:4px;padding:3px 10px;font-size:13px;cursor:pointer;transition:all .15s;
+}
+.map-zones button:hover{border-color:var(--gold);color:var(--gold)}
+.map-zones button[aria-pressed="true"]{
+  background:var(--gold);border-color:var(--gold);color:#14120E;font-weight:700;
+}
+.map-toolbar{
+  display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;
+  border-bottom:1px solid var(--line-soft);background:var(--card);align-items:center;
+}
+.map-search{
+  flex:1 1 180px;min-width:150px;max-width:280px;
+  padding:4px 10px;border:1px solid var(--line-strong);border-radius:4px;
+  background:var(--paper-2);color:var(--ink);font-size:13.5px;font-family:var(--body-font);
+}
+.map-search:focus{outline:none;border-color:var(--gold)}
+.map-ctrl-btn{
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+  border-radius:4px;padding:3px 9px;font-size:12.5px;cursor:pointer;white-space:nowrap;
+}
+.map-ctrl-btn:hover{border-color:var(--gold);color:var(--gold)}
+.map-ctrl-btn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:700}
+.map-stat-pill{margin-left:auto;font-size:12.5px;color:var(--smoke);white-space:nowrap}
+.filters .cnt{
+  font-size:11.5px;color:var(--smoke);background:var(--wash);
+  padding:0 5px;border-radius:999px;margin-left:2px;
+}
+.filters button[aria-pressed="true"] .cnt{color:var(--gold)}
+.map-tip{
+  position:absolute;z-index:12;pointer-events:none;display:none;
+  max-width:260px;padding:7px 10px;border-radius:5px;
+  background:rgba(16,17,21,.95);border:1px solid var(--gold);
+  color:#F4EEE2;font-size:12.5px;line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.55);
+}
+.map-tip b{color:var(--gold);display:block;font-size:13.5px;margin-bottom:2px}
+.map-tip small{color:#C8BFA8;display:block}
+.map-svg.compact-lbl .mk:not(.major):not(.sel):not(:hover) .mlabel{opacity:0}
+.map-svg .mk .mlabel{transition:opacity .15s}
+.mapbox.is-full{
+  position:fixed;inset:12px;z-index:85;grid-template-columns:minmax(0,1fr) 340px;
+  border:2px solid var(--gold);box-shadow:0 0 0 9999px rgba(6,7,9,.82);
+}
+.mapbox.is-full .mapstage{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.mapbox.is-full .map-viewport{flex:1;overflow:auto}
+.mapbox.is-full .map-scroll-wrap{max-height:none;height:100%}
+.mapbox.is-full .side{overflow-y:auto;height:100%}
+@media (max-width:940px){
+  .mapbox.is-full{inset:6px;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 230px}
+}
+
 /* Custom Uploaded Calligraphy Fonts (Headings Only) + System KaiTi (Body & UI) */
 @font-face{
   font-family:"XiaXingKai";
@@ -911,7 +970,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
           </div>
         </div>
         <aside class="side" id="side" aria-live="polite">
-          <p class="empty">点击左侧地图任意标记，查看影神图/高清实景、走法说明并勾选完成。</p>
+          <p class="empty">已收录黑风山全部土地庙、Boss、打坐、道具、精魄、洪钟与人物！支持顶部区域快跳、搜索、全屏与一键显隐。</p>
           <div class="legend">支持「官方行旅图卷」与「水墨示意图」双模式无缝切换，勾选进度与路线完全同步。右侧虚线框为隐藏「隐·旧观音禅院」。</div>
         </aside>
       </div>
@@ -1552,54 +1611,169 @@ function initMap(cfg){
       side = document.getElementById(cfg.sideId);
   if (!svg || !fl || !side) return;
 
+  var mapbox = fl.closest(".mapbox");
+  var stage = fl.closest(".mapstage");
+  var viewport = stage ? stage.querySelector(".map-viewport") : null;
+
+  var tipEl = null;
+  if (viewport) {
+    tipEl = el("div", { cls:"map-tip", "aria-hidden":"true" });
+    viewport.appendChild(tipEl);
+  }
+
+  var zoneBtns = [];
+  if (stage && cfg.zones && cfg.zones.length) {
+    var zBar = el("div", { cls:"map-zones" });
+    zBar.appendChild(el("span", { cls:"z-lbl", text:"区域定位：" }));
+    cfg.zones.forEach(function(z, idx){
+      var zb = el("button", { type:"button", "aria-pressed": idx === 0 ? "true" : "false", text:z.n });
+      zb.addEventListener("click", function(){
+        zoneBtns.forEach(function(x){ x.setAttribute("aria-pressed", String(x === zb)); });
+        if (typeof applyZone === "function") applyZone(z);
+      });
+      zBar.appendChild(zb);
+      zoneBtns.push(zb);
+    });
+    stage.insertBefore(zBar, fl);
+  }
+
+  var searchQuery = "";
+  var forceAllLabels = false;
+  var statPill = null;
+  var labelBtn = null;
+  if (stage) {
+    var tBar = el("div", { cls:"map-toolbar" });
+    var sInput = el("input", { type:"search", cls:"map-search", placeholder:"搜索点位（如：打坐、金丹、马哥、精魄）...", "aria-label":"搜索地图点位" });
+    sInput.addEventListener("input", function(){
+      searchQuery = (sInput.value || "").trim().toLowerCase();
+      refresh();
+    });
+    tBar.appendChild(sInput);
+
+    var showAllBtn = el("button", { type:"button", cls:"map-ctrl-btn", text:"显示全部" });
+    showAllBtn.addEventListener("click", function(){
+      Object.keys(shown).forEach(function(k){ shown[k] = true; });
+      catBtns.forEach(function(o){ o.btn.setAttribute("aria-pressed", "true"); });
+      hideDone = false;
+      if (hb) { hb.setAttribute("aria-pressed", "false"); hb.textContent = "隐藏已完成"; }
+      searchQuery = ""; sInput.value = "";
+      refresh();
+    });
+    tBar.appendChild(showAllBtn);
+
+    var hideAllBtn = el("button", { type:"button", cls:"map-ctrl-btn", text:"隐藏全部" });
+    hideAllBtn.addEventListener("click", function(){
+      Object.keys(shown).forEach(function(k){ shown[k] = false; });
+      catBtns.forEach(function(o){ o.btn.setAttribute("aria-pressed", "false"); });
+      refresh();
+    });
+    tBar.appendChild(hideAllBtn);
+
+    labelBtn = el("button", { type:"button", cls:"map-ctrl-btn", "aria-pressed":"false", text:"全部标签" });
+    labelBtn.addEventListener("click", function(){
+      forceAllLabels = !forceAllLabels;
+      labelBtn.setAttribute("aria-pressed", String(forceAllLabels));
+      updateLabelMode();
+    });
+    tBar.appendChild(labelBtn);
+
+    if (mapbox) {
+      var fsBtn = el("button", { type:"button", cls:"map-ctrl-btn", "aria-pressed":"false", text:"全屏地图" });
+      fsBtn.addEventListener("click", function(){
+        var on = !mapbox.classList.contains("is-full");
+        mapbox.classList.toggle("is-full", on);
+        fsBtn.setAttribute("aria-pressed", String(on));
+        fsBtn.textContent = on ? "退出全屏" : "全屏地图";
+      });
+      tBar.appendChild(fsBtn);
+    }
+
+    statPill = el("span", { cls:"map-stat-pill" });
+    tBar.appendChild(statPill);
+    stage.insertBefore(tBar, fl);
+  }
+
   var layer = sv("g", {}); svg.appendChild(layer);
   var scrollLayer = scrollSvg ? sv("g", {}) : null;
   if (scrollSvg && scrollLayer) scrollSvg.appendChild(scrollLayer);
 
   var shown = {}; Object.keys(cfg.types).forEach(function(k){ shown[k] = true; });
   var hideDone = false;
+  var currentZoomPct = 100;
+
+  function matchesCategory(m){
+    if (shown[m.type]) return true;
+    if (m.spirit && shown.spirit) return true;
+    return false;
+  }
 
   function shapeFor(m, isScroll){
     var g = sv("g", {}), c = cfg.types[m.type].c;
-    g.appendChild(sv("circle", { cx:0, cy:0, r:15, fill:"transparent", class:"hit" }));
-    g.appendChild(sv("circle", { cx:0, cy:0, r:15, class:"ring" }));
-    if (isScroll) {
-      /* Authentic in-game circular backing disc for high contrast on painted scroll */
-      g.appendChild(sv("circle", { cx:0, cy:0, r:11.5, fill:"rgba(22,19,16,.84)", stroke: m.type === "shrine" ? "#F3E8CE" : c, "stroke-width":"1.8" }));
-    }
+    g.appendChild(sv("circle", { cx:0, cy:0, r:14, fill:"transparent", class:"hit" }));
+    g.appendChild(sv("circle", { cx:0, cy:0, r:14.5, class:"ring" }));
+    var bgFill = isScroll ? "rgba(20,17,14,.88)" : "var(--card)";
+    var strokeCol = m.type === "shrine" ? (isScroll ? "#F3E8CE" : c) : c;
+    g.appendChild(sv("circle", { cx:0, cy:0, r: isScroll ? 10.5 : 10, fill:bgFill, stroke:strokeCol, "stroke-width":"1.8" }));
+
     if (m.type === "shrine") {
-      g.appendChild(sv("path", { d:"M-7.5 -1.5 L0 -8.5 L7.5 -1.5 Z", fill: isScroll ? "#F3E8CE" : c }));
-      g.appendChild(sv("rect", { x:-5, y:-1.5, width:10, height:7.5, fill: isScroll ? "#241E17" : "var(--paper)", stroke: isScroll ? "#F3E8CE" : c, "stroke-width":"1.6" }));
+      g.appendChild(sv("path", { d:"M-6 -1 L0 -6.8 L6 -1 Z", fill: isScroll ? "#F3E8CE" : c }));
+      g.appendChild(sv("rect", { x:-4.2, y:-1, width:8.4, height:6.2, fill: isScroll ? "#241E17" : "var(--paper)", stroke: isScroll ? "#F3E8CE" : c, "stroke-width":"1.4" }));
     } else if (m.type === "boss") {
-      g.appendChild(sv("circle", { cx:0, cy:0, r: isScroll ? 6.8 : 8, fill:c }));
-      if (!isScroll) g.appendChild(sv("circle", { cx:0, cy:0, r:11, fill:"none", stroke:c, "stroke-width":"1.2" }));
-      if (m.spirit) g.appendChild(sv("circle", { cx:8, cy:-8, r:3.6, fill:"var(--wisp)" }));
+      g.appendChild(sv("circle", { cx:0, cy:0, r:5.6, fill:c }));
+      if (m.spirit) g.appendChild(sv("circle", { cx:7.5, cy:-7.5, r:3.6, fill:"var(--wisp)", stroke:"#111", "stroke-width":"1" }));
     } else if (m.type === "warn") {
-      g.appendChild(sv("path", { d:"M0 -8.5 L8.5 7 L-8.5 7 Z", fill:c }));
-      var ex = sv("text", { x:0, y:4.5, "text-anchor":"middle", fill:"#fff", "font-size":"10.5", "font-weight":"900" }); ex.textContent = "!"; g.appendChild(ex);
+      g.appendChild(sv("path", { d:"M0 -6.5 L6.8 5.2 L-6.8 5.2 Z", fill:c }));
+      var ex = sv("text", { x:0, y:3.8, "text-anchor":"middle", fill:"#fff", "font-size":"9.5", "font-weight":"900" }); ex.textContent = "!"; g.appendChild(ex);
     } else if (m.type === "bell") {
-      g.appendChild(sv("path", { d:"M-6 5 C -6 -2 -4.5 -7 0 -7 C 4.5 -7 6 -2 6 5 Z", fill:c }));
-      g.appendChild(sv("rect", { x:-7.5, y:5, width:15, height:2.2, fill:c }));
+      g.appendChild(sv("path", { d:"M-5 4 C -5 -1.5 -3.8 -5.5 0 -5.5 C 3.8 -5.5 5 -1.5 5 4 Z", fill:c }));
+      g.appendChild(sv("rect", { x:-6.5, y:4, width:13, height:2, fill:c }));
     } else if (m.type === "med") {
-      g.appendChild(sv("circle", { cx:0, cy:0, r:7, fill: isScroll ? "#1E1A15" : "var(--paper)", stroke: isScroll ? "#E8D5A8" : c, "stroke-width":"2" }));
-      g.appendChild(sv("circle", { cx:0, cy:0, r:3, fill: isScroll ? "#E8D5A8" : c }));
+      g.appendChild(sv("circle", { cx:0, cy:0, r:5.6, fill:"none", stroke: isScroll ? "#EFE2BC" : c, "stroke-width":"1.8" }));
+      g.appendChild(sv("circle", { cx:0, cy:0, r:2.4, fill: isScroll ? "#EFE2BC" : c }));
     } else if (m.type === "item") {
-      g.appendChild(sv("rect", { x:-5.5, y:-5.5, width:11, height:11, fill:c, transform:"rotate(45)" }));
+      g.appendChild(sv("rect", { x:-4.6, y:-4.6, width:9.2, height:9.2, fill:c, transform:"rotate(45)" }));
     } else if (m.type === "spirit") {
-      g.appendChild(sv("path", { d:"M0 -8.5 C 5 -2.5 7 2.5 0 8 C -7 2.5 -5 -2.5 0 -8.5 Z", fill:c }));
+      g.appendChild(sv("path", { d:"M0 -6.8 C 4.5 -1.8 5.5 2 0 6.5 C -5.5 2 -4.5 -1.8 0 -6.8 Z", fill:c }));
     } else {
-      g.appendChild(sv("rect", { x:-5.5, y:-5.5, width:11, height:11, fill: isScroll ? "#1E1A15" : "var(--paper)", stroke:c, "stroke-width":"2" }));
+      g.appendChild(sv("circle", { cx:0, cy:-2.4, r:2.5, fill:c }));
+      g.appendChild(sv("path", { d:"M-5 5.2 C -4.8 1.5 4.8 1.5 5 5.2 Z", fill:c }));
     }
     return g;
   }
 
+  function showTip(m, ev){
+    if (!tipEl || !viewport) return;
+    var vr = viewport.getBoundingClientRect();
+    var lx = ev.clientX - vr.left + 14;
+    var ly = ev.clientY - vr.top - 12;
+    if (lx > vr.width - 270) lx = Math.max(8, ev.clientX - vr.left - 265);
+    if (ly < 8) ly = 12;
+    if (ly > vr.height - 95) ly = Math.max(8, vr.height - 100);
+    tipEl.innerHTML = "";
+    tipEl.appendChild(el("b", { text:"[" + cfg.types[m.type].n + "] " + m.n }));
+    tipEl.appendChild(el("small", { text:m.a + (isDone(m.id) ? " · 已完成" : "") }));
+    tipEl.appendChild(document.createTextNode(m.d));
+    tipEl.style.left = lx + "px";
+    tipEl.style.top = ly + "px";
+    tipEl.style.display = "block";
+  }
+  function hideTip(){ if (tipEl) tipEl.style.display = "none"; }
+
+  function isMajorPin(m){
+    return m.type === "shrine" || m.type === "warn" || !!m.major;
+  }
+
   function makePin(m, x, y, leftFlag, isScroll){
-    var g = sv("g", { class:"mk", transform:"translate(" + x + " " + y + ")", tabindex:"0", role:"button", "aria-label":cfg.types[m.type].n + "：" + m.n });
+    var cls = "mk" + (isMajorPin(m) ? " major" : "");
+    var g = sv("g", { class:cls, transform:"translate(" + x + " " + y + ")", tabindex:"0", role:"button", "aria-label":cfg.types[m.type].n + "：" + m.n });
     g.appendChild(shapeFor(m, isScroll));
-    var lbl = sv("text", leftFlag ? { x:-14, y:4.5, class:"mlabel", "text-anchor":"end" } : { x:14, y:4.5, class:"mlabel" });
+    var lbl = sv("text", leftFlag ? { x:-13, y:4.5, class:"mlabel", "text-anchor":"end" } : { x:13, y:4.5, class:"mlabel" });
     lbl.textContent = m.n.replace(/（.*）/, "");
     g.appendChild(lbl);
     g.addEventListener("click", function(ev){ ev.stopPropagation(); selectPin(m.id); });
+    g.addEventListener("mouseenter", function(ev){ showTip(m, ev); });
+    g.addEventListener("mousemove", function(ev){ showTip(m, ev); });
+    g.addEventListener("mouseleave", hideTip);
     g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPin(m.id); } });
     return g;
   }
@@ -1618,9 +1792,19 @@ function initMap(cfg){
     }
   });
 
+  function updateLabelMode(visCount){
+    var vc = typeof visCount === "number" ? visCount : cfg.marks.filter(function(m){ return m._el.style.display !== "none"; }).length;
+    var compact = !forceAllLabels && currentZoomPct < 140 && vc > 18 && !searchQuery;
+    svg.classList.toggle("compact-lbl", compact);
+    if (scrollSvg) scrollSvg.classList.toggle("compact-lbl", compact);
+  }
+
   function refresh(){
+    var visCount = 0;
     cfg.marks.forEach(function(m){
-      var vis = (shown[m.type] || (m.spirit && shown.spirit)) && !(hideDone && isDone(m.id));
+      var hitSearch = !searchQuery || (m.n + " " + m.a + " " + m.d).toLowerCase().indexOf(searchQuery) !== -1;
+      var vis = matchesCategory(m) && hitSearch && !(hideDone && isDone(m.id));
+      if (vis) visCount++;
       m._el.style.display = vis ? "" : "none";
       m._el.classList.toggle("donepin", isDone(m.id));
       if (m._selEl) {
@@ -1628,17 +1812,24 @@ function initMap(cfg){
         m._selEl.classList.toggle("donepin", isDone(m.id));
       }
     });
+    if (statPill) statPill.textContent = "显示 " + visCount + " / " + cfg.marks.length + " 点位";
+    updateLabelMode(visCount);
   }
   syncers.push(refresh);
 
+  var catBtns = [];
   Object.keys(cfg.types).forEach(function(k){
+    var count = cfg.marks.filter(function(m){ return m.type === k || (k === "spirit" && m.spirit); }).length;
     var b = el("button", { type:"button", "aria-pressed":"true" });
     var sw = el("span", { cls:"sw" }); sw.style.background = cfg.types[k].c;
     sw.style.borderRadius = (k === "boss" || k === "med") ? "50%" : "2px";
     if (k === "item") sw.style.transform = "rotate(45deg) scale(.8)";
-    b.appendChild(sw); b.appendChild(document.createTextNode(cfg.types[k].n));
+    b.appendChild(sw);
+    b.appendChild(document.createTextNode(cfg.types[k].n));
+    b.appendChild(el("span", { cls:"cnt", text:String(count) }));
     b.addEventListener("click", function(){ shown[k] = !shown[k]; b.setAttribute("aria-pressed", String(shown[k])); refresh(); });
     fl.appendChild(b);
+    catBtns.push({ k:k, btn:b });
   });
 
   var hb = el("button", { type:"button", cls:"hide-done-btn", "aria-pressed":"false", text:"隐藏已完成" });
@@ -1656,6 +1847,9 @@ function initMap(cfg){
     if (!m) { side.innerHTML = defHTML; return; }
     var badge = el("span", { cls:"tag", text:cfg.types[m.type].n }); badge.style.color = cfg.types[m.type].c; badge.style.marginLeft = "0";
     side.appendChild(badge);
+    if (m.spirit && m.type !== "spirit") {
+      side.appendChild(el("span", { cls:"tag t-spirit", text:"可收精魄" }));
+    }
     side.appendChild(el("h4", { text:m.n }));
     side.appendChild(el("div", { cls:"loc", text:m.a + (m.hidden ? " · 隐藏/回访" : "") }));
     if (cfg.sideImg) {
@@ -1669,6 +1863,7 @@ function initMap(cfg){
     if (m.card) {
       var go = el("button", { cls:"btn ghost sm", type:"button", text:"查看打法与配置 →" });
       go.addEventListener("click", function(){
+        if (mapbox && mapbox.classList.contains("is-full")) mapbox.classList.remove("is-full");
         var c = document.getElementById("card-" + m.id);
         if (c) { c.classList.remove("hidden-card"); var d = c.querySelector("details"); if (d) d.open = true; c.scrollIntoView({ behavior:"smooth", block:"start" }); }
       });
@@ -1678,7 +1873,7 @@ function initMap(cfg){
   var rb = document.getElementById(cfg.resetBtnId);
   if (rb) rb.addEventListener("click", function(){ selectPin(null); });
 
-  /* Dual-Mode Tab Switcher + Zoom & Drag-to-Pan for Official Scroll View */
+  var applyZone = null;
   if (cfg.scrollWrapId && cfg.schemWrapId && cfg.tabAttr) {
     var swEl = document.getElementById(cfg.scrollWrapId),
         scEl = document.getElementById(cfg.schemWrapId),
@@ -1709,26 +1904,54 @@ function initMap(cfg){
       }
     }
 
-    /* Zoom levels & mouse drag-to-pan */
     if (zmBar && cnv && swEl) {
-      var levels = [100, 135, 175, 220], zIdx = 0;
+      var levels = [100, 140, 185, 240], zIdx = 0;
       var zLbl = zmBar.querySelector("[data-zoom-label]");
       function applyZoom(nextIdx){
         zIdx = Math.max(0, Math.min(levels.length - 1, nextIdx));
-        var pct = levels[zIdx];
-        cnv.style.width = pct + "%";
-        if (zLbl) zLbl.textContent = pct + "%";
+        currentZoomPct = levels[zIdx];
+        cnv.style.width = currentZoomPct + "%";
+        if (zLbl) zLbl.textContent = currentZoomPct + "%";
+        updateLabelMode();
       }
+      applyZone = function(z){
+        if (!z || z.all) {
+          applyZoom(0);
+          swEl.scrollTo({ left:0, top:0, behavior:"smooth" });
+          return;
+        }
+        if (!swEl.classList.contains("on")) {
+          var sTab = document.querySelector("[" + cfg.tabAttr + '="scroll"]');
+          if (sTab) sTab.click();
+        }
+        applyZoom(z.zIdx || 2);
+        setTimeout(function(){
+          var tw = cnv.scrollWidth, th = cnv.scrollHeight;
+          var targetX = Math.max(0, (z.cx / 1000) * tw - swEl.clientWidth / 2);
+          var targetY = Math.max(0, (z.cy / 580) * th - swEl.clientHeight / 2);
+          swEl.scrollTo({ left:targetX, top:targetY, behavior:"smooth" });
+        }, 60);
+      };
+
       zmBar.addEventListener("click", function(ev){
         var act = ev.target && ev.target.getAttribute("data-zoom");
         if (!act) return;
         if (act === "in") applyZoom(zIdx + 1);
         else if (act === "out") applyZoom(zIdx - 1);
-        else if (act === "reset") { applyZoom(0); swEl.scrollTo({ left:0, top:0, behavior:"smooth" }); }
+        else if (act === "reset") {
+          applyZoom(0); swEl.scrollTo({ left:0, top:0, behavior:"smooth" });
+          zoneBtns.forEach(function(x, i){ x.setAttribute("aria-pressed", String(i === 0)); });
+        }
         else if (act === "raw" && bgImg) {
           openLB(bgImg.src, cfg.scrollTitle || "官方行旅图原画", cfg.scrollCredit || "B站悟空Wiki", cfg.scrollHref || "");
         }
       });
+
+      swEl.addEventListener("wheel", function(ev){
+        if (!ev.ctrlKey && !ev.shiftKey) return;
+        ev.preventDefault();
+        applyZoom(zIdx + (ev.deltaY < 0 ? 1 : -1));
+      }, { passive:false });
 
       var dragging = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
       swEl.addEventListener("mousedown", function(e){
@@ -1748,8 +1971,8 @@ function initMap(cfg){
       });
     }
   }
+  refresh();
 }
-
 
 
 var W = "https://patchwiki.biligame.com/images/wukong/";
@@ -2176,39 +2399,49 @@ initMap({
     if (por[m.id]) return [por[m.id], m.n + " · 影神图", WK, srcWK, por[m.id], "tall"];
     return null;
   },
+  zones:[{"n": "全境总览", "all": true}, {"n": "苍狼林", "cx": 420, "cy": 190, "zIdx": 2}, {"n": "翠竹林", "cx": 535, "cy": 430, "zIdx": 2}, {"n": "黑风洞与见谛峰", "cx": 170, "cy": 345, "zIdx": 2}, {"n": "隐·旧观音禅院", "cx": 860, "cy": 425, "zIdx": 2}],
   marks:[
-    {id:"r-shrine1",type:"shrine",x:205,y:575,sx:364,sy:202,sleft:true,n:"前山 土地庙",a:"苍狼林",d:"第一座土地庙，上香得缩地青符与行旅图。"},
-    {id:"x-linwai",type:"shrine",x:345,y:478,sx:465,sy:228,sleft:true,n:"林外 土地庙",a:"苍狼林",d:"广智与幽魂枢纽，瀑布后通尺木间。"},
-    {id:"r-shrine-gy",type:"shrine",x:470,y:392,sx:558,sy:169,n:"观音禅院",a:"苍狼林",d:"灵虚子把守，后殿藏碧藕金丹。"},
-    {id:"x-houshan",type:"shrine",x:570,y:470,sx:549,sy:397,n:"后山",a:"翠竹林",d:"下阶梯左洞见马哥与打坐②。"},
-    {id:"x-shejing",type:"shrine",x:690,y:540,sx:522,sy:415,sleft:true,n:"蛇径",a:"翠竹林",d:"葫芦仙人点化、波里个浪、广谋。"},
-    {id:"x-baiwu",type:"shrine",x:800,y:445,sx:559,sy:446,n:"白雾泽",a:"翠竹林",d:"落伽香藤、洞内申猴、白衣秀士。"},
-    {id:"x-dongwai",type:"shrine",x:760,y:290,sx:221,sy:446,n:"洞外",a:"黑风洞",d:"黑风洞入口一带。"},
-    {id:"x-dongnei",type:"shrine",x:640,y:228,sx:97,sy:423,n:"洞内",a:"黑风洞",d:"黑风大王战场与三冬虫绿缸。"},
-    {id:"x-jiandi",type:"shrine",x:505,y:120,sx:211,sy:256,n:"见谛峰",a:"黑风洞",d:"章末黑熊精前最后土地庙。"},
-    {id:"x-zhengdian",type:"shrine",x:850,y:630,sx:835,sy:468,n:"正殿",a:"隐·旧观音禅院",d:"敲满三钟传送进入。",hidden:1},
-    {id:"b-guhuyuan",type:"boss",x:250,y:600,sx:408,sy:174,n:"牯护院",a:"前山",d:"战中习得「定身法」。",card:1},
-    {id:"b-youhun",type:"boss",x:300,y:505,sx:496,sy:212,n:"幽魂",a:"林外空地",d:"【三钟前必杀】掉毕业级幽魂精魄与猫睛宝串。",card:1,spirit:1},
-    {id:"b-guangzhi",type:"boss",x:372,y:448,sx:392,sy:134,n:"广智",a:"林外左院",d:"得变身「赤潮」，身后第一口钟。",card:1},
-    {id:"b-lingxuzi",type:"boss",x:505,y:345,sx:528,sy:188,n:"灵虚子",a:"观音禅院",d:"弱火，赤潮速杀得白脸子。",card:1},
-    {id:"b-bolige",type:"boss",x:640,y:585,sx:442,sy:456,sleft:true,n:"波里个浪",a:"蛇径溪谷",d:"精魄 + 小活师。",card:1,spirit:1},
-    {id:"b-guangmou",type:"boss",x:718,y:512,sx:588,sy:422,n:"广谋",a:"蛇径深处",d:"掉精魄，后山坡藏第二口钟。",card:1,spirit:1},
-    {id:"b-baiyi",type:"boss",x:835,y:415,sx:498,sy:494,n:"白衣秀士",a:"白雾泽",d:"双阶段强敌，左侧小道亭中藏第三口钟。",card:1},
-    {id:"b-heifeng",type:"boss",x:612,y:250,sx:150,sy:408,n:"黑风大王",left:1,a:"黑风洞·洞内",d:"习得「聚形散气」。",card:1},
-    {id:"b-heixiong",type:"boss",x:535,y:92,sx:116,sy:222,n:"黑熊精",a:"见谛峰",d:"章末妖王，带辟火罩夺「眼看喜」。",card:1},
-    {id:"b-jinchi",type:"boss",x:850,y:596,sx:835,sy:418,n:"金池长老",a:"隐·旧观音禅院",d:"真结局前置 1/5，战后摸老狼拿辟火罩。",card:1,hidden:1},
-    {id:"b-chiran",type:"boss",x:245,y:392,sx:310,sy:134,sleft:true,n:"赤髯龙",a:"尺木间",d:"二回拿飞龙鳞片后回访。",card:1,hidden:1},
-    {id:"bell-1",type:"bell",x:392,y:428,sx:360,sy:106,n:"第一口钟",a:"广智身后",d:"三钟 1/3。"},
-    {id:"bell-2",type:"bell",x:748,y:472,sx:625,sy:396,n:"第二口钟",a:"广谋后山坡",d:"三钟 2/3。"},
-    {id:"bell-3",type:"bell",x:868,y:392,sx:442,sy:508,sleft:true,n:"第三口钟",a:"白衣秀士左亭",d:"敲满传送旧观音禅院（3/3）。"},
-    {id:"m-cangl",type:"med",x:262,y:540,sx:418,sy:254,sleft:true,n:"打坐①",a:"苍狼林山亭",d:"+1 灵光点。"},
-    {id:"m-cuizhu",type:"med",x:592,y:500,sx:586,sy:372,n:"打坐②",left:1,a:"翠竹林岩洞",d:"+1 灵光点，马天霸同洞。"},
-    {id:"m-heifeng",type:"med",x:585,y:205,sx:184,sy:476,n:"打坐③",a:"黑风洞崖岸",d:"+1 灵光点，旁藏太乙紫金丹。"},
-    {id:"i-bioujd",type:"item",x:418,y:352,sx:544,sy:136,n:"碧藕金丹",left:1,a:"观音禅院内殿",d:"永久生命上限。"},
-    {id:"i-luojia",type:"item",x:790,y:502,sx:602,sy:492,n:"落伽香藤",a:"白雾泽",d:"葫芦升阶。"},
-    {id:"s-langcike",type:"spirit",x:722,y:240,sx:276,sy:462,n:"狼刺客",a:"黑风洞",d:"精魄，旁有九转金丹。"},
-    {id:"r-yuan",type:"npc",x:705,y:565,sx:508,sy:368,sleft:true,n:"葫芦仙人",a:"蛇径",d:"点化葫芦解锁收服精魄。"},
-    {id:"r-shenhou",type:"npc",x:872,y:470,sx:606,sy:464,n:"申猴",a:"白雾泽洞内",d:"葫芦/酒升阶与泡制。"}
+    {"id":"r-shrine1","type":"shrine","x":205,"y":575,"sx":364,"sy":202,"sleft":true,"n":"前山 土地庙","a":"苍狼林","d":"第一座土地庙，上香得缩地青符与行旅图。"},
+    {"id":"x-linwai","type":"shrine","x":345,"y":478,"sx":465,"sy":228,"sleft":true,"n":"林外 土地庙","a":"苍狼林","d":"广智与幽魂枢纽，瀑布后通尺木间。"},
+    {"id":"r-shrine-gy","type":"shrine","x":470,"y":392,"sx":558,"sy":169,"n":"观音禅院","a":"苍狼林","d":"灵虚子把守，后殿藏碧藕金丹。"},
+    {"id":"x-houshan","type":"shrine","x":570,"y":470,"sx":549,"sy":397,"n":"后山","a":"翠竹林","d":"下阶梯左洞见马哥与打坐②。"},
+    {"id":"x-shejing","type":"shrine","x":690,"y":540,"sx":522,"sy":415,"sleft":true,"n":"蛇径","a":"翠竹林","d":"葫芦仙人点化、波里个浪、广谋。"},
+    {"id":"x-baiwu","type":"shrine","x":800,"y":445,"sx":559,"sy":446,"n":"白雾泽","a":"翠竹林","d":"落伽香藤、洞内申猴、白衣秀士。"},
+    {"id":"x-dongwai","type":"shrine","x":760,"y":290,"sx":221,"sy":446,"n":"洞外","a":"黑风洞","d":"黑风洞入口一带。"},
+    {"id":"x-dongnei","type":"shrine","x":640,"y":228,"sx":97,"sy":423,"n":"洞内","a":"黑风洞","d":"黑风大王战场与三冬虫绿缸。"},
+    {"id":"x-jiandi","type":"shrine","x":505,"y":120,"sx":211,"sy":256,"n":"见谛峰","a":"黑风洞","d":"章末黑熊精前最后土地庙。"},
+    {"id":"x-zhengdian","type":"shrine","x":850,"y":635,"sx":825,"sy":465,"n":"正殿","a":"隐·旧观音禅院","d":"敲满三钟传送进入。","hidden":1},
+    {"id":"b-guhuyuan","type":"boss","x":250,"y":600,"sx":408,"sy":174,"n":"牯护院","a":"前山","d":"战中习得「定身法」。","card":1,"major":1},
+    {"id":"b-youhun","type":"boss","x":300,"y":505,"sx":496,"sy":212,"n":"幽魂（三钟前必杀）","a":"林外空地","d":"【三钟前必杀】掉毕业级幽魂精魄与猫睛宝串。","card":1,"spirit":1,"major":1},
+    {"id":"b-guangzhi","type":"boss","x":372,"y":448,"sx":392,"sy":134,"n":"广智","a":"林外左院","d":"得变身「赤潮」，身后第一口钟。","card":1,"major":1},
+    {"id":"b-lingxuzi","type":"boss","x":505,"y":345,"sx":528,"sy":188,"n":"灵虚子","a":"观音禅院","d":"弱火，赤潮速杀得白脸子。","card":1,"major":1},
+    {"id":"b-bolige","type":"boss","x":640,"y":585,"sx":442,"sy":456,"sleft":true,"n":"波里个浪","a":"蛇径溪谷","d":"掉波里个浪精魄 + 小活师。","card":1,"spirit":1},
+    {"id":"b-guangmou","type":"boss","x":718,"y":512,"sx":588,"sy":422,"n":"广谋","a":"蛇径深处","d":"掉广谋精魄，后山坡藏第二口钟。","card":1,"spirit":1,"major":1},
+    {"id":"b-baiyi","type":"boss","x":835,"y":415,"sx":498,"sy":494,"n":"白衣秀士","a":"白雾泽","d":"双阶段强敌，左侧小道亭中藏第三口钟。","card":1,"major":1},
+    {"id":"b-heifeng","type":"boss","x":612,"y":250,"sx":150,"sy":408,"n":"黑风大王","left":1,"a":"黑风洞·洞内","d":"习得「聚形散气」。","card":1,"major":1},
+    {"id":"b-heixiong","type":"boss","x":535,"y":92,"sx":116,"sy":222,"n":"黑熊精","a":"见谛峰","d":"章末妖王，带辟火罩夺「眼看喜」。","card":1,"major":1},
+    {"id":"b-jinchi","type":"boss","x":855,"y":590,"sx":825,"sy":415,"n":"金池长老","a":"隐·旧观音禅院","d":"真结局前置 1/5，战后摸老狼拿辟火罩。","card":1,"hidden":1,"major":1},
+    {"id":"b-chiran","type":"boss","x":245,"y":392,"sx":310,"sy":125,"sleft":true,"n":"赤髯龙","a":"尺木间","d":"二回拿飞龙鳞片后回访林外瀑布，得博山炉。","card":1,"hidden":1,"major":1},
+    {"id":"bell-1","type":"bell","x":392,"y":418,"sx":360,"sy":102,"n":"第一口钟","a":"广智身后","d":"三钟 1/3。"},
+    {"id":"bell-2","type":"bell","x":756,"y":476,"sx":628,"sy":394,"n":"第二口钟","a":"广谋后山坡","d":"三钟 2/3。"},
+    {"id":"bell-3","type":"bell","x":872,"y":388,"sx":442,"sy":512,"sleft":true,"n":"第三口钟","a":"白衣秀士左亭","d":"敲满传送旧观音禅院（3/3）。"},
+    {"id":"m-cangl","type":"med","x":262,"y":542,"sx":418,"sy":254,"sleft":true,"n":"打坐① 山亭","a":"苍狼林山亭","d":"林外过独木桥左转凉亭内，+1 灵光点。"},
+    {"id":"m-cuizhu","type":"med","x":592,"y":506,"sx":588,"sy":368,"n":"打坐② 岩洞","left":1,"a":"翠竹林岩洞","d":"后山下阶梯左进山洞，与马天霸同洞，+1 灵光点。"},
+    {"id":"m-heifeng","type":"med","x":582,"y":198,"sx":184,"sy":478,"n":"打坐③ 崖岸","a":"黑风洞崖岸","d":"黑风洞左侧栈道观景台，旁供桌藏太乙紫金丹。"},
+    {"id":"r-seyun","type":"item","x":162,"y":612,"sx":320,"sy":222,"sleft":true,"n":"五蕴 · 色蕴","a":"苍狼林河流口","d":"河流口惊走猴子后调查佛头，五蕴丹材料之一。"},
+    {"id":"i-bioujd","type":"item","x":426,"y":352,"sx":544,"sy":132,"n":"碧藕金丹","left":1,"a":"观音禅院内殿","d":"击败灵虚子后内殿佛牌前互动，永久生命上限。"},
+    {"id":"i-luojia","type":"item","x":788,"y":502,"sx":602,"sy":492,"n":"落伽香藤 ×1","a":"白雾泽小道","d":"土地庙对面小道枯树采集，申猴处升葫芦。"},
+    {"id":"i-nanhai","type":"item","x":916,"y":635,"sx":902,"sy":465,"n":"南海念珠","a":"隐·旧观音禅院","d":"正殿门口棺材宝箱，臂甲。","hidden":1},
+    {"id":"i-bihuo","type":"item","x":916,"y":590,"sx":902,"sy":415,"n":"法宝 · 辟火罩","a":"隐·旧观音禅院","d":"击败金池后交互院中悬梁老凌虚子，完克黑熊精！","hidden":1},
+    {"id":"i-taiyi","type":"item","x":546,"y":228,"sx":132,"sy":468,"n":"太乙紫金丹","left":1,"a":"黑风洞观景台","d":"打坐③旁供桌金皿，永久法力上限。"},
+    {"id":"i-jiuzhuan","type":"item","x":696,"y":272,"sx":256,"sy":492,"n":"九转金丹","a":"黑风洞狼刺客旁","d":"狼刺客精英旁金盒，永久气力上限。"},
+    {"id":"i-sandong","type":"item","x":652,"y":182,"sx":92,"sy":372,"n":"三冬虫 ×1","a":"黑风洞洞内","d":"击败黑风大王后打破发光大缸，升酒品。"},
+    {"id":"i-manao","type":"item","x":688,"y":196,"sx":142,"sy":358,"n":"珍玩 · 玛瑙罐","a":"黑风洞洞内","d":"黑风大王战后附近宝箱，提升防御。"},
+    {"id":"s-langcike","type":"spirit","x":728,"y":238,"sx":284,"sy":456,"n":"精魄 · 狼刺客","a":"黑风洞","d":"蓝光精英，击败吸收精魄，旁藏九转金丹。"},
+    {"id":"x-tudi","type":"npc","x":195,"y":626,"sx":360,"sy":244,"sleft":true,"n":"黑风山土地","a":"苍狼林前山","d":"引路指引并传授奇术「定身法」与金蝉变身。"},
+    {"id":"x-mage","type":"npc","x":554,"y":532,"sx":618,"sy":342,"n":"马天霸（马哥①）","a":"翠竹林岩洞","d":"后山左岩洞打坐②旁，务必聊至台词重复！"},
+    {"id":"r-yuan","type":"npc","x":705,"y":578,"sx":504,"sy":374,"sleft":true,"n":"葫芦仙人（袁守诚）","a":"翠竹林蛇径","d":"点化葫芦解锁收服精魄，此后土地庙可「拾遗」幽魂。"},
+    {"id":"r-shenhou","type":"npc","x":874,"y":472,"sx":614,"sy":458,"n":"申猴","a":"翠竹林白雾泽","d":"栈道旁击退蛇巡司救下，开放葫芦/酒升阶与泡制。"}
   ]
 });
 bindRouteToggle(document.getElementById("routeBtn"), [pMain, pMainScroll], "显示主线路线", "隐藏主线路线");
