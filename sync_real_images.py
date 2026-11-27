@@ -55,8 +55,10 @@ def score_file(filename, page_title, kind):
         if clean.lower().endswith(".jpg"):
             score += 15
     elif kind == "map":
+        if not any(k in clean for k in ("\u884c\u65c5\u56fe", "\u843d\u65e5\u56fe", "\u5bd2\u6797\u56fe", "\u7fe0\u677e\u9690\u9662\u56fe", "\u5168\u5730\u56fe")):
+            return -999
         if clean.lower().endswith((".jpg", ".jpeg", ".png")):
-            score += 25
+            score += 65
     elif kind == "scene":
         if clean.lower().endswith(".jpg"):
             score += 20
