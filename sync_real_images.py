@@ -176,7 +176,7 @@ def info_fits(info, target):
     h = info.get("height", 0)
     if target.get("minW") and w and w < target["minW"]:
         return False
-    if target.get("landscape") and w and h and (w / h) < 1.15:
+    if target.get("landscape") and target.get("kind") != "map" and w and h and (w / h) < 1.15:
         return False
     return True
 
@@ -329,6 +329,58 @@ def resolve_targets(targets):
     return resolved
 
 
+
+
+def parse_subcharts_from_html(html_text):
+    m = re.search(r"mountOfficialSubCharts\(\{(.*?)\}\);", html_text, re.S)
+    if not m:
+        return []
+    charts = []
+    for obj in re.finditer(r"\{([^}]+)\}", m.group(1)):
+        body = obj.group(1)
+        km = re.search(r'slotKey\s*:\s*"([^"]+)"', body)
+        im = re.search(r"seqIdx\s*:\s*(\d+)", body)
+        if km:
+            charts.append({
+                "slotKey": km.group(1),
+                "seqIdx": int(im.group(1)) if im else None,
+                "matchWords": parse_str_array(body, "matchWords") or [],
+                "excludeWords": parse_str_array(body, "excludeWords") or [],
+            })
+    return charts
+
+
+_CACHED_JOURNEY_CHARTS = None
+
+
+def fetch_official_journey_charts():
+    global _CACHED_JOURNEY_CHARTS
+    if _CACHED_JOURNEY_CHARTS is not None:
+        return _CACHED_JOURNEY_CHARTS
+    charts = []
+    try:
+        res = api_get({"action": "parse", "page": "\u884c\u65c5\u56fe", "prop": "text", "redirects": "1"})
+        html_body = res.get("parse", {}).get("text", {}).get("*", "")
+        seen = set()
+        for m in re.finditer(r'<img[^>]+(?:data-src|src)="([^"]*patchwiki\.biligame\.com/images/wukong/[^"]+)"[^>]*>', html_body, re.I):
+            tag = m.group(0)
+            url = to_full_url(m.group(1))
+            if url in seen:
+                continue
+            if re.search(r"\u56fe\u6807|\u624b\u67c4|\u9f20\u6807|\u672a\u83b7\u5f97|\u529f\u80fd\u5c55\u793a|\u4ecb\u7ecd-\u884c\u65c5\u56fe|\u6cd5\u672f\u51b7\u5374", tag):
+                continue
+            wm = re.search(r'width="(\d+)"', tag)
+            if wm and int(wm.group(1)) < 150:
+                continue
+            seen.add(url)
+            ctx = html_body[max(0, m.start() - 180):min(len(html_body), m.end() + 180)]
+            charts.append({"url": url, "meta": tag + " " + ctx})
+    except Exception as exc:
+        print(f"[WARN] Failed parsing official journey charts page: {exc}")
+    _CACHED_JOURNEY_CHARTS = charts
+    return charts
+
+
 def update_file(path):
     if not os.path.exists(path):
         print(f"[SKIP] {path} not found")
@@ -337,6 +389,19 @@ def update_file(path):
     targets = parse_targets_from_html(txt)
     print(f"[INFO] {path}: resolving {len(targets)} image targets from BWIKI...")
     mapping = resolve_targets(targets)
+    subcharts = parse_subcharts_from_html(txt)
+    if subcharts:
+        official = fetch_official_journey_charts()
+        for sc in subcharts:
+            hit = None
+            for item in official:
+                if has_any(item["meta"], sc["matchWords"]) and not has_any(item["meta"], sc["excludeWords"]):
+                    hit = item["url"]
+                    break
+            if not hit and sc["seqIdx"] is not None and len(official) >= 22 and sc["seqIdx"] < len(official):
+                hit = official[sc["seqIdx"]]["url"]
+            if hit:
+                mapping[sc["slotKey"]] = hit
     print(f"[OK]   {path}: resolved {len(mapping)} / {len(targets)} real game images")
     if not mapping:
         return

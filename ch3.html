@@ -871,6 +871,60 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
   .themeBtn{margin-left:auto}
 }
 
+
+/* Official Multi-Subchart Switcher & Natural Aspect-Ratio Journeyer's Chart */
+.subchart-bar{
+  display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;
+  border-bottom:1px solid var(--line);background:var(--paper-2);align-items:center;
+}
+.subchart-bar .sc-lbl{font-size:12.5px;color:var(--gold);font-weight:700;margin-right:4px;white-space:nowrap}
+.subchart-bar button{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:4px;padding:3px 11px;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap;
+}
+.subchart-bar button:hover{border-color:var(--gold);color:var(--gold)}
+.subchart-bar button[aria-pressed="true"]{
+  background:var(--seal);border-color:var(--seal);color:var(--seal-ink);font-weight:700;
+}
+.subchart-bar .sc-status{margin-left:auto;font-size:12px;color:var(--smoke);white-space:nowrap}
+.map-scroll-canvas.square-chart{aspect-ratio:1/1;min-width:560px;background:#1A1510}
+.map-scroll-canvas.square-chart .map-bg-img{object-fit:contain}
+.side-sublist{list-style:none;margin:10px 0 0;padding:0;max-height:460px;overflow-y:auto}
+.side-sublist li{
+  padding:7px 8px;border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-start;gap:8px;
+  font-size:13.5px;line-height:1.55;cursor:pointer;border-radius:4px;
+}
+.side-sublist li:hover{background:var(--wash)}
+.side-sublist li.done .ssl-name{color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+.side-sublist input{margin-top:4px;accent-color:var(--seal);width:14px;height:14px;flex:none}
+.side-sublist .ssl-meta{flex:1;min-width:0}
+.side-sublist .ssl-name{font-weight:700;color:var(--ink);display:block}
+.side-sublist .ssl-desc{font-size:12.3px;color:var(--ink-2);display:block}
+
+
+/* v11: Guaranteed Interactive Pins Above Official 1:1 Charts + MapGenie Embed Panel */
+.map-bg-img{z-index:1}
+.map-overlay{z-index:3 !important;pointer-events:auto}
+.map-overlay .mk{filter:drop-shadow(0 2px 4px rgba(0,0,0,.95))}
+.map-overlay .mlabel{
+  fill:#FFF7E6;font-size:14.5px;font-weight:700;
+  paint-order:stroke fill;stroke:rgba(12,9,7,.96);stroke-width:4.8px;stroke-linejoin:round;
+}
+.mapgenie-wrap{
+  display:none;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;
+  background:var(--card);box-shadow:var(--shadow);
+}
+.mapgenie-wrap.on{display:block}
+.mg-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:var(--paper-2);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2);
+}
+.mg-bar b{color:var(--gold)}
+.mg-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mg-frame{display:block;width:100%;height:720px;border:0;background:#121316}
+@media (max-width:760px){.mg-frame{height:560px}}
+.side-back-btn{margin-bottom:8px}
+
 </style>
 </head>
 <body>
@@ -1027,9 +1081,10 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
   <section class="blk" id="c3-map">
     <div class="wrap">
       <h3><span class="idx">叁</span>互动地图（小西天全境）</h3>
-      <p class="lede">默认展示官方行旅图卷《雪霁寒林图》互动标注版（自动同步 B 站 Wiki 官方高清行旅图，支持缩放与纯原画查看），也可一键切换至「水墨示意图」。</p>
+      <p class="lede">默认展示官方行旅图卷《雪山寒林图》全分卷原画（支持自由切换雪山径、浮屠界、苦海-龟岛、小雷音寺、浮屠牢 1~4 层与隐·梅山，右侧实时联动该区打卡清单），也可一键切换至「水墨示意图（全境点位）」或对照<a href="https://www.gamersky.com/tools/map/wukong/" target="_blank" rel="noopener">游民星空官方互动地图 ↗</a>。</p>
       <div class="maptabs" role="tablist">
         <button type="button" role="tab" aria-selected="true" data-c3mapmode="scroll">官方行旅图卷（互动标注）</button>
+        <button type="button" role="tab" aria-selected="false" data-c3mapmode="mapgenie">MapGenie 全收集实景地图</button>
         <button type="button" role="tab" aria-selected="false" data-c3mapmode="schem">水墨示意图</button>
       </div>
       <div class="mapbox" id="c3Mapbox">
@@ -1038,8 +1093,8 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
           <div class="map-viewport">
             <div class="map-scroll-wrap on" id="c3ScrollWrap">
               <div class="map-scroll-canvas" id="c3ScrollCanvas">
-                <img class="map-bg-img" id="c3BgImg" alt="第三回官方行旅图《雪霁寒林图》" referrerpolicy="no-referrer">
-                <svg id="c3ScrollSvg" class="map-svg map-overlay" viewBox="0 0 1000 580" role="group" aria-label="小西天官方行旅图互动标注"></svg>
+                <img class="map-bg-img" id="c3BgImg" alt="第三回官方行旅图《雪山寒林图》" referrerpolicy="no-referrer">
+                <svg id="c3ScrollSvg" class="map-svg map-overlay" viewBox="0 0 1000 1000" role="group" aria-label="小西天官方行旅图互动标注"></svg>
               </div>
             </div>
             <div class="map-schem-wrap" id="c3SchemWrap">
@@ -1058,6 +1113,15 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
           <p class="empty">已收录小西天全部土地庙、Boss、打坐、道具、精魄与人物！支持顶部区域快跳、搜索、全屏与一键显隐。</p>
           <div class="legend">支持「官方行旅图卷」与「水墨示意图」双模式无缝切换。虚线框：浮屠塔（真结局大门）、极乐谷瓜田（禁字法）、六六村（如意画轴）。</div>
         </aside>
+      </div>
+      <div class="mapgenie-wrap" id="c3MapGenieWrap">
+        <div class="mg-bar">
+          <div><b>MapGenie 官方互动地图 · 第三回 · 小西天</b>（含全部土地庙、Boss、精魄、打坐处、宝箱与采集物精确标点，右上角可切换「Chart 官方行旅图 / Legacy」）</div>
+          <div class="mg-actions">
+            <a class="btn seal-btn sm" href="https://mapgenie.io/black-myth-wukong/maps/chapter-3" target="_blank" rel="noopener">在新窗口全屏打开 MapGenie ↗</a>
+          </div>
+        </div>
+        <iframe class="mg-frame" id="c3MapGenieFrame" data-src="https://mapgenie.io/black-myth-wukong/maps/chapter-3?embed=light" title="MapGenie 第三回 · 小西天 互动地图" loading="lazy" allowfullscreen></iframe>
       </div>
       <div class="map-actions">
         <button class="btn seal-btn sm" type="button" id="c3RouteMainBtn">显示主线路线</button>
@@ -1719,7 +1783,7 @@ function hdScrollMapArt(chapterKey){
       + '<text x="650" y="404" text-anchor="middle" fill="#F5E6C8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">卧虎寺</text>'
       + '<rect x="385" y="64" width="30" height="92" rx="3" fill="#5B241B" stroke="#D4AF5A" stroke-width="1.3"/>'
       + '<text x="400" y="113" text-anchor="middle" fill="#F5E6C8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">黄风阵</text>'
-      + '<text x="965" y="555" text-anchor="end" fill="#F3DEAE" font-family="XiaXingKai,STKaiti,serif" font-size="26" opacity=".62">平沙落日图</text>'
+      + '<text x="965" y="555" text-anchor="end" fill="#F3DEAE" font-family="XiaXingKai,STKaiti,serif" font-size="26" opacity=".62">长风万壑图</text>'
       + '<rect x="14" y="14" width="972" height="552" fill="none" stroke="#D4AF5A" stroke-width="1.5" opacity=".42"/>'
       + '</svg>'
     );
@@ -1746,7 +1810,7 @@ function hdScrollMapArt(chapterKey){
     + '<text x="680" y="259" text-anchor="middle" fill="#F2EFE8" font-family="XiaXingKai,STKaiti,serif" font-size="20" writing-mode="tb">极乐谷</text>'
     + '<rect x="342" y="42" width="30" height="106" rx="3" fill="#4E221D" stroke="#D4AF5A" stroke-width="1.3"/>'
     + '<text x="357" y="96" text-anchor="middle" fill="#F2EFE8" font-family="XiaXingKai,STKaiti,serif" font-size="19" writing-mode="tb">小雷音寺</text>'
-    + '<text x="965" y="555" text-anchor="end" fill="#DCEEF5" font-family="XiaXingKai,STKaiti,serif" font-size="26" opacity=".62">雪霁寒林图</text>'
+    + '<text x="965" y="555" text-anchor="end" fill="#DCEEF5" font-family="XiaXingKai,STKaiti,serif" font-size="26" opacity=".62">雪山寒林图</text>'
     + '<rect x="14" y="14" width="972" height="552" fill="none" stroke="#D4AF5A" stroke-width="1.5" opacity=".42"/>'
     + '</svg>'
   );
@@ -1848,6 +1912,7 @@ function initMap(cfg){
   var shown = {}; Object.keys(cfg.types).forEach(function(k){ shown[k] = true; });
   var hideDone = false;
   var currentZoomPct = 100;
+  var activeChartKey = null;
 
   function matchesCategory(m){
     if (shown[m.type]) return true;
@@ -1861,7 +1926,7 @@ function initMap(cfg){
     g.appendChild(sv("circle", { cx:0, cy:0, r:14.5, class:"ring" }));
     var bgFill = isScroll ? "rgba(20,17,14,.88)" : "var(--card)";
     var strokeCol = m.type === "shrine" ? (isScroll ? "#F3E8CE" : c) : c;
-    g.appendChild(sv("circle", { cx:0, cy:0, r: isScroll ? 10.5 : 10, fill:bgFill, stroke:strokeCol, "stroke-width":"1.8" }));
+    g.appendChild(sv("circle", { cx:0, cy:0, r: isScroll ? 13 : 10, fill:bgFill, stroke:strokeCol, "stroke-width":(isScroll ? "2.4" : "1.8") }));
 
     if (m.type === "shrine") {
       g.appendChild(sv("path", { d:"M-6 -1 L0 -6.8 L6 -1 Z", fill: isScroll ? "#F3E8CE" : c }));
@@ -1913,9 +1978,9 @@ function initMap(cfg){
 
   function makePin(m, x, y, leftFlag, isScroll){
     var cls = "mk" + (isMajorPin(m) ? " major" : "");
-    var g = sv("g", { class:cls, transform:"translate(" + x + " " + y + ")", tabindex:"0", role:"button", "aria-label":cfg.types[m.type].n + "：" + m.n });
+    var g = sv("g", { class:cls, "data-hidden-pin":(m.hidden ? "1" : "0"), transform:"translate(" + x + " " + y + ")", tabindex:"0", role:"button", "aria-label":cfg.types[m.type].n + "：" + m.n });
     g.appendChild(shapeFor(m, isScroll));
-    var lbl = sv("text", leftFlag ? { x:-13, y:4.5, class:"mlabel", "text-anchor":"end" } : { x:13, y:4.5, class:"mlabel" });
+    var lblOff = isScroll ? 16 : 13; var lbl = sv("text", leftFlag ? { x:-lblOff, y:5, class:"mlabel", "text-anchor":"end" } : { x:lblOff, y:5, class:"mlabel" });
     lbl.textContent = m.n.replace(/（.*）/, "");
     g.appendChild(lbl);
     g.addEventListener("click", function(ev){ ev.stopPropagation(); selectPin(m.id); });
@@ -1940,15 +2005,18 @@ function initMap(cfg){
     }
   });
 
-  function updateLabelMode(visCount){
+  function updateLabelMode(visCount, scrollVisCount){
     var vc = typeof visCount === "number" ? visCount : cfg.marks.filter(function(m){ return m._el.style.display !== "none"; }).length;
-    var compact = !forceAllLabels && currentZoomPct < 140 && vc > 18 && !searchQuery;
-    svg.classList.toggle("compact-lbl", compact);
-    if (scrollSvg) scrollSvg.classList.toggle("compact-lbl", compact);
+    var svc = typeof scrollVisCount === "number" ? scrollVisCount : vc;
+    svg.classList.toggle("compact-lbl", !forceAllLabels && currentZoomPct < 140 && vc > 20 && !searchQuery);
+    if (scrollSvg) scrollSvg.classList.toggle("compact-lbl", !forceAllLabels && currentZoomPct < 140 && svc > 28 && !searchQuery);
   }
 
   function refresh(){
     var visCount = 0;
+    var scrollVisCount = 0;
+    var scrollTotalInChart = 0;
+    var inScrollMode = !!(cfg.scrollWrapId && document.getElementById(cfg.scrollWrapId) && document.getElementById(cfg.scrollWrapId).classList.contains("on"));
     cfg.marks.forEach(function(m){
       var hitSearch = !searchQuery || (m.n + " " + m.a + " " + m.d).toLowerCase().indexOf(searchQuery) !== -1;
       var vis = matchesCategory(m) && hitSearch && !(hideDone && isDone(m.id));
@@ -1956,12 +2024,19 @@ function initMap(cfg){
       m._el.style.display = vis ? "" : "none";
       m._el.classList.toggle("donepin", isDone(m.id));
       if (m._selEl) {
-        m._selEl.style.display = vis ? "" : "none";
+        var inChart = !activeChartKey || !m.chart || m.chart === activeChartKey;
+        if (inChart) scrollTotalInChart++;
+        var sVis = vis && inChart;
+        if (sVis) scrollVisCount++;
+        m._selEl.style.display = sVis ? "" : "none";
         m._selEl.classList.toggle("donepin", isDone(m.id));
       }
     });
-    if (statPill) statPill.textContent = "显示 " + visCount + " / " + cfg.marks.length + " 点位";
-    updateLabelMode(visCount);
+    if (statPill) {
+      if (inScrollMode && activeChartKey) statPill.textContent = "当前分卷显示 " + scrollVisCount + " / " + scrollTotalInChart + " 点位";
+      else statPill.textContent = "显示 " + visCount + " / " + cfg.marks.length + " 点位";
+    }
+    updateLabelMode(visCount, scrollVisCount);
   }
   syncers.push(refresh);
 
@@ -2034,10 +2109,21 @@ function initMap(cfg){
       b.addEventListener("click", function(){
         var mode = b.getAttribute(cfg.tabAttr);
         tabBtns.forEach(function(x){ x.setAttribute("aria-selected", String(x === b)); });
+        var isMG = mode === "mapgenie";
         var isScroll = mode === "scroll";
-        if (swEl) swEl.classList.toggle("on", isScroll);
-        if (scEl) scEl.classList.toggle("on", !isScroll);
-        if (zmBar) zmBar.classList.toggle("off", !isScroll);
+        var mgWrap = document.getElementById("c3MapGenieWrap");
+        var mgFrame = document.getElementById("c3MapGenieFrame");
+        if (mapbox) mapbox.classList.toggle("off", isMG);
+        if (mgWrap) mgWrap.classList.toggle("on", isMG);
+        if (isMG && mgFrame && !mgFrame.getAttribute("src")) {
+          mgFrame.setAttribute("src", mgFrame.getAttribute("data-src"));
+        }
+        if (!isMG) {
+          if (swEl) swEl.classList.toggle("on", isScroll);
+          if (scEl) scEl.classList.toggle("on", !isScroll);
+          if (zmBar) zmBar.classList.toggle("off", !isScroll);
+          refresh();
+        }
       });
     });
 
@@ -2076,7 +2162,7 @@ function initMap(cfg){
         setTimeout(function(){
           var tw = cnv.scrollWidth, th = cnv.scrollHeight;
           var targetX = Math.max(0, (z.cx / 1000) * tw - swEl.clientWidth / 2);
-          var targetY = Math.max(0, (z.cy / 580) * th - swEl.clientHeight / 2);
+          var targetY = Math.max(0, (z.cy / (cfg.scrollH || 580)) * th - swEl.clientHeight / 2);
           swEl.scrollTo({ left:targetX, top:targetY, behavior:"smooth" });
         }, 60);
       };
@@ -2119,6 +2205,15 @@ function initMap(cfg){
       });
     }
   }
+  if (cfg.scrollSvgId) {
+    window.__mapCtrl = window.__mapCtrl || {};
+    window.__mapCtrl[cfg.scrollSvgId] = {
+      setActiveChart:function(k){ activeChartKey = k; refresh(); },
+      selectPin:selectPin,
+      marks:cfg.marks,
+      types:cfg.types
+    };
+  }
   refresh();
 }
 
@@ -2129,7 +2224,7 @@ function initMap(cfg){
    Tier 2: MediaWiki File-namespace search (list=search, srnamespace=6)
    Tier 3: MediaWiki action=parse HTML extraction (context-matched full-res)
    ========================================================= */
-var IMG_CACHE_KEY = "wukong-bwiki-realimg-cache-v3";
+var IMG_CACHE_KEY = "wukong-bwiki-realimg-cache-v4";
 var imgSlots = {};
 var imgCache = {};
 try { imgCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || "{}") || {}; } catch (e) { imgCache = {}; }
@@ -2295,7 +2390,7 @@ function infoFitsTarget(info, target){
   if (!info || !info.url) return false;
   var w = info.width || 0, h = info.height || 0;
   if (target.minW && w && w < target.minW) return false;
-  if (target.landscape && w && h && (w / h) < 1.15) return false;
+  if (target.landscape && target.kind !== "map" && w && h && (w / h) < 1.15) return false;
   return true;
 }
 
@@ -2568,6 +2663,332 @@ function hydrateWikiTargets(targets, forceRefresh){
 }
 
 
+/* =========================================================
+   Official Journeyer's Chart (行旅图) Dedicated BWIKI Loader (v4)
+   Parses BWIKI's official 行旅图 page directly to load full-res
+   4096x4096 official charts (never rejected by landscape checks).
+   ========================================================= */
+var OFFICIAL_CHART_SEQUENCE = [
+  "黑风山","隐·旧观音禅院",
+  "黄风岭","隐·斯哈哩国",
+  "雪山径","浮屠牢1层","浮屠牢2层","浮屠牢3层","浮屠牢4层","浮屠界","苦海-龟岛","小雷音寺","隐·梅山",
+  "兰喜村","盘丝洞上层","盘丝洞中层","盘丝洞下层","黄花观","隐·紫云山",
+  "火焰山","丹灶谷","隐·璧水洞",
+  "花果山"
+];
+
+function isChartNoiseUrlOrAlt(url, alt, w, h){
+  var s = (alt || "") + " " + (url || "");
+  if (/图标|手柄|鼠标|未获得|功能展示|介绍-行旅图|法术冷却|logo|banner|qrcode|avatar/i.test(s)) return true;
+  if (w && h && (w < 150 || h < 150)) return true;
+  return false;
+}
+
+function loadOfficialChartsFromBwiki(chartSpecs, onChartUrl, forceRefresh){
+  /* chartSpecs: [{ slotKey, label, seqIdx, matchWords:[], fallbackPages:[] }] */
+  var missing = [];
+  chartSpecs.forEach(function(sp){
+    var cached = (typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[sp.slotKey]) || imgCache[sp.slotKey];
+    if (cached && !forceRefresh) {
+      onChartUrl(sp, cached);
+    } else {
+      missing.push(sp);
+    }
+  });
+  if (!missing.length) return;
+
+  var resolved = {};
+  function finishSlot(sp, url){
+    if (!url || resolved[sp.slotKey]) return;
+    url = toFullWikiUrl(url);
+    resolved[sp.slotKey] = url;
+    imgCache[sp.slotKey] = url;
+    saveImgCache();
+    onChartUrl(sp, url);
+  }
+
+  /* Step 1: Parse BWIKI's official 行旅图 page directly (all 23 official maps live here!) */
+  bwikiJsonp({
+    action:"parse",
+    page:"行旅图",
+    prop:"text",
+    redirects:"1"
+  }, function(res){
+    var html = (res && res.parse && res.parse.text && res.parse.text["*"]) || "";
+    if (html) {
+      try {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var imgs = [].slice.call(doc.querySelectorAll("img"));
+        var validCharts = [];
+        var seenUrls = {};
+
+        imgs.forEach(function(im){
+          var raw = im.getAttribute("data-src") || im.getAttribute("src") || "";
+          if (raw.indexOf("patchwiki.biligame.com/images/wukong/") === -1) return;
+          var fullUrl = toFullWikiUrl(raw);
+          var alt = (im.getAttribute("alt") || "").trim();
+          var title = (im.getAttribute("title") || "").trim();
+          var aHref = "";
+          var pa = im.closest ? im.closest("a") : null;
+          if (pa) {
+            try { aHref = decodeURIComponent(pa.getAttribute("href") || ""); } catch (e) { aHref = pa.getAttribute("href") || ""; }
+          }
+          var w = parseInt(im.getAttribute("width"), 10) || 0;
+          var h = parseInt(im.getAttribute("height"), 10) || 0;
+          if (isChartNoiseUrlOrAlt(fullUrl + " " + aHref, alt + " " + title, w, h)) return;
+          if (seenUrls[fullUrl]) return;
+          seenUrls[fullUrl] = true;
+
+          var box = im.closest ? (im.closest(".resp-tabs-container > div, .tabbertab, figure, .thumb, td, p, div") || im.parentElement) : im.parentElement;
+          var boxTxt = box ? (box.textContent || "").trim().slice(0, 140) : "";
+          validCharts.push({
+            url:fullUrl,
+            meta:(alt + " " + title + " " + aHref + " " + boxTxt)
+          });
+        });
+
+        /* Match by exact semantic keywords first */
+        missing.forEach(function(sp){
+          var best = null;
+          for (var i = 0; i < validCharts.length; i++) {
+            var vc = validCharts[i];
+            if (sp.matchWords && hasAnyWord(vc.meta, sp.matchWords)) {
+              if (!sp.excludeWords || !hasAnyWord(vc.meta, sp.excludeWords)) {
+                best = vc.url;
+                break;
+              }
+            }
+          }
+          if (best) finishSlot(sp, best);
+        });
+
+        /* Match remaining by exact 23-chart tab sequence on BWIKI 行旅图 page */
+        if (validCharts.length >= 22) {
+          missing.forEach(function(sp){
+            if (!resolved[sp.slotKey] && typeof sp.seqIdx === "number" && validCharts[sp.seqIdx]) {
+              finishSlot(sp, validCharts[sp.seqIdx].url);
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    /* Step 2 Fallback: Query single-page images on 行旅图 + official map item page (no landscape filter!) */
+    var stillMissing = missing.filter(function(sp){ return !resolved[sp.slotKey]; });
+    if (!stillMissing.length) return;
+
+    var extraPages = ["行旅图"];
+    stillMissing.forEach(function(sp){
+      (sp.fallbackPages || []).forEach(function(p){
+        if (p && extraPages.indexOf(p) === -1) extraPages.push(p);
+      });
+    });
+
+    var allTitles = [];
+    function queryPageOne(pi){
+      if (pi >= extraPages.length) {
+        if (!allTitles.length) return;
+        /* Score candidate file titles and resolve URLs */
+        var chosenBySlot = {};
+        var neededFiles = [];
+        stillMissing.forEach(function(sp){
+          var cands = allTitles.filter(function(ft){
+            var clean = ft.replace(/^[^:]+:/, "");
+            if (!/\.(jpg|jpeg|png|webp)$/i.test(clean)) return false;
+            if (/图标|手柄|鼠标|未获得|功能展示|介绍-行旅图|影神图|立绘|头像|打坐/i.test(clean)) return false;
+            if (sp.excludeWords && hasAnyWord(clean, sp.excludeWords)) return false;
+            return (sp.matchWords && hasAnyWord(clean, sp.matchWords));
+          });
+          cands.sort(function(a, b){
+            var sa = (/原画|行旅图/.test(a) ? 50 : 0) + (/\.jpg$/i.test(a) ? 15 : 0);
+            var sb = (/原画|行旅图/.test(b) ? 50 : 0) + (/\.jpg$/i.test(b) ? 15 : 0);
+            return sb - sa;
+          });
+          if (cands.length) {
+            chosenBySlot[sp.slotKey] = cands.slice(0, 3);
+            cands.slice(0, 3).forEach(function(fn){ if (neededFiles.indexOf(fn) === -1) neededFiles.push(fn); });
+          }
+        });
+        if (!neededFiles.length) return;
+        bwikiJsonp({
+          action:"query",
+          titles:neededFiles.slice(0, 20).join("|"),
+          prop:"imageinfo",
+          iiprop:"url|size"
+        }, function(ires){
+          var ipages = ires && ires.query && ires.query.pages ? ires.query.pages : {};
+          var infoByTitle = {};
+          Object.keys(ipages).forEach(function(pid){
+            var fp = ipages[pid];
+            var ii = fp && fp.imageinfo && fp.imageinfo[0];
+            if (ii && ii.url && (!ii.width || ii.width >= 400)) infoByTitle[fp.title] = ii.url;
+          });
+          stillMissing.forEach(function(sp){
+            var list = chosenBySlot[sp.slotKey] || [];
+            for (var k = 0; k < list.length; k++) {
+              if (infoByTitle[list[k]]) {
+                finishSlot(sp, infoByTitle[list[k]]);
+                break;
+              }
+            }
+          });
+        });
+        return;
+      }
+      var pageName = extraPages[pi];
+      bwikiJsonp({
+        action:"query",
+        titles:pageName,
+        prop:"images",
+        imlimit:"max",
+        redirects:"1"
+      }, function(qres){
+        var pobj = qres && qres.query && qres.query.pages ? qres.query.pages : {};
+        Object.keys(pobj).forEach(function(pid){
+          var ims = pobj[pid] && pobj[pid].images ? pobj[pid].images : [];
+          ims.forEach(function(x){ if (allTitles.indexOf(x.title) === -1) allTitles.push(x.title); });
+        });
+        queryPageOne(pi + 1);
+      }, function(){ queryPageOne(pi + 1); });
+    }
+    queryPageOne(0);
+  });
+}
+
+/* Attach Official Sub-Chart Switcher with Per-Chart Interactive SVG Markers (v11) */
+function mountOfficialSubCharts(opts){
+  var bgImg = document.getElementById(opts.bgImgId);
+  var canvas = document.getElementById(opts.canvasId);
+  var scrollSvg = document.getElementById(opts.scrollSvgId);
+  var side = document.getElementById(opts.sideId);
+  var filters = document.getElementById(opts.filtersId);
+  if (!bgImg || !canvas || !filters) return;
+
+  var stage = filters.closest(".mapstage");
+  var viewport = stage ? stage.querySelector(".map-viewport") : null;
+  if (!stage || !viewport) return;
+
+  canvas.classList.add("square-chart");
+  bgImg.addEventListener("load", function(){
+    if (bgImg.naturalWidth > 100 && bgImg.naturalHeight > 100) {
+      var ratio = bgImg.naturalWidth / bgImg.naturalHeight;
+      if (ratio >= 0.7 && ratio <= 2.2) {
+        canvas.style.aspectRatio = bgImg.naturalWidth + " / " + bgImg.naturalHeight;
+      }
+    }
+  });
+
+  var bar = el("div", { cls:"subchart-bar" });
+  bar.appendChild(el("span", { cls:"sc-lbl", text:"官方行旅图分卷：" }));
+  var statusEl = el("span", { cls:"sc-status", text:"正在同步官方行旅图..." });
+
+  var activeIdx = 0;
+  var resolvedUrls = {};
+  var btns = [];
+
+  function getCtrl(){
+    return window.__mapCtrl && window.__mapCtrl[opts.scrollSvgId];
+  }
+
+  function renderSubChartOverview(ch){
+    if (!side) return;
+    var ctrl = getCtrl();
+    var allMarks = (opts.marks && opts.marks.length) ? opts.marks : (ctrl && ctrl.marks ? ctrl.marks : []);
+    var list = allMarks.filter(function(m){
+      if (m.chart) return m.chart === ch.slotKey;
+      if (ch.showHiddenOnly) return !!m.hidden;
+      if (ch.hideHiddenPins) return !m.hidden;
+      return true;
+    });
+    side.innerHTML = "";
+    side.appendChild(el("span", { cls:"tag t-item", text:opts.bookTitle + " · " + ch.label, style:"margin-left:0" }));
+    side.appendChild(el("h4", { text:ch.label + "（" + list.length + " 处标点）" }));
+    side.appendChild(el("div", { cls:"loc", text:"点击图上任意标点或下方条目即可定位、打卡与查看打法；完整像素级标点也可切至「MapGenie 全收集地图」。" }));
+    if (list.length) {
+      var ul = el("ul", { cls:"side-sublist" });
+      list.forEach(function(m){
+        var li = el("li", { cls:isDone(m.id) ? "done" : "" });
+        var cb = check(m.id);
+        li.appendChild(cb);
+        var meta = el("div", { cls:"ssl-meta" });
+        var tMap = opts.types || (ctrl && ctrl.types) || {};
+        var tp = tMap[m.type] ? ("[" + tMap[m.type].n + "] ") : "";
+        meta.appendChild(el("span", { cls:"ssl-name", text:tp + m.n }));
+        meta.appendChild(el("span", { cls:"ssl-desc", text:m.a + " · " + m.d }));
+        li.appendChild(meta);
+        li.addEventListener("click", function(ev){
+          if (ev.target && ev.target.tagName === "INPUT") return;
+          if (ctrl && ctrl.selectPin) {
+            ctrl.selectPin(m.id);
+            /* Add quick back button to return to sub-chart checklist */
+            var back = el("button", { type:"button", cls:"btn ghost sm side-back-btn", text:"← 返回「" + ch.label + "」点位列表" });
+            back.addEventListener("click", function(){
+              ctrl.selectPin(null);
+              renderSubChartOverview(ch);
+            });
+            side.insertBefore(back, side.firstChild);
+          }
+        });
+        syncers.push(function(changed){
+          if (changed === m.id || changed === "*") li.classList.toggle("done", isDone(m.id));
+        });
+        ul.appendChild(li);
+      });
+      side.appendChild(ul);
+    }
+  }
+
+  function activateChart(idx){
+    activeIdx = idx;
+    var ch = opts.charts[idx];
+    btns.forEach(function(b, i){ b.setAttribute("aria-pressed", String(i === idx)); });
+    var url = resolvedUrls[ch.slotKey] || (typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[ch.slotKey]) || imgCache[ch.slotKey] || ch.fallbackArt;
+    bgImg.alt = opts.bookTitle + " · " + ch.label;
+    bgImg.src = url;
+    if (scrollSvg) scrollSvg.style.display = "";
+    var ctrl = getCtrl();
+    if (ctrl && ctrl.setActiveChart) {
+      ctrl.setActiveChart(ch.slotKey);
+    }
+    renderSubChartOverview(ch);
+  }
+
+  opts.charts.forEach(function(ch, idx){
+    var b = el("button", { type:"button", "aria-pressed": idx === 0 ? "true" : "false", text:ch.label });
+    b.addEventListener("click", function(){ activateChart(idx); });
+    bar.appendChild(b);
+    btns.push(b);
+  });
+  bar.appendChild(statusEl);
+  stage.insertBefore(bar, viewport);
+
+  var loadedCnt = 0;
+  function doLoad(force){
+    loadedCnt = 0;
+    statusEl.textContent = "正在同步 B站Wiki 官方行旅图...";
+    loadOfficialChartsFromBwiki(opts.charts, function(sp, url){
+      resolvedUrls[sp.slotKey] = url;
+      loadedCnt++;
+      statusEl.textContent = "已加载官方原图 " + loadedCnt + " / " + opts.charts.length + " 张";
+      if (opts.charts[activeIdx] && opts.charts[activeIdx].slotKey === sp.slotKey) {
+        bgImg.src = url;
+      }
+    }, force);
+  }
+
+  activateChart(0);
+  doLoad(false);
+
+  var rbtn = document.getElementById("refreshImgBtn");
+  if (rbtn) {
+    rbtn.addEventListener("click", function(){
+      opts.charts.forEach(function(ch){ delete imgCache[ch.slotKey]; });
+      saveImgCache();
+      doLoad(true);
+    });
+  }
+}
+
 /* Real BWIKI image overrides (auto-populated by sync_real_images.py or live JSONP) */
 var IMG_OVERRIDE = {};
 var W3_URL = "https://wiki.biligame.com/wukong/%E5%B0%8F%E8%A5%BF%E5%A4%A9";
@@ -2577,15 +2998,15 @@ var WIKI_TARGETS = [
     mustMatch:["小西天","雪山径","浮屠","苦海","极乐谷","小雷音寺","夜生白露"],
     exclude:["黑风山","翠松","黄风岭","平沙","盘丝岭","盘丝洞","火焰山","花果山"],
     fileSearch:["小西天","小雷音寺","雪山径"], parsePages:["小西天","夜生白露"], minW:500, landscape:true },
-  { key:"ch3-map-scroll", page:"行旅图", pages:["行旅图","小西天","雪霁寒林图","夜生白露","地图"], kind:"map",
-    fileHint:"雪霁寒林图",
-    mustMatch:["小西天","雪霁寒林","雪霁","寒林图","第三回","夜生白露"],
-    mapHint:["行旅图","寒林图","地图","全图"],
-    exclude:["黑风山","翠松","黄风岭","平沙","落日","盘丝岭","盘丝洞","火焰山","花果山"],
-    fileSearch:["雪霁寒林图","小西天 行旅图","小西天 地图","行旅图"],
-    parsePages:["行旅图","小西天","夜生白露"], minW:600, landscape:true },
+  { key:"ch3-map-scroll", page:"行旅图", pages:["行旅图","雪山寒林图","小西天","雪山径"], kind:"map",
+    fileHint:"雪山寒林图",
+    mustMatch:["雪山径","小西天","雪山寒林","第三回"],
+    mapHint:["行旅图","原画","雪山寒林图","地图"],
+    exclude:["黑风山","翠松","黄风岭","长风万壑","盘丝岭","古洞寻仙","火焰山","焦土烬地","花果山","图标"],
+    fileSearch:["雪山寒林图","行旅图 雪山径","行旅图 小西天"],
+    parsePages:["行旅图","雪山寒林图","小西天"], minW:400, landscape:false },
   { key:"ch3-scroll", page:"夜生白露", pages:["夜生白露","小西天"], kind:"scroll", fileHint:"画卷",
-    mustMatch:["夜生白露","屁","第三回","画卷"],
+    mustMatch:["画卷-第三回","夜生白露","屁","第三回","画卷"],
     exclude:["黑风山","火照黑云","风起黄昏","曲度紫鸳","日落红尘"],
     fileSearch:["夜生白露 画卷","第三回 画卷","夜生白露"], minW:600, landscape:true },
   /* Hero Icons */
@@ -2920,17 +3341,7 @@ var c3ml = document.getElementById("c3MedList");
 });
 
 var c3ScrollSvg = document.getElementById("c3ScrollSvg");
-function fr3s(x,y,w,h,lbl,st){
-  c3ScrollSvg.appendChild(sv("rect",{x:x,y:y,width:w,height:h,fill:"rgba(16,22,28,.56)",stroke:st,"stroke-dasharray":"5 5","stroke-width":"1.5",rx:"6"}));
-  var t = sv("text",{x:x+10,y:y+22,class:"alabel","font-size":"16",fill:st}); t.textContent = lbl; c3ScrollSvg.appendChild(t);
-}
-fr3s(766,38,210,114,"浮屠塔·真结局门","#F6C1B8");
-fr3s(766,242,210,104,"极乐谷·瓜田","#A9E2D1");
-fr3s(766,432,210,112,"六六村·如意画轴","#D9C4F8");
-var c3P1s = sv("path",{d:"M118 508 L193 443 L250 430 L137 345 L175 286 L212 231 L297 212 L373 266 L443 361 L495 459 L599 419 L590 345 L552 274 L505 192 L467 129 L495 45",class:"routeline",visibility:"hidden"});
-var c3P2s = sv("path",{d:"M439 508 L495 459 L665 274 L854 299 L835 82 L901 111",class:"bellline",visibility:"hidden"});
-var c3P3s = sv("path",{d:"M137 345 L115 268 L231 200 L564 194 L429 150 L401 484 L835 490 L898 484 L552 274 L401 98",class:"drumline",visibility:"hidden"});
-c3ScrollSvg.appendChild(c3P1s); c3ScrollSvg.appendChild(c3P2s); c3ScrollSvg.appendChild(c3P3s);
+var c3P1s = null, c3P2s = null, c3P3s = null;
 
 var c3Svg = document.getElementById("c3Map");
 var d3 = sv("defs",{}), f3 = sv("filter",{id:"fblur",x:"-20%",y:"-20%",width:"140%",height:"140%"}); f3.appendChild(sv("feGaussianBlur",{stdDeviation:"11"})); d3.appendChild(f3); c3Svg.appendChild(d3);
@@ -2956,9 +3367,9 @@ initMap({
   bgImgId:"c3BgImg", zoomBarId:"c3ZoomBar", tabAttr:"data-c3mapmode",
   scrollArt:(IMG_OVERRIDE["ch3-map-scroll"] || imgCache["ch3-map-scroll"] || hdScrollMapArt("ch3")),
   scrollFallback:hdScrollMapArt("ch3"), scrollSlotKey:"ch3-map-scroll",
-  scrollTitle:"第三回官方行旅图《雪霁寒林图》", scrollCredit:"B站悟空Wiki", scrollHref:W3_URL,
-  schemW:1060, schemH:740,
-  types:{ shrine:{n:"土地庙",c:"var(--gold)"}, boss:{n:"Boss",c:"var(--seal)"}, warn:{n:"防遗漏",c:"#D44B3E"}, med:{n:"打坐",c:"var(--ink-2)"}, item:{n:"道具",c:"var(--gold)"}, spirit:{n:"精魄",c:"var(--wisp)"}, npc:{n:"人物",c:"var(--patina)"} },
+  scrollTitle:"第三回官方行旅图《雪山寒林图》", scrollCredit:"B站悟空Wiki", scrollHref:W3_URL,
+  schemW:1060, schemH:740, scrollH:1000,
+  types:(window.__c3Types = { shrine:{n:"土地庙",c:"var(--gold)"}, boss:{n:"Boss",c:"var(--seal)"}, warn:{n:"防遗漏",c:"#D44B3E"}, med:{n:"打坐",c:"var(--ink-2)"}, item:{n:"道具",c:"var(--gold)"}, spirit:{n:"精魄",c:"var(--wisp)"}, npc:{n:"人物",c:"var(--patina)"} }),
   sideImg:function(m){
     var b = c3Bosses.filter(function(x){ return x.id === m.id; })[0];
     var real = IMG_OVERRIDE[m.id] || imgCache[m.id];
@@ -2966,68 +3377,92 @@ initMap({
     return [real || hdSceneArt(m.n, m.a, m.n.slice(0,1), "frost"), m.n, "B站悟空Wiki", W3_URL, null, "", hdSceneArt(m.n, m.a, m.n.slice(0,1), "frost")];
   },
   zones:[{"n": "全境总览", "all": true}, {"n": "雪山径", "cx": 185, "cy": 460, "zIdx": 2}, {"n": "浮屠界", "cx": 220, "cy": 260, "zIdx": 2}, {"n": "苦海", "cx": 500, "cy": 455, "zIdx": 2}, {"n": "极乐谷", "cx": 610, "cy": 285, "zIdx": 2}, {"n": "小雷音寺", "cx": 475, "cy": 105, "zIdx": 2}, {"n": "秘境(浮屠塔/瓜田/六六村)", "cx": 875, "cy": 285, "zIdx": 2}],
-  marks:[
-    {"id":"c3-sh-pishuang","type":"shrine","x":122,"y":652,"n":"披霜道","a":"雪山径","d":"起点，左梯收巡山鬼精魄。","sx":115,"sy":511},
-    {"id":"c3-sh-zhaojian","type":"shrine","x":205,"y":568,"n":"照鉴湖","a":"雪山径","d":"打坐①、困龙须、亢金龙战场。","sx":193,"sy":445},
-    {"id":"c3-sh-xiaceng","type":"shrine","x":142,"y":442,"n":"浮屠下层","a":"浮屠界","d":"隔壁牢房见小张太子与灰蛰双头鼠。","sx":134,"sy":346},
-    {"id":"c3-sh-shangceng","type":"shrine","x":185,"y":358,"n":"浮屠上层","a":"浮屠界","d":"跳洞战魔将·莲眼解锁全部紫门。","sx":175,"sy":281},
-    {"id":"c3-sh-jingtong","type":"shrine","x":312,"y":268,"n":"经筒外","a":"浮屠界","d":"香藤①、三冬虫①、太乙紫金丹、打坐②冰崖。","sx":294,"sy":210},
-    {"id":"c3-sh-anshen","type":"shrine","x":396,"y":342,"n":"安身寺","a":"浮屠界","d":"二战赤尻马猴，葫芦仙人授安身法。","sx":374,"sy":268},
-    {"id":"c3-sh-guidao","type":"shrine","x":472,"y":462,"n":"龟岛","a":"苦海","d":"亢金星君救八戒、左缘碧藕金丹、右崖青背龙。","sx":445,"sy":362},
-    {"id":"c3-sh-beian","type":"shrine","x":524,"y":585,"n":"苦海北岸","a":"苦海","d":"右无量蝠龟泪，左辰龙六六村、破庙蓝桥风月。","sx":494,"sy":459},
-    {"id":"c3-sh-yinian","type":"shrine","x":635,"y":445,"n":"一念壁","a":"极乐谷","d":"打坐④、不白、跳崖拿想蕴与燃葫芦。","sx":599,"sy":349},
-    {"id":"c3-sh-kuaihuo","type":"shrine","x":586,"y":352,"n":"快活林","a":"极乐谷","d":"门旁白狐干尸领白狐毫，左冰洞浪里个浪。","sx":553,"sy":276},
-    {"id":"c3-sh-zuiye","type":"shrine","x":706,"y":352,"n":"罪业塔林","a":"极乐谷","d":"对斗笠客用安身法生火（瓜田2/3）、老人参精。","sx":666,"sy":276},
-    {"id":"c3-sh-changsheng","type":"shrine","x":536,"y":248,"n":"长生大道","a":"极乐谷","d":"雪山摸魔将·妄相得神魂三将、香藤③。","sx":506,"sy":194},
-    {"id":"c3-sh-simen","type":"shrine","x":494,"y":162,"n":"寺门","a":"小雷音寺","d":"右廊甜雪、二楼马哥、不空/不净。","sx":466,"sy":127},
-    {"id":"c3-sh-fututa","type":"shrine","x":855,"y":96,"n":"浮屠塔","a":"冲寒道","d":"全篇真结局大门（五章隐藏全清后回此见弥勒）。","hidden":1,"sx":807,"sy":75},
-    {"id":"c3-sh-liuliu","type":"shrine","x":855,"y":605,"n":"六六村","a":"如意画轴","d":"辰龙种药 / 寅虎升阶 / 申猴 / 戌狗大本营。","hidden":1,"sx":807,"sy":474},
-    {"id":"c3-b-chikao","type":"boss","x":162,"y":608,"n":"赤尻马猴","a":"雪山径","d":"三战马猴初战。","card":1,"sx":153,"sy":477},
-    {"id":"c3-b-kangjinlong","type":"boss","x":272,"y":552,"n":"亢金龙","a":"照鉴湖冰面","d":"定风珠可打落飞龙，战后入浮屠界。","card":1,"major":1,"sx":257,"sy":433},
-    {"id":"c3-b-lianyan","type":"boss","x":118,"y":342,"left":1,"n":"魔将·莲眼","a":"浮屠上层跳洞","d":"解全部紫封牢门 + 神魂·四将（1/4）。","card":1,"major":1,"sx":111,"sy":268},
-    {"id":"c3-b-miaoyin","type":"boss","x":242,"y":252,"n":"魔将·妙音","a":"浮屠界轮藏","d":"【先清9掌灯狱使再杀！】得神魂·一将（2/4）。","card":1,"major":1,"sx":228,"sy":198},
-    {"id":"c3-b-kangjinxing","type":"boss","x":445,"y":502,"left":1,"n":"亢金星君","a":"苦海龟岛","d":"击败解救猪八戒入队。","card":1,"sx":420,"sy":393},
-    {"id":"c3-b-qingbeilong","type":"boss","x":546,"y":468,"n":"青背龙","a":"龟岛右崖","d":"四渎龙神，开旁箱得泡酒物【十二重楼胶】。","card":1,"major":1,"sx":515,"sy":367},
-    {"id":"c3-b-chenlong","type":"boss","x":426,"y":612,"left":1,"n":"辰龙（开六六村）","a":"苦海北岸左浅海","d":"击败后找戌狗取坚骨丸交付，解锁【六六村】！","card":1,"major":1,"sx":402,"sy":480},
-    {"id":"c3-b-bubai","type":"boss","x":688,"y":452,"n":"不白","a":"极乐谷一念壁","d":"双战得精魄。","card":1,"spirit":1,"sx":649,"sy":354},
-    {"id":"c3-b-langlilang","type":"boss","x":548,"y":392,"left":1,"n":"浪里个浪","a":"快活林冰洞","d":"寒蛙弱火，得小活师×1。","card":1,"sx":517,"sy":307},
-    {"id":"c3-b-renshen","type":"boss","x":736,"y":308,"n":"老人参精","a":"罪业塔林雪林","d":"拔发光人参触发，得精魄与千年人参种子。","card":1,"spirit":1,"sx":694,"sy":241},
-    {"id":"c3-b-buneng","type":"boss","x":646,"y":302,"n":"不能","a":"极乐谷亭院","d":"击败得顶配双爆精魄【不能】。","card":1,"spirit":1,"major":1,"sx":609,"sy":237},
-    {"id":"c3-b-jiebo","type":"boss","x":448,"y":196,"left":1,"n":"魔将·劫波","a":"小雷音寺门前","d":"得神魂·二将（4/4），回浮屠下层换楮白枪头！","card":1,"major":1,"sx":423,"sy":154},
-    {"id":"c3-b-bujing","type":"boss","x":558,"y":124,"n":"不净","a":"小雷音寺东偏殿","d":"掉不净精魄，殿内即打坐⑤。","card":1,"spirit":1,"sx":526,"sy":97},
-    {"id":"c3-b-huangmei","type":"boss","x":524,"y":56,"n":"黄眉","a":"小雷音寺大殿","d":"禁字法/劈棍破金身，夺「鼻嗅爱」。","card":1,"major":1,"sx":494,"sy":44},
-    {"id":"end-cuili","type":"boss","x":895,"y":378,"n":"翠笠武师（禁字法）","a":"极乐谷瓜田","d":"辟火罩完克！得奇术【禁字法】与真结局 3/5。","card":1,"hidden":1,"major":1,"sx":844,"sy":296},
-    {"id":"c3-b-yinhu","type":"boss","x":962,"y":605,"left":1,"n":"寅虎（第3珍玩槽）","a":"六六村铁匠铺","d":"切磋首胜必得变身【乌川】+永久【第3珍玩槽】！","card":1,"hidden":1,"major":1,"sx":908,"sy":474},
-    {"id":"c3-lan-all","type":"warn","x":136,"y":394,"left":1,"n":"9只掌灯狱使（吉祥灯）","a":"浮屠界 1~5 层","d":"【杀妙音前必清！】红眼杀光 9 只拿珍玩吉祥灯。","sx":128,"sy":309},
-    {"id":"c3-b-wuliangfu","type":"warn","x":635,"y":635,"n":"无量蝠（龟泪）","a":"苦海北岸右蛇骨","d":"【八戒在队限定！】击败摸蛇骨岸边拾回蓝神器龟泪！","card":1,"sx":599,"sy":498},
-    {"id":"c3-soul-wangxiang","type":"warn","x":602,"y":248,"n":"魔将·妄相尸骸","a":"长生大道雪山","d":"交互巨尸直接拾取神魂·三将（3/4）。","sx":568,"sy":194},
-    {"id":"c3-b-bukong","type":"warn","x":418,"y":122,"left":1,"n":"不空（先变白狐！）","a":"小雷音寺左偏殿","d":"【先用白狐毫变身再进殿！】战后回快活林换珍玩白狐毫。","card":1,"spirit":1,"sx":394,"sy":96},
-    {"id":"c3-m-zhaojian","type":"med","x":234,"y":608,"n":"打坐① 照鉴湖雪树","a":"雪山径照鉴湖","d":"照鉴湖土地庙左前大雪树下，+1 灵光点。","sx":221,"sy":477},
-    {"id":"c3-m-bingya","type":"med","x":358,"y":252,"n":"打坐② 冰崖底","a":"浮屠界经筒外","d":"太乙紫金丹供桌后【打破木栅栏】直抵冰瀑下，+1 灵光点。","sx":338,"sy":198},
-    {"id":"c3-m-jieyu","type":"med","x":664,"y":548,"n":"打坐③ 戒语廊佛像","a":"苦海戒语廊","d":"蛇骨左雕像群上山抵戒语廊菩萨像前，+1 灵光点。","sx":626,"sy":430},
-    {"id":"c3-m-yinian","type":"med","x":674,"y":498,"n":"打坐④ 一念壁石道","a":"极乐谷一念壁","d":"一念壁沿山道走至最顶处右侧，+1 灵光点。","sx":636,"sy":390},
-    {"id":"c3-m-leiyin","type":"med","x":592,"y":152,"n":"打坐⑤ 雷音寺偏殿","a":"小雷音寺东偏殿","d":"东偏殿击败不净后旁蒲团，+1 灵光点。","sx":558,"sy":119},
-    {"id":"c3-i-kunlong","type":"item","x":286,"y":604,"n":"泡酒物 · 困龙须","a":"照鉴湖最右尽头","d":"开箱拾取，延长定身法持续时间。","sx":270,"sy":473},
-    {"id":"c3-i-huizhe","type":"item","x":92,"y":452,"left":1,"n":"变身 · 灰蛰","a":"浮屠下层牢房","d":"与小张太子同排牢房双头鼠尸拔刀获取。","sx":87,"sy":354},
-    {"id":"c3-i-taiyi","type":"item","x":298,"y":222,"n":"太乙紫金丹 & 香藤①","a":"浮屠界经筒外","d":"穿洞采落伽香藤①、砸绿缸三冬虫①、供桌拿太乙紫金丹。","sx":281,"sy":174},
-    {"id":"c3-i-bioujd","type":"item","x":420,"y":454,"left":1,"n":"碧藕金丹","a":"苦海龟岛左缘","d":"龟岛左边缘向下跳两层石台拾取，永久生命上限。","sx":396,"sy":356},
-    {"id":"c3-i-lanqiao","type":"item","x":474,"y":648,"n":"神酒 · 蓝桥风月","a":"苦海北岸破庙","d":"北岸左破庙石塔下拾取，自带 3 个泡酒槽！","sx":447,"sy":508},
-    {"id":"c3-i-ranhulu","type":"item","x":734,"y":414,"n":"燃葫芦 & 想蕴","a":"一念壁旁跳崖","d":"首战不白旁跳崖拾五蕴「想蕴」与山洞特品「燃葫芦」。","sx":692,"sy":324},
-    {"id":"c3-i-vine3","type":"item","x":566,"y":206,"n":"落伽香藤 ③ & 虫②","a":"长生大道木门","d":"穿雪地木门采落伽香藤③与三冬虫②。","sx":534,"sy":161},
-    {"id":"c3-i-jiuzhuan","type":"item","x":382,"y":86,"left":1,"n":"九转金丹","a":"小雷音寺左偏殿后","d":"不空偏殿二楼后方雪沟拾取，永久气力上限。","sx":360,"sy":67},
-    {"id":"c3-i-tianxue","type":"item","x":532,"y":188,"n":"泡酒物 · 甜雪","a":"小雷音寺寺门右廊","d":"右廊香炉跳亭拾取。","sx":502,"sy":147},
-    {"id":"c3-sp-xunshan","type":"spirit","x":84,"y":612,"n":"精魄 · 巡山鬼","a":"雪山径披霜道","d":"披霜道左梯蓝光精英，击败收精魄。","sx":79,"sy":480},
-    {"id":"c3-npc-taizi","type":"npc","x":96,"y":408,"left":1,"n":"小张太子（楮白枪）","a":"浮屠下层牢房","d":"接「魔将神归」任务，集齐 4 道神魂换神兵楮白枪头！","sx":91,"sy":320},
-    {"id":"c3-npc-yuan","type":"npc","x":358,"y":368,"left":1,"n":"葫芦仙人（安身法）","a":"浮屠界安身寺","d":"二战马猴后亲授奇术「安身法」。","sx":338,"sy":288},
-    {"id":"c3-npc-fox","type":"npc","x":540,"y":326,"left":1,"n":"白狐干尸（白狐毫）","a":"极乐谷快活林","d":"互动领白狐毫，变白狐斩不空后回此换珍玩白狐毫。","sx":509,"sy":256},
-    {"id":"c3-npc-douli","type":"npc","x":674,"y":392,"n":"斗笠客（生火取暖）","a":"罪业塔林雪地","d":"对其施放【安身法】画火圈烤火，推进瓜田隐藏关 2/3！","sx":636,"sy":307},
-    {"id":"c3-npc-mage","type":"npc","x":458,"y":142,"left":1,"n":"马天霸（马哥③）","a":"小雷音寺二楼双钟","d":"西侧二楼走廊双钟旁，务必聊至台词重复！","sx":432,"sy":111},
-    {"id":"end-mile","type":"npc","x":962,"y":136,"left":1,"n":"弥勒（启隐·梅山）","a":"浮屠塔壁画","d":"集齐前五章隐藏后在此见弥勒进入隐·梅山战二郎神！","hidden":1,"major":1,"sx":908,"sy":107}
-  ]
+  marks:(window.__c3Marks = [
+    {"id": "c3-sh-pishuang", "type": "shrine", "x": 122, "y": 652, "n": "披霜道", "a": "雪山径", "d": "起点，左梯收巡山鬼精魄。", "sx": 435, "sy": 785, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-sh-zhaojian", "type": "shrine", "x": 205, "y": 568, "n": "照鉴湖", "a": "雪山径", "d": "打坐①、困龙须、亢金龙战场。", "sx": 515, "sy": 515, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-sh-xiaceng", "type": "shrine", "x": 142, "y": 442, "n": "浮屠下层", "a": "浮屠界", "d": "隔壁牢房见小张太子与灰蛰双头鼠。", "sx": 495, "sy": 725, "chart": "ch3-map-fl1", "sleft": false},
+    {"id": "c3-sh-shangceng", "type": "shrine", "x": 185, "y": 358, "n": "浮屠上层", "a": "浮屠界", "d": "跳洞战魔将·莲眼解锁全部紫门。", "sx": 525, "sy": 655, "chart": "ch3-map-fl3", "sleft": false},
+    {"id": "c3-sh-jingtong", "type": "shrine", "x": 312, "y": 268, "n": "经筒外", "a": "浮屠界", "d": "香藤①、三冬虫①、太乙紫金丹、打坐②冰崖。", "sx": 435, "sy": 725, "chart": "ch3-map-futujie", "sleft": true},
+    {"id": "c3-sh-anshen", "type": "shrine", "x": 396, "y": 342, "n": "安身寺", "a": "浮屠界", "d": "二战赤尻马猴，葫芦仙人授安身法。", "sx": 625, "sy": 365, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-sh-guidao", "type": "shrine", "x": 472, "y": 462, "n": "龟岛", "a": "苦海", "d": "亢金星君救八戒、左缘碧藕金丹、右崖青背龙。", "sx": 275, "sy": 765, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-sh-beian", "type": "shrine", "x": 524, "y": 585, "n": "苦海北岸", "a": "苦海", "d": "右无量蝠龟泪，左辰龙六六村、破庙蓝桥风月。", "sx": 488, "sy": 665, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-sh-yinian", "type": "shrine", "x": 635, "y": 445, "n": "一念壁", "a": "极乐谷", "d": "打坐④、不白、跳崖拿想蕴与燃葫芦。", "sx": 568, "sy": 495, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-sh-kuaihuo", "type": "shrine", "x": 586, "y": 352, "n": "快活林", "a": "极乐谷", "d": "门旁白狐干尸领白狐毫，左冰洞浪里个浪。", "sx": 518, "sy": 372, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-sh-zuiye", "type": "shrine", "x": 706, "y": 352, "n": "罪业塔林", "a": "极乐谷", "d": "对斗笠客用安身法生火（瓜田2/3）、老人参精。", "sx": 652, "sy": 355, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-sh-changsheng", "type": "shrine", "x": 536, "y": 248, "n": "长生大道", "a": "极乐谷", "d": "雪山摸魔将·妄相得神魂三将、香藤③。", "sx": 505, "sy": 255, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-sh-simen", "type": "shrine", "x": 494, "y": 162, "n": "寺门", "a": "小雷音寺", "d": "右廊甜雪、二楼马哥、不空/不净。", "sx": 500, "sy": 775, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-sh-fututa", "type": "shrine", "x": 855, "y": 96, "n": "浮屠塔", "a": "冲寒道", "d": "全篇真结局大门（五章隐藏全清后回此见弥勒）。", "hidden": 1, "sx": 345, "sy": 425, "chart": "ch3-map-futujie", "sleft": true},
+    {"id": "c3-sh-liuliu", "type": "shrine", "x": 855, "y": 605, "n": "六六村", "a": "如意画轴", "d": "辰龙种药 / 寅虎升阶 / 申猴 / 戌狗大本营。", "hidden": 1, "sx": 332, "sy": 608, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-b-chikao", "type": "boss", "x": 162, "y": 608, "n": "赤尻马猴", "a": "雪山径", "d": "三战马猴初战。", "card": 1, "sx": 468, "sy": 635, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-b-kangjinlong", "type": "boss", "x": 272, "y": 552, "n": "亢金龙", "a": "照鉴湖冰面", "d": "定风珠可打落飞龙，战后入浮屠界。", "card": 1, "major": 1, "sx": 545, "sy": 325, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-b-lianyan", "type": "boss", "x": 118, "y": 342, "left": 1, "n": "魔将·莲眼", "a": "浮屠上层跳洞", "d": "解全部紫封牢门 + 神魂·四将（1/4）。", "card": 1, "major": 1, "sx": 415, "sy": 435, "chart": "ch3-map-fl3", "sleft": true},
+    {"id": "c3-b-miaoyin", "type": "boss", "x": 242, "y": 252, "n": "魔将·妙音", "a": "浮屠界轮藏", "d": "【先清9掌灯狱使再杀！】得神魂·一将（2/4）。", "card": 1, "major": 1, "sx": 505, "sy": 435, "chart": "ch3-map-fl4", "sleft": false},
+    {"id": "c3-b-kangjinxing", "type": "boss", "x": 445, "y": 502, "left": 1, "n": "亢金星君", "a": "苦海龟岛", "d": "击败解救猪八戒入队。", "card": 1, "sx": 242, "sy": 718, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-b-qingbeilong", "type": "boss", "x": 546, "y": 468, "n": "青背龙", "a": "龟岛右崖", "d": "四渎龙神，开旁箱得泡酒物【十二重楼胶】。", "card": 1, "major": 1, "sx": 348, "sy": 725, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-b-chenlong", "type": "boss", "x": 426, "y": 612, "left": 1, "n": "辰龙（开六六村）", "a": "苦海北岸左浅海", "d": "击败后找戌狗取坚骨丸交付，解锁【六六村】！", "card": 1, "major": 1, "sx": 378, "sy": 652, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-b-bubai", "type": "boss", "x": 688, "y": 452, "n": "不白", "a": "极乐谷一念壁", "d": "双战得精魄。", "card": 1, "spirit": 1, "sx": 552, "sy": 442, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-b-langlilang", "type": "boss", "x": 548, "y": 392, "left": 1, "n": "浪里个浪", "a": "快活林冰洞", "d": "寒蛙弱火，得小活师×1。", "card": 1, "sx": 432, "sy": 395, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-b-renshen", "type": "boss", "x": 736, "y": 308, "n": "老人参精", "a": "罪业塔林雪林", "d": "拔发光人参触发，得精魄与千年人参种子。", "card": 1, "spirit": 1, "sx": 705, "sy": 318, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-b-buneng", "type": "boss", "x": 646, "y": 302, "n": "不能", "a": "极乐谷亭院", "d": "击败得顶配双爆精魄【不能】。", "card": 1, "spirit": 1, "major": 1, "sx": 585, "sy": 308, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-b-jiebo", "type": "boss", "x": 448, "y": 196, "left": 1, "n": "魔将·劫波", "a": "小雷音寺门前", "d": "得神魂·二将（4/4），回浮屠下层换楮白枪头！", "card": 1, "major": 1, "sx": 495, "sy": 165, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-b-bujing", "type": "boss", "x": 558, "y": 124, "n": "不净", "a": "小雷音寺东偏殿", "d": "掉不净精魄，殿内即打坐⑤。", "card": 1, "spirit": 1, "sx": 675, "sy": 515, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-huangmei", "type": "boss", "x": 524, "y": 56, "n": "黄眉", "a": "小雷音寺大殿", "d": "禁字法/劈棍破金身，夺「鼻嗅爱」。", "card": 1, "major": 1, "sx": 500, "sy": 265, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "end-cuili", "type": "boss", "x": 895, "y": 378, "n": "翠笠武师（禁字法）", "a": "极乐谷瓜田", "d": "辟火罩完克！得奇术【禁字法】与真结局 3/5。", "card": 1, "hidden": 1, "major": 1, "sx": 745, "sy": 455, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-b-yinhu", "type": "boss", "x": 962, "y": 605, "left": 1, "n": "寅虎（第3珍玩槽）", "a": "六六村铁匠铺", "d": "切磋首胜必得变身【乌川】+永久【第3珍玩槽】！", "card": 1, "hidden": 1, "major": 1, "sx": 315, "sy": 562, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-lan-all", "type": "warn", "x": 136, "y": 394, "left": 1, "n": "9只掌灯狱使（吉祥灯）", "a": "浮屠界 1~5 层", "d": "【杀妙音前必清！】红眼杀光 9 只拿珍玩吉祥灯。", "sx": 565, "sy": 455, "chart": "ch3-map-fl1", "sleft": false},
+    {"id": "c3-b-wuliangfu", "type": "warn", "x": 635, "y": 635, "n": "无量蝠（龟泪）", "a": "苦海北岸右蛇骨", "d": "【八戒在队限定！】击败摸蛇骨岸边拾回蓝神器龟泪！", "card": 1, "sx": 648, "sy": 682, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-soul-wangxiang", "type": "warn", "x": 602, "y": 248, "n": "魔将·妄相尸骸", "a": "长生大道雪山", "d": "交互巨尸直接拾取神魂·三将（3/4）。", "sx": 595, "sy": 232, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-b-bukong", "type": "warn", "x": 418, "y": 122, "left": 1, "n": "不空（先变白狐！）", "a": "小雷音寺左偏殿", "d": "【先用白狐毫变身再进殿！】战后回快活林换珍玩白狐毫。", "card": 1, "spirit": 1, "sx": 325, "sy": 515, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-m-zhaojian", "type": "med", "x": 234, "y": 608, "n": "打坐① 照鉴湖雪树", "a": "雪山径照鉴湖", "d": "照鉴湖土地庙左前大雪树下，+1 灵光点。", "sx": 438, "sy": 488, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-m-bingya", "type": "med", "x": 358, "y": 252, "n": "打坐② 冰崖底", "a": "浮屠界经筒外", "d": "太乙紫金丹供桌后【打破木栅栏】直抵冰瀑下，+1 灵光点。", "sx": 565, "sy": 588, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-m-jieyu", "type": "med", "x": 664, "y": 548, "n": "打坐③ 戒语廊佛像", "a": "苦海戒语廊", "d": "蛇骨左雕像群上山抵戒语廊菩萨像前，+1 灵光点。", "sx": 615, "sy": 568, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-m-yinian", "type": "med", "x": 674, "y": 498, "n": "打坐④ 一念壁石道", "a": "极乐谷一念壁", "d": "一念壁沿山道走至最顶处右侧，+1 灵光点。", "sx": 618, "sy": 472, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-m-leiyin", "type": "med", "x": 592, "y": 152, "n": "打坐⑤ 雷音寺偏殿", "a": "小雷音寺东偏殿", "d": "东偏殿击败不净后旁蒲团，+1 灵光点。", "sx": 695, "sy": 558, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-i-kunlong", "type": "item", "x": 286, "y": 604, "n": "泡酒物 · 困龙须", "a": "照鉴湖最右尽头", "d": "开箱拾取，延长定身法持续时间。", "sx": 682, "sy": 472, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-i-huizhe", "type": "item", "x": 92, "y": 452, "left": 1, "n": "变身 · 灰蛰", "a": "浮屠下层牢房", "d": "与小张太子同排牢房双头鼠尸拔刀获取。", "sx": 392, "sy": 595, "chart": "ch3-map-fl1", "sleft": true},
+    {"id": "c3-i-taiyi", "type": "item", "x": 298, "y": 222, "n": "太乙紫金丹 & 香藤①", "a": "浮屠界经筒外", "d": "穿洞采落伽香藤①、砸绿缸三冬虫①、供桌拿太乙紫金丹。", "sx": 482, "sy": 625, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-i-bioujd", "type": "item", "x": 420, "y": 454, "left": 1, "n": "碧藕金丹", "a": "苦海龟岛左缘", "d": "龟岛左边缘向下跳两层石台拾取，永久生命上限。", "sx": 215, "sy": 785, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-i-lanqiao", "type": "item", "x": 474, "y": 648, "n": "神酒 · 蓝桥风月", "a": "苦海北岸破庙", "d": "北岸左破庙石塔下拾取，自带 3 个泡酒槽！", "sx": 442, "sy": 595, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-i-ranhulu", "type": "item", "x": 734, "y": 414, "n": "燃葫芦 & 想蕴", "a": "一念壁旁跳崖", "d": "首战不白旁跳崖拾五蕴「想蕴」与山洞特品「燃葫芦」。", "sx": 645, "sy": 425, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-i-vine3", "type": "item", "x": 566, "y": 206, "n": "落伽香藤 ③ & 虫②", "a": "长生大道木门", "d": "穿雪地木门采落伽香藤③与三冬虫②。", "sx": 538, "sy": 212, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-i-jiuzhuan", "type": "item", "x": 382, "y": 86, "left": 1, "n": "九转金丹", "a": "小雷音寺左偏殿后", "d": "不空偏殿二楼后方雪沟拾取，永久气力上限。", "sx": 295, "sy": 435, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-i-tianxue", "type": "item", "x": 532, "y": 188, "n": "泡酒物 · 甜雪", "a": "小雷音寺寺门右廊", "d": "右廊香炉跳亭拾取。", "sx": 615, "sy": 715, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-sp-xunshan", "type": "spirit", "x": 84, "y": 612, "n": "精魄 · 巡山鬼", "a": "雪山径披霜道", "d": "披霜道左梯蓝光精英，击败收精魄。", "sx": 385, "sy": 715, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-npc-taizi", "type": "npc", "x": 96, "y": 408, "left": 1, "n": "小张太子（楮白枪）", "a": "浮屠下层牢房", "d": "接「魔将神归」任务，集齐 4 道神魂换神兵楮白枪头！", "sx": 412, "sy": 655, "chart": "ch3-map-fl1", "sleft": true},
+    {"id": "c3-npc-yuan", "type": "npc", "x": 358, "y": 368, "left": 1, "n": "葫芦仙人（安身法）", "a": "浮屠界安身寺", "d": "二战马猴后亲授奇术「安身法」。", "sx": 665, "sy": 315, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-npc-fox", "type": "npc", "x": 540, "y": 326, "left": 1, "n": "白狐干尸（白狐毫）", "a": "极乐谷快活林", "d": "互动领白狐毫，变白狐斩不空后回此换珍玩白狐毫。", "sx": 475, "sy": 355, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-npc-douli", "type": "npc", "x": 674, "y": 392, "n": "斗笠客（生火取暖）", "a": "罪业塔林雪地", "d": "对其施放【安身法】画火圈烤火，推进瓜田隐藏关 2/3！", "sx": 672, "sy": 392, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-npc-mage", "type": "npc", "x": 458, "y": 142, "left": 1, "n": "马天霸（马哥③）", "a": "小雷音寺二楼双钟", "d": "西侧二楼走廊双钟旁，务必聊至台词重复！", "sx": 365, "sy": 635, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "end-mile", "type": "npc", "x": 962, "y": 136, "left": 1, "n": "弥勒（启隐·梅山）", "a": "浮屠塔壁画", "d": "集齐前五章隐藏后在此见弥勒进入隐·梅山战二郎神！", "hidden": 1, "major": 1, "sx": 500, "sy": 560, "chart": "ch3-map-meishan", "sleft": false},
+    {"id": "c3-lan-f2", "type": "warn", "x": 160, "y": 390, "n": "掌灯狱使 ⑤（二层）", "a": "浮屠牢2层", "d": "二层走廊红眼巡逻的 1 只掌灯狱使（杀妙音前必清！）。", "chart": "ch3-map-fl2", "sx": 505, "sy": 515, "sleft": false, "major": 1},
+    {"id": "c3-sh-lunzang", "type": "shrine", "x": 225, "y": 285, "n": "轮藏 · 土地庙", "a": "浮屠牢4层", "d": "魔将·妙音门前土地庙；回头跳缺口平台清第 9 只掌灯狱使拿吉祥灯！", "chart": "ch3-map-fl4", "sx": 495, "sy": 655, "sleft": true},
+    {"id": "c3-lan-f4", "type": "warn", "x": 215, "y": 240, "n": "第 9 只掌灯狱使（回头跳崖！）", "a": "浮屠牢4层·轮藏", "d": "切记先不打妙音！传轮藏回头跳下缺口平台清完最后 1 只即弹珍玩【吉祥灯】！", "chart": "ch3-map-fl4", "sx": 365, "sy": 565, "sleft": true, "major": 1},
+    {"id": "c3-sh-dadian", "type": "shrine", "x": 524, "y": 96, "n": "大殿 · 土地庙", "a": "小雷音寺", "d": "黄眉终战前土地庙。", "chart": "ch3-map-leiyin", "sx": 500, "sy": 365, "sleft": true},
+    {"id": "c3-b-erlang", "type": "boss", "x": 962, "y": 88, "n": "二郎显圣真君（梅见峰）", "a": "隐·梅山", "d": "集齐前五回隐藏后由浮屠塔进入隐·梅山迎战二郎神，芭蕉扇破架势条最稳，战后取回第六根「意」！", "hidden": 1, "chart": "ch3-map-meishan", "sx": 500, "sy": 365, "sleft": false, "major": 1}
+  ])
 });
 bindRouteToggle(document.getElementById("c3RouteMainBtn"), [c3P1, c3P1s], "显示主线路线", "隐藏主线路线");
 bindRouteToggle(document.getElementById("c3RouteMelonBtn"), [c3P2, c3P2s], "显示瓜田与浮屠塔真结局线", "隐藏瓜田线");
 bindRouteToggle(document.getElementById("c3RouteSideBtn"), [c3P3, c3P3s], "显示六六村 / 四魔将 / 白狐线", "隐藏支线路线");
+
+mountOfficialSubCharts({
+  bookTitle:"《雪山寒林图》",
+  bgImgId:"c3BgImg", canvasId:"c3ScrollCanvas", scrollSvgId:"c3ScrollSvg",
+  sideId:"c3Side", filtersId:"c3Filters",
+  marks:window.__c3Marks, types:window.__c3Types,
+  charts:[
+    { slotKey:"ch3-map-xueshan", label:"雪山径", seqIdx:4, matchWords:["雪山径"], excludeWords:["图标","浮屠","苦海","雷音","梅山"], fallbackPages:["雪山径","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["雪山径","披霜道","照鉴湖","亢金龙"] },
+    { slotKey:"ch3-map-futujie", label:"浮屠界", seqIdx:9, matchWords:["浮屠界"], excludeWords:["图标","浮屠牢","1层","2层","3层","4层"], fallbackPages:["浮屠界","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠界","经筒外","冲寒道","浮屠塔","安身寺"] },
+    { slotKey:"ch3-map-kuhai",   label:"苦海·龟岛", seqIdx:10, matchWords:["苦海","龟岛"], excludeWords:["图标"], fallbackPages:["苦海","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["苦海","龟岛","六六村","戒语廊","极乐谷","一念壁","快活林","罪业塔林","瓜田","长生大道"] },
+    { slotKey:"ch3-map-leiyin",  label:"小雷音寺", seqIdx:11, matchWords:["小雷音寺","雷音寺"], excludeWords:["图标"], fallbackPages:["小雷音寺","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["小雷音寺","寺门","大殿","不空","不净","黄眉"] },
+    { slotKey:"ch3-map-fl1",     label:"浮屠牢1层", seqIdx:5, matchWords:["浮屠牢1层","浮屠牢一"], excludeWords:["图标"], fallbackPages:["浮屠界"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠下层","小张太子","掌灯狱使","灰蛰"] },
+    { slotKey:"ch3-map-fl2",     label:"浮屠牢2层", seqIdx:6, matchWords:["浮屠牢2层","浮屠牢二"], excludeWords:["图标"], fallbackPages:["浮屠界"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠","掌灯狱使"] },
+    { slotKey:"ch3-map-fl3",     label:"浮屠牢3层", seqIdx:7, matchWords:["浮屠牢3层","浮屠牢三"], excludeWords:["图标"], fallbackPages:["浮屠界"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠上层","莲眼","掌灯狱使"] },
+    { slotKey:"ch3-map-fl4",     label:"浮屠牢4层", seqIdx:8, matchWords:["浮屠牢4层","浮屠牢四"], excludeWords:["图标"], fallbackPages:["浮屠界"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["轮藏","妙音","掌灯狱使"] },
+    { slotKey:"ch3-map-meishan", label:"隐·梅山", seqIdx:12, matchWords:["梅山"], excludeWords:["图标"], fallbackPages:["梅山","浮屠塔"], fallbackArt:hdSceneArt("隐·梅山", "五章隐藏圆满后由浮屠塔进入战二郎神", "意", "frost"), areaMatch:["浮屠塔","梅山","弥勒"] }
+  ]
+});
+
 bindChapterProg("ch3", "ch3prog");
 
 /* Automatically resolve real game images from BWIKI on load */
