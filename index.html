@@ -727,13 +727,60 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .story-tabs button,.maptabs button,.btn,.themeBtn,.panel .no,.panel .pl{
   font-family:var(--body-font);
 }
+
+/* Upgraded Top Header Rail: Full Ch1-Ch5 Visibility + Mouse-Wheel & Arrow Scroll */
+.bar .wrap{
+  max-width:1420px;
+  display:flex;align-items:center;gap:10px;min-height:58px;
+  padding-top:6px;padding-bottom:6px;flex-wrap:nowrap;
+}
+.brand{
+  display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);
+  font-family:var(--brush);font-size:23px;letter-spacing:.05em;white-space:nowrap;flex:none;
+}
+.crumbs-rail{
+  position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;
+}
+.crumbs{
+  flex:1 1 auto;min-width:0;overflow-x:auto;display:flex;gap:4px;
+  scrollbar-width:none;align-items:center;scroll-behavior:smooth;padding:2px 0;
+}
+.crumbs::-webkit-scrollbar{display:none}
+.crumbs a{
+  white-space:nowrap;text-decoration:none;color:var(--ink-2);
+  padding:4px 9px;border-radius:4px;font-size:13.8px;border:1px solid transparent;
+  transition:all .16s;flex:none;
+}
+.rail-btn{
+  display:none;flex:none;width:26px;height:28px;border-radius:4px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--gold);
+  cursor:pointer;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;padding:0;transition:all .15s;
+}
+.rail-btn:hover{background:var(--gold-soft);border-color:var(--gold)}
+.crumbs-rail.is-overflow .rail-btn{display:inline-flex}
+.crumbs-rail.at-start .rail-prev{opacity:.28;pointer-events:none}
+.crumbs-rail.at-end .rail-next{opacity:.28;pointer-events:none}
+.crumbs-rail.is-overflow .crumbs{margin:0 4px}
+.themeBtn{
+  flex:none;border:1px solid var(--line-strong);background:var(--card);border-radius:4px;
+  padding:4px 10px;cursor:pointer;font-size:13px;white-space:nowrap;color:var(--gold);
+}
+@media (max-width:720px){
+  .bar .wrap{flex-wrap:wrap;gap:8px}
+  .crumbs-rail{order:3;flex:1 0 100%}
+  .themeBtn{margin-left:auto}
+}
+
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="index.html"><span class="seal">悟</span>天命人行记 <small>WIKI</small></a>
-    <nav class="crumbs" aria-label="章回导航">
+    <div class="crumbs-rail" id="crumbsRail">
+      <button class="rail-btn rail-prev" type="button" aria-label="向左滚动章回" tabindex="-1">‹</button>
+      <nav class="crumbs" id="crumbsNav" aria-label="章回导航">
       <a href="index.html" aria-current="page">总目</a>
       <a href="ch1.html">第一回 · 火照黑云</a>
       <a href="ch2.html">第二回 · 风起黄昏</a>
@@ -742,6 +789,8 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
       <a href="ch5.html">第五回 · 日落红尘</a>
       <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
     </nav>
+      <button class="rail-btn rail-next" type="button" aria-label="向右滚动章回" tabindex="-1">›</button>
+    </div>
     <button class="themeBtn" id="themeBtn" type="button" aria-label="切换墨金暗调与宣纸昼览">墨金Wiki · 切宣纸</button>
   </div>
 </header>
@@ -1142,6 +1191,66 @@ document.addEventListener("keydown", function(e){
     if (modalBg && modalBg.classList.contains("on")) closeModal();
   }
 });
+
+
+/* Top Navigation Rail: Mouse-Wheel Horizontal Scroll + Smart Arrows + Active Auto-Center */
+(function initNavRail(){
+  var rail = document.getElementById("crumbsRail");
+  var nav = document.getElementById("crumbsNav");
+  if (!rail || !nav) return;
+  var prevBtn = rail.querySelector(".rail-prev");
+  var nextBtn = rail.querySelector(".rail-next");
+
+  function syncRailState(){
+    var maxScroll = nav.scrollWidth - nav.clientWidth;
+    var overflow = maxScroll > 4;
+    rail.classList.toggle("is-overflow", overflow);
+    rail.classList.toggle("at-start", !overflow || nav.scrollLeft <= 2);
+    rail.classList.toggle("at-end", !overflow || nav.scrollLeft >= maxScroll - 2);
+  }
+
+  rail.addEventListener("wheel", function(ev){
+    if (nav.scrollWidth <= nav.clientWidth + 4) return;
+    if (Math.abs(ev.deltaY) >= Math.abs(ev.deltaX)) {
+      ev.preventDefault();
+      nav.scrollLeft += ev.deltaY * 1.15;
+    }
+  }, { passive:false });
+
+  if (prevBtn) prevBtn.addEventListener("click", function(){ nav.scrollBy({ left:-220, behavior:"smooth" }); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ nav.scrollBy({ left:220, behavior:"smooth" }); });
+  nav.addEventListener("scroll", syncRailState, { passive:true });
+  window.addEventListener("resize", syncRailState);
+  if ("ResizeObserver" in window) {
+    try { new ResizeObserver(syncRailState).observe(rail); } catch (e) {}
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncRailState);
+  }
+
+  /* Auto-center current page link if clipped */
+  setTimeout(function(){
+    syncRailState();
+    var cur = nav.querySelector('a[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth + 4) {
+      var target = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+      nav.scrollTo({ left:Math.max(0, target), behavior:"auto" });
+      syncRailState();
+    }
+  }, 60);
+
+  /* Also enable horizontal wheel scroll on sticky section sub-nav */
+  var sNav = document.querySelector(".sectnav .wrap");
+  if (sNav) {
+    sNav.addEventListener("wheel", function(ev){
+      if (sNav.scrollWidth <= sNav.clientWidth + 4) return;
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        sNav.scrollLeft += ev.deltaY;
+      }
+    }, { passive:false });
+  }
+})();
 
 [].slice.call(document.querySelectorAll(".crumbs a[data-soon]")).forEach(function(a){
   a.addEventListener("click", function(e){ e.preventDefault(); toast(a.getAttribute("data-soon") + " · 正在编纂中"); });

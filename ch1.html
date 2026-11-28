@@ -379,6 +379,10 @@ section.blk > .wrap > h3 .idx{font-family:var(--brush);font-weight:400;color:var
 .story h4{font-size:19px;margin:0 0 10px;color:var(--gold)}
 .story p{margin:0 0 12px}
 .story p:last-child{margin-bottom:0}
+.story ul,.story ol{margin:8px 0 12px;padding-left:1.35em;color:var(--ink)}
+.story li{margin-bottom:6px}
+.story li:last-child{margin-bottom:0}
+.story .tblwrap{margin:12px 0 6px}
 .pull{
   font-family:var(--brush);font-size:clamp(24px,3.4vw,34px);line-height:1.4;
   margin:14px 0 18px;padding:12px 18px;border-left:4px solid var(--seal);
@@ -822,13 +826,60 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .story-tabs button,.maptabs button,.btn,.themeBtn,.panel .no,.panel .pl{
   font-family:var(--body-font);
 }
+
+/* Upgraded Top Header Rail: Full Ch1-Ch5 Visibility + Mouse-Wheel & Arrow Scroll */
+.bar .wrap{
+  max-width:1420px;
+  display:flex;align-items:center;gap:10px;min-height:58px;
+  padding-top:6px;padding-bottom:6px;flex-wrap:nowrap;
+}
+.brand{
+  display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);
+  font-family:var(--brush);font-size:23px;letter-spacing:.05em;white-space:nowrap;flex:none;
+}
+.crumbs-rail{
+  position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;
+}
+.crumbs{
+  flex:1 1 auto;min-width:0;overflow-x:auto;display:flex;gap:4px;
+  scrollbar-width:none;align-items:center;scroll-behavior:smooth;padding:2px 0;
+}
+.crumbs::-webkit-scrollbar{display:none}
+.crumbs a{
+  white-space:nowrap;text-decoration:none;color:var(--ink-2);
+  padding:4px 9px;border-radius:4px;font-size:13.8px;border:1px solid transparent;
+  transition:all .16s;flex:none;
+}
+.rail-btn{
+  display:none;flex:none;width:26px;height:28px;border-radius:4px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--gold);
+  cursor:pointer;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;padding:0;transition:all .15s;
+}
+.rail-btn:hover{background:var(--gold-soft);border-color:var(--gold)}
+.crumbs-rail.is-overflow .rail-btn{display:inline-flex}
+.crumbs-rail.at-start .rail-prev{opacity:.28;pointer-events:none}
+.crumbs-rail.at-end .rail-next{opacity:.28;pointer-events:none}
+.crumbs-rail.is-overflow .crumbs{margin:0 4px}
+.themeBtn{
+  flex:none;border:1px solid var(--line-strong);background:var(--card);border-radius:4px;
+  padding:4px 10px;cursor:pointer;font-size:13px;white-space:nowrap;color:var(--gold);
+}
+@media (max-width:720px){
+  .bar .wrap{flex-wrap:wrap;gap:8px}
+  .crumbs-rail{order:3;flex:1 0 100%}
+  .themeBtn{margin-left:auto}
+}
+
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="index.html"><span class="seal">悟</span>天命人行记 <small>WIKI</small></a>
-    <nav class="crumbs" aria-label="章回导航">
+    <div class="crumbs-rail" id="crumbsRail">
+      <button class="rail-btn rail-prev" type="button" aria-label="向左滚动章回" tabindex="-1">‹</button>
+      <nav class="crumbs" id="crumbsNav" aria-label="章回导航">
       <a href="index.html">总目</a>
       <a href="ch1.html" aria-current="page">第一回 · 火照黑云</a>
       <a href="ch2.html">第二回 · 风起黄昏</a>
@@ -837,6 +888,8 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
       <a href="ch5.html">第五回 · 日落红尘</a>
       <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
     </nav>
+      <button class="rail-btn rail-next" type="button" aria-label="向右滚动章回" tabindex="-1">›</button>
+    </div>
     <button class="themeBtn" id="themeBtn" type="button" aria-label="切换墨金暗调与宣纸昼览">墨金Wiki · 切宣纸</button>
   </div>
 </header>
@@ -885,14 +938,14 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
   <section class="blk" id="s-story">
     <div class="wrap">
       <h3><span class="idx">壹</span>剧情解析</h3>
-      <p class="lede">拆解序章大圣陨落、黑风山百年因果、章末原画长卷与动画《看见》、人物影神图谱及《西游记》原著对照。</p>
+      <p class="lede">按时间线串联序章大圣陨落、火烧观音禅院旧事、黑熊精围剿交易与三钟镇魂因果，拆解章末动画《看见》与《西游记》原著暗黑改编。</p>
       <div class="spoil">
-        <span>以下包含第一回全部主线、隐藏旧观音禅院真相及梅山暗线剧透，可按需折叠。</span>
+        <span>以下包含第一回全部主线、隐藏「旧观音禅院」真相及梅山暗线剧透，可按需折叠。</span>
         <button class="btn sm" type="button" id="spoilBtn" aria-expanded="true" aria-controls="storyBody">收起剧透</button>
       </div>
       <div class="story open" id="storyBody">
         <div class="story-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" data-stab1="c1-t1">因果全貌</button>
+          <button type="button" role="tab" aria-selected="true" data-stab1="c1-t1">因果全貌（完整时间线）</button>
           <button type="button" role="tab" aria-selected="false" data-stab1="c1-t2">章末画卷与《看见》</button>
           <button type="button" role="tab" aria-selected="false" data-stab1="c1-t3">黑风山众生相</button>
           <button type="button" role="tab" aria-selected="false" data-stab1="c1-t4">原著对照与禅理</button>
@@ -900,19 +953,47 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 
         <div class="story-pane on" id="c1-t1">
           <div class="story-card measure">
-            <h4>序章：大圣归隐、紧箍重现与六根散落</h4>
-            <p>取经功成之后，大圣辞去佛位回到花果山。天庭再度发兵围山，二郎神与大圣激战之际紧箍骤然重现，大圣被击破金身，肉身化作顽石，六根凝作六件根器分落参与围剿的妖王手中。天命人遵老猴嘱托踏出花果山，首站便是黑风山。</p>
+            <h4>第一幕：观音禅院与锦襕袈裟之劫（隐藏地图前史）</h4>
+            <p>两百多年前，黑风山上的<strong>黑熊精</strong>天资聪颖、一心向佛，与观音禅院年轻僧人<strong>金池</strong>结为挚友。黑熊精传授他养生长寿之法，使金池活到了二百七十岁，成为受尽香火顶礼的禅院老院主。然而随着寿元增长，金池非但未能修得清净，反而沉溺于搜集华美袈裟的虚荣之中，将外相尊荣错当成了佛法本身（<strong>「眼看喜」</strong>）。</p>
+            <p>唐僧师徒西行借宿禅院时，孙悟空亮出佛祖所赐的锦襕袈裟，彻底引爆了金池深埋心底的贪欲：</p>
+            <ul>
+              <li><strong>广谋献毒计，广智劝阻无果</strong>：贪心大起的金池听信门下<strong>广谋</strong>献上的毒计，企图放火烧死唐僧师徒霸占袈裟；大弟子<strong>广智</strong>心存善念，虽极力劝阻却无力回天。</li>
+              <li><strong>趁火打劫与撞墙身死</strong>：孙悟空识破阴谋，借辟火罩护住唐僧并顺势助火，将观音禅院烧成焦土。黑熊精本想赶去救火，却同样被袈裟宝光迷了心窍，趁乱将袈裟盗走。金池眼见毕生心血化作灰烬、袈裟又不知所踪，羞愤绝望，一头撞死在墙下。</li>
+            </ul>
+            <p>事后观音菩萨以<strong>禁箍儿</strong>收服黑熊精，带回南海落伽山充当守山大神；金池死后执念不散，冤魂与旧院残影一并被封锁在因果回响之中。</p>
           </div>
           <div class="story-card measure">
-            <h4>黑风山百年因果：复生执念与三钟镇魂</h4>
-            <p>黑熊精参与围剿大圣后获赐「眼看喜」并重返黑风山。他重修禅院、妄图复活忘年至交金池长老，却反被根器放大贪执召出「幽魂」，只得立下三口洪钟镇锁旧禅院残影。天命人在白衣秀士点拨下敲响三钟超度金池、得辟火罩，终登见谛峰击败黑熊精收回「眼看喜」。</p>
+            <h4>第二幕：大圣陨落与黑风大王归山（主线与群像支线）</h4>
+            <p>数百年后，孙悟空陨落花果山，六根散落世间。曾被迫参与围剿的黑熊精分得了大圣第一件根器<strong>「眼看喜」</strong>。他借着“重修观音禅院、广弘佛法”的名义重返黑风山，实则心中藏着双重执念：一是想借根器之力<strong>复活旧友金池长老</strong>，二是想借此在黑风山自立门户、重现昔日盛景。</p>
+            <p>然而手握「眼看喜」的黑熊精，反倒彻底沦为了贪痴的傀儡。他在山上大兴土木、强行度化狼妖充作僧侣、拘禁亡魂，将整座黑风山弄得香火诡谲、疯魔遍野：</p>
+            <ul>
+              <li><strong>新灵虚子的悲剧</strong>：西游路上，黑熊精的旧友老凌虚子已被孙悟空打死。黑熊归山后，选中了苍狼林中一头原本安分修行的白狼，强赐其“灵虚子”之名看守破败的观音禅院。新灵虚子目睹黑熊重修禅院背后的疯狂与残忍，既不愿同流合污又无力反抗，陷入极度痛苦，最终只能以死解脱。</li>
+              <li><strong>广智与广谋的宿命</strong>：昔日纵火案的两名当事人皆已化妖，仍困于当年因果。<strong>广智</strong>心怀愧疚独守苍狼林外，被天命人击败后甘愿赠出法宝<strong>「赤潮」</strong>赎罪；<strong>广谋</strong>依旧阴毒狡诈，藏身蛇径深处至死不悟。</li>
+              <li><strong>白衣秀士（梅山暗线）</strong>：守在白雾泽的白衣秀士并非寻常蛇妖，而是奉二郎神（「大哥」）之命潜伏在此试探天命人心性与实力的梅山旧部，确认其资格后暗中引出三钟隐藏关。</li>
+            </ul>
+          </div>
+          <div class="story-card measure">
+            <h4>第三幕：三口洪钟、旧院亡魂与赤髯龙（隐藏地图与回访）</h4>
+            <p>天命人初入黑风山，一路击败广智、幽魂、灵虚子、广谋与白衣秀士，先后敲响苍狼林、蛇径与白雾泽深处的<strong>三口洪钟</strong>，由此踏入时间停滞的隐藏地图——<strong>隐·旧观音禅院</strong>。</p>
+            <p>禅院之中，火海虽熄，执念未散。<strong>金池长老</strong>的亡魂即便身死两百余年，依然披着华丽袈裟、在满地金银与干尸的簇拥中沉沦不醒。天命人将其超度后，在院中悬梁的老狼处得获克制黑熊精烈火的法宝<strong>「辟火罩」</strong>。</p>
+            <ul>
+              <li><strong>苍狼林瀑布后的赤髯龙</strong>：若天命人在第二回取得<strong>「飞龙鳞片」</strong>后再返苍狼林独木桥左侧瀑布，便可震开水帘步入尺木间，见到四渎龙王之一的<strong>赤髯龙</strong>。因当年泾河龙王获罪被斩，四渎龙王长期活在天庭猜忌清算的阴影下，赤髯龙只得背负博山香炉藏身黑风山暗窟，最终在绝望中死于天命人棍下。</li>
+            </ul>
+          </div>
+          <div class="story-card measure">
+            <h4>第四幕：黑风洞决战与「眼看喜」回收</h4>
+            <p>天命人穿行黑风洞，击败黑风大王习得身法<strong>「聚形散气」</strong>，随后登上见谛峰，借辟火罩破掉黑熊精掀起的漫天烈火，将其本相彻底击败。褪去威风的黑熊精痛哭求饶，坦白自己不过是上位者棋局里一个怕死的看门人，当年分得根器亦是奉命行事，随后乖乖交出<strong>「眼看喜」</strong>，再度戴着禁箍儿躲回南海避祸。</p>
+          </div>
+          <div class="story-card measure">
+            <h4>核心暗线：袈裟、禁箍与“看见”的讽刺</h4>
+            <p>章末动画<strong>《看见》</strong>以金池长老的一生为镜，揭开了第一回的真正主题：金池穷尽一生追逐华服虚名，以为披上锦襕袈裟便能向世人证明自己修成正果，却被贪欲烧毁了一切。</p>
+            <p>而黑熊精的处境比金池更加荒诞——他在南海当了数百年守山大神，早已看透仙佛高高在上的威权，头上的禁箍儿时刻提醒着他“正果”不过是拴住妖怪的项圈。可当他手握「眼看喜」重返山林时，却依然模仿着上位者的姿态建寺敛财、度化群妖、企图复活金池，亲手把当年烧毁禅院的贪痴原封不动地重演了一遍。正如那句反讽：<strong>“若不披上这件衣裳，众生又怎知我尘缘已断、金海尽干？”</strong></p>
           </div>
         </div>
-
         <div class="story-pane" id="c1-t2">
           <div class="story-card measure">
             <blockquote class="pull">“若不披上这件衣裳，众生又怎知我尘缘已断，金海尽干？”<small>—— 第一回章末动画《看见》 · 贪根不拔，苦树常在</small></blockquote>
-            <p>少年金池偶披华美袈裟受尽顶礼，从此将外相尊荣错当佛法本身，耗尽二百余年攒下满屋袈裟，终因贪慕锦襕袈裟纵火焚寺。黑熊精与其互为镜像，所谓「眼看喜」，正是眼见外物而生欢喜贪爱，最终反被心火焚身。</p>
+            <p>少年金池偶披华美袈裟受尽顶礼，从此将外相尊荣错当佛法本身，耗尽二百余年攒下满屋袈裟，终因贪慕锦襕袈裟纵火焚寺。动画《看见》以镜面般的笔法将金池与黑熊精并置：一个求而不得烧毁百年清修，一个得而复失引来心火焚山，点破“着相即入魔”的佛门公案。</p>
             <div class="wide" id="scrollImg"></div>
           </div>
         </div>
@@ -922,9 +1003,20 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
         </div>
 
         <div class="story-pane" id="c1-t4">
-          <div class="story-card measure">
+          <div class="story-card">
             <h4>《西游记》第十六、十七回与游戏改编对照</h4>
-            <p>原著中金池觊觎袈裟、广智广谋齐献毒计、凌虚子与白衣秀士皆为黑熊精好友。游戏将广智改写为真心救火却遭排挤的善僧，老凌虚子自缢明志并留下辟火罩以灭老友贪火，白衣秀士则改写为奉二郎神（「大哥」）之命潜伏的内应，借三口洪钟引出真结局「隐·梅山」暗线。</p>
+            <p class="measure">游戏主线脱胎于原著“观音院僧谋宝贝，黑风山怪窃袈裟”，但将原著中单纯的“贪僧窃宝”改写为一场横跨数百年的执念轮回，并为真结局埋下伏笔：</p>
+            <div class="tblwrap">
+              <table>
+                <thead><tr><th>角色 / 桥段</th><th>《西游记》原著（第十六、十七回）</th><th>《黑神话：悟空》暗黑改编</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>黑熊精 / 黑风大王</strong></td><td>偷走锦襕袈裟欲开“佛衣会”，被孙悟空与观音菩萨用禁箍儿收服为落伽山守山大神。</td><td>参与围剿花果山换取自由与「眼看喜」，妄图复活挚友金池却被贪执反噬，落败后只得重戴禁箍儿回南海。</td></tr>
+                  <tr><td><strong>金池长老 / 幽魂</strong></td><td>贪图袈裟放火失败后羞愧撞墙而死，故事至此终结。</td><td>执念不散化作游荡的「幽魂」，残影被三口洪钟镇锁于旧观音禅院，需天命人敲钟超度。</td></tr>
+                  <tr><td><strong>广智 与 广谋</strong></td><td>广谋献放火毒计，广智亦是帮凶，原著中两人皆非善类。</td><td>广谋仍为纵火毒计元凶；<strong>广智</strong>则被改写为真心向佛救火却遭排挤的善僧，战后赠予「赤潮」。</td></tr>
+                  <tr><td><strong>凌虚子 与 白衣秀士</strong></td><td>苍狼精灵虚子与白衣秀士（蛇精）均是黑熊精赴会的妖友，被孙悟空一棒打死。</td><td>老凌虚子已死于西游路上；游戏里的<strong>新灵虚子</strong>是被黑熊强赐名号的苍狼林白狼，看透虚伪痛苦寻死，旧禅院悬梁老狼则留有「辟火罩」；<strong>白衣秀士</strong>改写为奉二郎神（「大哥」）之命试探引路的梅山暗线。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -1404,6 +1496,66 @@ document.addEventListener("keydown", function(e){
     if (modalBg && modalBg.classList.contains("on")) closeModal();
   }
 });
+
+
+/* Top Navigation Rail: Mouse-Wheel Horizontal Scroll + Smart Arrows + Active Auto-Center */
+(function initNavRail(){
+  var rail = document.getElementById("crumbsRail");
+  var nav = document.getElementById("crumbsNav");
+  if (!rail || !nav) return;
+  var prevBtn = rail.querySelector(".rail-prev");
+  var nextBtn = rail.querySelector(".rail-next");
+
+  function syncRailState(){
+    var maxScroll = nav.scrollWidth - nav.clientWidth;
+    var overflow = maxScroll > 4;
+    rail.classList.toggle("is-overflow", overflow);
+    rail.classList.toggle("at-start", !overflow || nav.scrollLeft <= 2);
+    rail.classList.toggle("at-end", !overflow || nav.scrollLeft >= maxScroll - 2);
+  }
+
+  rail.addEventListener("wheel", function(ev){
+    if (nav.scrollWidth <= nav.clientWidth + 4) return;
+    if (Math.abs(ev.deltaY) >= Math.abs(ev.deltaX)) {
+      ev.preventDefault();
+      nav.scrollLeft += ev.deltaY * 1.15;
+    }
+  }, { passive:false });
+
+  if (prevBtn) prevBtn.addEventListener("click", function(){ nav.scrollBy({ left:-220, behavior:"smooth" }); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ nav.scrollBy({ left:220, behavior:"smooth" }); });
+  nav.addEventListener("scroll", syncRailState, { passive:true });
+  window.addEventListener("resize", syncRailState);
+  if ("ResizeObserver" in window) {
+    try { new ResizeObserver(syncRailState).observe(rail); } catch (e) {}
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncRailState);
+  }
+
+  /* Auto-center current page link if clipped */
+  setTimeout(function(){
+    syncRailState();
+    var cur = nav.querySelector('a[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth + 4) {
+      var target = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+      nav.scrollTo({ left:Math.max(0, target), behavior:"auto" });
+      syncRailState();
+    }
+  }, 60);
+
+  /* Also enable horizontal wheel scroll on sticky section sub-nav */
+  var sNav = document.querySelector(".sectnav .wrap");
+  if (sNav) {
+    sNav.addEventListener("wheel", function(ev){
+      if (sNav.scrollWidth <= sNav.clientWidth + 4) return;
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        sNav.scrollLeft += ev.deltaY;
+      }
+    }, { passive:false });
+  }
+})();
 
 [].slice.call(document.querySelectorAll(".crumbs a[data-soon]")).forEach(function(a){
   a.addEventListener("click", function(e){ e.preventDefault(); toast(a.getAttribute("data-soon") + " · 正在编纂中"); });

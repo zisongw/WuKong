@@ -379,6 +379,10 @@ section.blk > .wrap > h3 .idx{font-family:var(--brush);font-weight:400;color:var
 .story h4{font-size:19px;margin:0 0 10px;color:var(--gold)}
 .story p{margin:0 0 12px}
 .story p:last-child{margin-bottom:0}
+.story ul,.story ol{margin:8px 0 12px;padding-left:1.35em;color:var(--ink)}
+.story li{margin-bottom:6px}
+.story li:last-child{margin-bottom:0}
+.story .tblwrap{margin:12px 0 6px}
 .pull{
   font-family:var(--brush);font-size:clamp(24px,3.4vw,34px);line-height:1.4;
   margin:14px 0 18px;padding:12px 18px;border-left:4px solid var(--seal);
@@ -822,13 +826,60 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .story-tabs button,.maptabs button,.btn,.themeBtn,.panel .no,.panel .pl{
   font-family:var(--body-font);
 }
+
+/* Upgraded Top Header Rail: Full Ch1-Ch5 Visibility + Mouse-Wheel & Arrow Scroll */
+.bar .wrap{
+  max-width:1420px;
+  display:flex;align-items:center;gap:10px;min-height:58px;
+  padding-top:6px;padding-bottom:6px;flex-wrap:nowrap;
+}
+.brand{
+  display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);
+  font-family:var(--brush);font-size:23px;letter-spacing:.05em;white-space:nowrap;flex:none;
+}
+.crumbs-rail{
+  position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;
+}
+.crumbs{
+  flex:1 1 auto;min-width:0;overflow-x:auto;display:flex;gap:4px;
+  scrollbar-width:none;align-items:center;scroll-behavior:smooth;padding:2px 0;
+}
+.crumbs::-webkit-scrollbar{display:none}
+.crumbs a{
+  white-space:nowrap;text-decoration:none;color:var(--ink-2);
+  padding:4px 9px;border-radius:4px;font-size:13.8px;border:1px solid transparent;
+  transition:all .16s;flex:none;
+}
+.rail-btn{
+  display:none;flex:none;width:26px;height:28px;border-radius:4px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--gold);
+  cursor:pointer;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;padding:0;transition:all .15s;
+}
+.rail-btn:hover{background:var(--gold-soft);border-color:var(--gold)}
+.crumbs-rail.is-overflow .rail-btn{display:inline-flex}
+.crumbs-rail.at-start .rail-prev{opacity:.28;pointer-events:none}
+.crumbs-rail.at-end .rail-next{opacity:.28;pointer-events:none}
+.crumbs-rail.is-overflow .crumbs{margin:0 4px}
+.themeBtn{
+  flex:none;border:1px solid var(--line-strong);background:var(--card);border-radius:4px;
+  padding:4px 10px;cursor:pointer;font-size:13px;white-space:nowrap;color:var(--gold);
+}
+@media (max-width:720px){
+  .bar .wrap{flex-wrap:wrap;gap:8px}
+  .crumbs-rail{order:3;flex:1 0 100%}
+  .themeBtn{margin-left:auto}
+}
+
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="index.html"><span class="seal">悟</span>天命人行记 <small>WIKI</small></a>
-    <nav class="crumbs" aria-label="章回导航">
+    <div class="crumbs-rail" id="crumbsRail">
+      <button class="rail-btn rail-prev" type="button" aria-label="向左滚动章回" tabindex="-1">‹</button>
+      <nav class="crumbs" id="crumbsNav" aria-label="章回导航">
       <a href="index.html">总目</a>
       <a href="ch1.html">第一回 · 火照黑云</a>
       <a href="ch2.html" aria-current="page">第二回 · 风起黄昏</a>
@@ -837,6 +888,8 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
       <a href="ch5.html">第五回 · 日落红尘</a>
       <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
     </nav>
+      <button class="rail-btn rail-next" type="button" aria-label="向右滚动章回" tabindex="-1">›</button>
+    </div>
     <button class="themeBtn" id="themeBtn" type="button" aria-label="切换墨金暗调与宣纸昼览">墨金Wiki · 切宣纸</button>
   </div>
 </header>
@@ -886,40 +939,83 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
   <section class="blk" id="c2-story">
     <div class="wrap">
       <h3><span class="idx">壹</span>剧情解析</h3>
-      <p class="lede">拆解斯哈哩国由盛转灭的百年因果、章末定格动画《屁》的冷峻讽喻、黄风岭虎沙石三家众生相与陕北说书美学。</p>
+      <p class="lede">按时间线还原黄金佛国「斯哈哩国」由盛转灭、黄风岭石精与虎家兄弟百年恩怨、定风庄惨案与无头僧真相，拆解“圣人不死，大盗不止”的核心暗线。</p>
       <div class="spoil">
-        <span>含第二回主线、隐·斯哈哩国真相、虎家父子悲剧与动画《屁》剧透，可按需折叠。</span>
+        <span>含第二回全部主线、隐·斯哈哩国真相、虎家父子与定风庄悲剧及动画《聋》剧透，可按需折叠。</span>
         <button class="btn sm" type="button" id="spoilBtn2" aria-expanded="true" aria-controls="storyBody2">收起剧透</button>
       </div>
       <div class="story open" id="storyBody2">
         <div class="story-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" data-stab2="c2-t1">因果全貌</button>
-          <button type="button" role="tab" aria-selected="false" data-stab2="c2-t2">动画《屁》解析</button>
+          <button type="button" role="tab" aria-selected="true" data-stab2="c2-t1">因果全貌（五幕完整剧情）</button>
+          <button type="button" role="tab" aria-selected="false" data-stab2="c2-t2">动画《聋》解析</button>
           <button type="button" role="tab" aria-selected="false" data-stab2="c2-t3">黄风岭众生相</button>
-          <button type="button" role="tab" aria-selected="false" data-stab2="c2-t4">原著与陕北美学</button>
+          <button type="button" role="tab" aria-selected="false" data-stab2="c2-t4">原著典故与陕北美学</button>
         </div>
         <div class="story-pane on" id="c2-t1">
           <div class="story-card measure">
-            <h4>黄金佛国之陨：蝜蝂肆虐、灭佛令与鼠国天罚</h4>
-            <p>数百年前，黄风大圣携老虎先锋助西域黄金之国「斯哈哩国」击退巨虫「蝜蝂」，受赐镇国异宝「定风珠」。然国王自此敬鼠轻佛、颁布灭佛令，引来灵吉菩萨天罚，漫天黄沙将举国化为鼠妖。</p>
+            <h4>第一幕：黄金佛国与斯哈哩国之变（隐藏地图剧情）</h4>
+            <p>故事的源头在西域日落之处的<strong>流沙国</strong>（又称黄金佛国）。每日太阳落入西海时会发出震耳欲聋的沸腾声，足以震死城中小儿；佛祖曾赐下“落日鼓”帮国民抵御海沸，百姓为了感恩，倾举国之力铸造了无数金身，极为虔诚。</p>
+            <p>然而国王见百姓“只知信佛，不知敬王”，便发动了灭佛运动，改国号为<strong>斯哈哩国</strong>。没过多久灾祸降临：一头身背巨大佛头的巨虫<strong>蝜蝂</strong>现身肆虐，国中军队死伤惨重，毫无还手之力。</p>
+            <p>此时，从灵山偷吃灯油逃出来的黄毛貂鼠（<strong>黄风大圣</strong>）路过此地仗义出手，却发现蝜蝂背上的佛头里藏着克制自己三昧神风的法宝——<strong>定风珠</strong>，久战不下。正巧来自数百年后的<strong>天命人</strong>经黄袍员外指引穿越时空而来，与黄风大圣联手剥离定风珠、斩杀了蝜蝂（形成完美的时空闭环）。国王感念大恩封黄风为国师并颁布<strong>“敬鼠令”</strong>，可没过多久更大的灾劫降临——斯哈哩国一夜之间全城百姓尽数异化为鼠妖，繁华的黄金国彻底化作流沙废墟；沙国王流离失所，大王子疯癫（沙大郎），二王子痴傻（沙二郎），三王子流落他乡被关在浮屠界。</p>
           </div>
           <div class="story-card measure">
-            <h4>斩佛首与「耳听怒」：冷酷的清理门户</h4>
-            <p>围剿花果山后，黄风大圣分得根器「耳听怒」，反被其不屈怒火唤醒怨愤，竟趁隙斩下灵吉菩萨佛头逃回黄风岭。失首的灵吉化作无头僧人怀抱三弦唱起陕北说书，一路授天命人「身外身法」，借天命人之手诛杀旧仆、夺回佛头。</p>
+            <h4>第二幕：初入黄风岭与石精之战（石母、石敢当、石中人支线）</h4>
+            <p>黄风大圣以为斯哈哩国的覆灭是自己引起的，心怀愧疚来到八百里黄风岭隐遁。当时黄风岭上也有一头背负佛头的巨怪<strong>石敢当</strong>在作乱，黄风一眼看出它和当年的蝜蝂如出一辙，再次仗义出手助本地山神（石父、石母）与众石精灭掉石敢当，将佛目珠挖出镇于山中，并把精魄分赏给了石精，<strong>石母</strong>因此生出灵智。</p>
+            <ul>
+              <li><strong>石中人的由来</strong>：当地的土地神在石精大战石敢当时作壁上观，因此没分到精魄，一直怀恨在心。后来黄风被灵吉菩萨降伏，土地神趁机偷袭石母想抢精魄，反被护母的石精（包括后来的石先锋）砸进地里，沾染石母精魄变成一块人形石头，只能藏在沟底骗路人帮他报仇。</li>
+            </ul>
+            <p>黄风大圣在黄风岭立稳脚跟，收了老虎先锋等部下；随后灵吉菩萨寻来将其收服为徒，命他留守黄风岭，专门等待日后唐僧师徒西行，充当九九八十一难中的一难。</p>
+          </div>
+          <div class="story-card measure">
+            <h4>第三幕：百年安宁与虎家兄弟的裂痕（虎先锋、疯虎支线）</h4>
+            <p>西游路上，老虎先锋被孙悟空打死，黄风大圣被灵吉菩萨用定风珠和飞龙宝杖收回灵山。老虎先锋死后留下一对儿子（虎兄、虎弟），在石母帮助下两兄弟管束群妖、护佑迁居至此的<strong>定风庄</strong>百姓，被尊为<strong>“虎神”</strong>并修建卧虎寺供奉。人、妖、石精在黄风岭安稳共生了百年，但虎弟却渐渐嫉妒哥哥出尽风头。</p>
+            <p>百年后孙悟空陨落，六根散落世间。黄风大圣突然带着大圣根器<strong>「耳听怒」</strong>，以及一颗<strong>被割下的佛头</strong>重返黄风岭。虎弟怕失去供奉，怂恿哥哥找黄风为父报仇；结果黄风借佛头之力几个回合便重创了虎弟，虎兄为救弟弟性命被迫下跪称臣，继承了“虎先锋”之职。虎弟醒来后痛恨哥哥投敌，心灰意冷躲进了沙门村的枯井中（即隐藏 Boss <strong>疯虎</strong>）。</p>
+          </div>
+          <div class="story-card measure">
+            <h4>第四幕：旧部汇聚与定风庄惨案（沙国王、虎伥、小骊龙支线）</h4>
+            <p>听闻国师归来，流亡的<strong>沙国王</strong>带着疯癫大王子与痴傻二王子前来投奔，被安置在沙门村，与卧虎寺的虎先锋明争暗斗；济水龙王之子<strong>小骊龙</strong>亦听从黄风（化名“盗圣”）的点化，躲进流沙瀑布后避祸。黄风大圣为炼化「耳听怒」，抱着佛头在谷底闭关开启三昧神风大阵，黄风岭重陷漫天黄沙。</p>
+            <ul>
+              <li><strong>虎伥与定风庄惨案（最悲惨隐藏线）</strong>：一名异乡刀客为了给患风疾的儿子治病来到定风庄求医，走投无路之下与枯井里的虎弟（疯虎）达成交易：刀客诱骗庄民跳井喂虎，换取五鬼葫芦给儿子疗伤。疯虎虽然吃人，却真心把小男孩当成了唯一的朋友。后来村民发现了真相，趁刀客出门竟活活打死了他的儿子；刀客归来后彻底疯狂，拔刀屠尽了定风庄所有人，自己化作<strong>虎伥</strong>徘徊在桥上，疯虎也因失去了唯一的朋友彻底沦为只知杀戮的狂兽。</li>
+            </ul>
+          </div>
+          <div class="story-card measure">
+            <h4>第五幕：天命人入局与“无头僧”的真相</h4>
+            <p>天命人踏入黄风岭，一进山就被鼠妖射成刺猬，幸得弹唱陕北说书的<strong>无头僧</strong>所救并获传仙法。天命人一路扫平沙门村、卧虎寺与定风庄，了结了虎家兄弟、沙国王父子、石中人与刀客父子的百年孽缘；途中遇到梅山六圣之一的<strong>黄袍员外</strong>（奉二郎神之命在此考验天命人），帮他解开执念后梦回斯哈哩国，拿到了克制三昧神风的<strong>定风珠</strong>。最终天命人破掉神风、斩杀黄风大圣、夺回根器<strong>「耳听怒」</strong>。此时无头僧现身，捡起黄风一直抱在怀里的佛头安回颈上——他正是<strong>灵吉菩萨</strong>。</p>
+          </div>
+          <div class="story-card measure">
+            <h4>核心暗线：谁是圣人，谁是大盗？</h4>
+            <p>主线与隐藏剧情拼凑在一起后，形成了两种截然不同的视角：</p>
+            <ul>
+              <li><strong>灵吉菩萨的视角（表面正义）</strong>：黄风怪忘恩负义，偷学二郎心法、窃取大圣根器，甚至暗算师父割下佛头修炼邪法，祸害苍生，罪不容诛。</li>
+              <li><strong>黄风大圣的视角（隐藏真相）</strong>：斯哈哩国灭佛后降下的佛头巨虫蝜蝂（身藏定风珠）、全城异化鼠妖之劫以及石敢当背负的佛头，背后都是灵吉菩萨为了维护“神佛秩序”而降下的惩戒——正如结尾灵吉所说：<em>“人也，兽也，佛也，妖也，众生自有根器，持优劣为次第，乱来不得。”</em></li>
+            </ul>
+            <p>黄风大圣看透了神佛高高在上、视众生为刍狗的虚伪，也明白当年自己只是灵山安排的一颗棋子，所以他临死前才会借《庄子》发出悲愤的呐喊：<strong>“灾人者，人必反灾之。不是我，也会有别人。圣人不死，大盗不止。”</strong>而他最后那句<strong>“我逃不掉，你也逃不掉”</strong>，既是在说自己，也是在点破天命人同样身处棋局之中的宿命。</p>
           </div>
         </div>
         <div class="story-pane" id="c2-t2">
           <div class="story-card measure">
-            <blockquote class="pull">“既见未来，为何不拜？”<small>—— 第二回章末定格动画《屁》 · 念起即罪的权势寓言</small></blockquote>
-            <p>落魄书生寒夜救下冻僵小狐狸，梦中享尽荣华却忽见狐妻噬子噬己；惊醒后望着安静取暖的小狐狸，书生认定噩梦即是注定灾祸，先下手为强将无辜小狐剥皮杀害——精准影射天庭与灵山仅因恐惧假想敌便围剿归隐的大圣。</p>
+            <blockquote class="pull">“贪生畏死，疑心生魔；一念未动，血债已成。”<small>—— 第二回章末定格动画《聋》 · 念起即罪的权势寓言</small></blockquote>
+            <p>落魄书生寒夜救下冻僵的小狐狸，梦中享尽荣华娶狐为妻、生儿育女，却在噩梦中忽见狐妖噬子噬亲；惊醒后望着床边安静取暖的无辜小狐狸，书生认定梦境便是注定的灾祸，竟先下手为强将小狐活活杀害剥皮。动画取名<strong>《聋》</strong>，直指上位者听不进苍生之音、仅凭猜忌与恐惧便降灾灭国（如灵吉惩戒斯哈哩国、天庭围剿归隐的大圣）；而这桩杀狐血案，更直接延续至第三回小西天僧人<strong>「不空」</strong>的因果闭环之中。</p>
             <div class="wide" id="ch2ScrollImg"></div>
           </div>
         </div>
         <div class="story-pane" id="c2-t3"><div class="lore-grid" id="c2LoreCast"></div></div>
         <div class="story-pane" id="c2-t4">
-          <div class="story-card measure">
-            <h4>《西游记》原著对照与陕北非遗美学</h4>
-            <p>主线取材自原著第二十、二十一回黄风怪与灵吉菩萨，并巧将第八十四回「灭法国」嫁接进斯哈哩国灭佛令。国家级非遗陕北说书配以山西/陕北黄土佛窟悬塑，将佛门六根「耳听怒」演绎得苍凉深沉。</p>
+          <div class="story-card">
+            <h4>《西游记》与《大唐西域记》典故融合对照</h4>
+            <p class="measure">《西游记》原著中唐僧师徒并未去过斯哈哩国，游戏制作组巧妙地将原著分散在不同回目的设定“缝合”进黄风岭，再套上玄奘《大唐西域记》的传说，构建出逻辑自洽的宏大悲剧：</p>
+            <div class="tblwrap">
+              <table>
+                <thead><tr><th>游戏中的设定</th><th>对应的原著 / 典籍出处</th><th>原著里的真实情节</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>黄风怪、虎先锋、灵吉菩萨、定风珠</strong></td><td>《西游记》第二十回、第二十一回</td><td>黄风怪在灵山偷吃琉璃盏灯油后下界抓走唐僧；孙悟空打死虎先锋，找灵吉菩萨借飞龙宝杖和定风丹将其降伏。</td></tr>
+                  <tr><td><strong>斯哈哩国（日落之处海沸擂鼓）</strong></td><td>《西游记》第八十四回（地理背景）</td><td>原著交代西牛贺洲尽头为斯哈哩国（日落之处），太阳真火落入西海声如雷鸣，国王须派人登城擂鼓吹角以防小儿被震死。</td></tr>
+                  <tr><td><strong>国王灭佛（只知信佛、不知敬王）</strong></td><td>《西游记》第八十四回（灭法国）</td><td>灭法国国王因怨恨僧人立誓杀一万个和尚；孙悟空夜入皇宫将国王王后及文武百官全剃成光头，国王才悔悟改国号“钦法国”。</td></tr>
+                  <tr><td><strong>黄风救国与“敬鼠令”</strong></td><td>《大唐西域记》卷十二（瞿萨旦那国）</td><td>唐玄奘记载古于阗国遭匈奴围城，国王向沙漠神鼠祈祷，群鼠一夜咬断敌军弓弦马鞍救国，从此立祠祭祀、全国敬鼠。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="measure">国家级非遗<strong>陕北说书</strong>配以山西、陕北黄土佛窟悬塑，无头僧抱三弦在黄沙古道上苍凉弹唱，将佛门六根「耳听怒」中的不甘与宿命感演绎得淋漓尽致。</p>
           </div>
         </div>
       </div>
@@ -1398,6 +1494,66 @@ document.addEventListener("keydown", function(e){
     if (modalBg && modalBg.classList.contains("on")) closeModal();
   }
 });
+
+
+/* Top Navigation Rail: Mouse-Wheel Horizontal Scroll + Smart Arrows + Active Auto-Center */
+(function initNavRail(){
+  var rail = document.getElementById("crumbsRail");
+  var nav = document.getElementById("crumbsNav");
+  if (!rail || !nav) return;
+  var prevBtn = rail.querySelector(".rail-prev");
+  var nextBtn = rail.querySelector(".rail-next");
+
+  function syncRailState(){
+    var maxScroll = nav.scrollWidth - nav.clientWidth;
+    var overflow = maxScroll > 4;
+    rail.classList.toggle("is-overflow", overflow);
+    rail.classList.toggle("at-start", !overflow || nav.scrollLeft <= 2);
+    rail.classList.toggle("at-end", !overflow || nav.scrollLeft >= maxScroll - 2);
+  }
+
+  rail.addEventListener("wheel", function(ev){
+    if (nav.scrollWidth <= nav.clientWidth + 4) return;
+    if (Math.abs(ev.deltaY) >= Math.abs(ev.deltaX)) {
+      ev.preventDefault();
+      nav.scrollLeft += ev.deltaY * 1.15;
+    }
+  }, { passive:false });
+
+  if (prevBtn) prevBtn.addEventListener("click", function(){ nav.scrollBy({ left:-220, behavior:"smooth" }); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ nav.scrollBy({ left:220, behavior:"smooth" }); });
+  nav.addEventListener("scroll", syncRailState, { passive:true });
+  window.addEventListener("resize", syncRailState);
+  if ("ResizeObserver" in window) {
+    try { new ResizeObserver(syncRailState).observe(rail); } catch (e) {}
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncRailState);
+  }
+
+  /* Auto-center current page link if clipped */
+  setTimeout(function(){
+    syncRailState();
+    var cur = nav.querySelector('a[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth + 4) {
+      var target = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+      nav.scrollTo({ left:Math.max(0, target), behavior:"auto" });
+      syncRailState();
+    }
+  }, 60);
+
+  /* Also enable horizontal wheel scroll on sticky section sub-nav */
+  var sNav = document.querySelector(".sectnav .wrap");
+  if (sNav) {
+    sNav.addEventListener("wheel", function(ev){
+      if (sNav.scrollWidth <= sNav.clientWidth + 4) return;
+      if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+        ev.preventDefault();
+        sNav.scrollLeft += ev.deltaY;
+      }
+    }, { passive:false });
+  }
+})();
 
 [].slice.call(document.querySelectorAll(".crumbs a[data-soon]")).forEach(function(a){
   a.addEventListener("click", function(e){ e.preventDefault(); toast(a.getAttribute("data-soon") + " · 正在编纂中"); });
@@ -1970,12 +2126,13 @@ function initMap(cfg){
 
 
 /* =========================================================
-   BWIKI Live Real-Image Resolver (JSONP + localStorage Cache)
-   Automatically fetches real in-game 影神图 / scene / item images
-   from wiki.biligame.com/wukong/api.php and upgrades every slot.
+   BWIKI 3-Tier Real-Image Resolver (v3: Isolated Chapter Keys)
+   Tier 1: Multi-page prop=images + dimension check (iiprop=url|size)
+   Tier 2: MediaWiki File-namespace search (list=search, srnamespace=6)
+   Tier 3: MediaWiki action=parse HTML extraction (context-matched full-res)
    ========================================================= */
-var IMG_CACHE_KEY = "wukong-bwiki-realimg-cache-v2";
-var imgSlots = {}; /* key -> [{ imgEl, figEl, credit, href }] */
+var IMG_CACHE_KEY = "wukong-bwiki-realimg-cache-v3";
+var imgSlots = {};
 var imgCache = {};
 try { imgCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || "{}") || {}; } catch (e) { imgCache = {}; }
 
@@ -2004,7 +2161,6 @@ function applyRealImg(key, url){
   });
 }
 
-/* Override pic() click behavior slightly via live attribute lookup */
 function bindRealPic(key, fallbackSrc, cap, credit, href, cls){
   var initial = (typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[key]) || imgCache[key] || fallbackSrc;
   var initialCredit = ((typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[key]) || imgCache[key]) ? "B站悟空Wiki" : credit;
@@ -2012,8 +2168,7 @@ function bindRealPic(key, fallbackSrc, cap, credit, href, cls){
   var im = f.querySelector("img");
   if (im) {
     f.setAttribute("data-real-src", initial);
-    /* Ensure lightbox opens latest upgraded real URL */
-    f.addEventListener("click", function(ev){
+    f.addEventListener("click", function(){
       var realNow = f.getAttribute("data-real-src");
       if (realNow && lb && lb.classList.contains("on") && lbImg.src !== realNow) {
         lbImg.src = realNow;
@@ -2037,7 +2192,7 @@ function bwikiJsonp(params, onOk, onErr){
     if (done) return; done = true;
     cleanup();
     if (onErr) onErr("timeout");
-  }, 9000);
+  }, 10000);
   function cleanup(){
     clearTimeout(timer);
     try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
@@ -2059,44 +2214,98 @@ function bwikiJsonp(params, onOk, onErr){
 
 var NOISE_RE = /(logo|icon|ui|nav|btn|arrow|star|bg|border|frame|divider|title|banner|loading|placeholder|qq|wechat|bilibili|qrcode|edit|search|close|menu|header|footer|top|vip|badge|装饰|边框|底图|按钮|图标|分割线|二维码)/i;
 
-function pickBestFile(fileTitles, pageTitle, kind){
-  if (!fileTitles || !fileTitles.length) return null;
-  var scored = fileTitles.map(function(ft){
-    var name = ft.replace(/^([^:]+:)/, "");
-    var score = 0;
-    if (/\.(png|jpg|jpeg|webp)$/i.test(name)) score += 10;
-    else return { ft:ft, score:-999 };
-    if (NOISE_RE.test(name)) score -= 50;
-    if (name.indexOf(pageTitle) !== -1) score += 45;
-    if (kind === "portrait") {
-      if (/影神图|立绘|头目|妖王|人物|小妖/.test(name)) score += 40;
-      if (/\.png$/i.test(name)) score += 12;
-      if (/地图|位置|成就|界面/.test(name)) score -= 25;
-    } else if (kind === "scroll") {
-      if (/画卷|壁画|章末|插画/.test(name)) score += 55;
-      if (/\.jpg$/i.test(name)) score += 10;
-    } else if (kind === "scene") {
-      if (/\.jpg$/i.test(name)) score += 18;
-      if (/影神图|图标/.test(name)) score -= 20;
-    } else if (kind === "icon") {
-      if (/\.png$/i.test(name)) score += 20;
-      if (/葫芦|酒|法术|法宝|丹|根器/.test(name)) score += 25;
-    } else if (kind === "map") {
-      if (/影神图|立绘|头像|图标|头目|妖王|小妖|人物|boss|成就|截图/i.test(name)) return { ft:ft, score:-999 };
-      if (/行旅图|落日图|寒林图|翠松隐院图|全地图|大地图/.test(name)) score += 90;
-      else return { ft:ft, score:-999 };
-      if (/\.(jpg|jpeg|png)$/i.test(name)) score += 12;
-    } else if (kind === "med") {
-      if (/打坐/.test(name)) score += 45;
+function toFullWikiUrl(u){
+  if (!u) return "";
+  u = u.replace(/^http:/, "https:");
+  if (u.indexOf("//") === 0) u = "https:" + u;
+  var m = u.match(/^(https:\/\/patchwiki\.biligame\.com\/images\/wukong)\/thumb\/([0-9a-f]\/[0-9a-f]{2}\/[^/?#]+)\/[^/?#]+$/i);
+  if (m) return m[1] + "/" + m[2];
+  return u;
+}
+
+function hasAnyWord(text, arr){
+  if (!arr || !arr.length) return false;
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] && text.indexOf(arr[i]) !== -1) return true;
+  }
+  return false;
+}
+
+function scoreFileForTarget(ft, target, sourcePage){
+  var name = ft.replace(/^([^:]+:)/, "");
+  if (!/\.(png|jpg|jpeg|webp)$/i.test(name)) return -999;
+  if (target.exclude && hasAnyWord(name, target.exclude)) return -999;
+
+  var score = 10;
+  if (NOISE_RE.test(name)) score -= 60;
+  if (target.fileHint && name.indexOf(target.fileHint) !== -1) score += 75;
+  if (target.mustMatch && hasAnyWord(name, target.mustMatch)) score += 65;
+  if (sourcePage && name.indexOf(sourcePage) !== -1) score += 35;
+  if (target.page && name.indexOf(target.page) !== -1) score += 30;
+
+  var kind = target.kind;
+  if (kind === "portrait") {
+    if (/影神图|立绘|头目|妖王|人物|小妖/.test(name)) score += 45;
+    if (/\.png$/i.test(name)) score += 12;
+    if (/地图|位置|成就|界面|打坐|行旅图/.test(name)) score -= 40;
+  } else if (kind === "scroll") {
+    if (/画卷|壁画|章末|插画|影神/.test(name)) score += 60;
+    if (/\.jpg$/i.test(name)) score += 14;
+    if (/图标|头像|行旅图|地图/.test(name)) score -= 50;
+  } else if (kind === "scene") {
+    if (/影神图|图标|头像|立绘|打坐|行旅图|地图|画卷|成就|披挂|葫芦|酒|珍玩/.test(name)) score -= 65;
+    if (/\.jpg$/i.test(name)) score += 24;
+    if (/场景|土地庙|实景|风景|入口|村|寺|崖|山|洞|谷|观|林|坡|峰/.test(name)) score += 20;
+  } else if (kind === "icon") {
+    if (/\.png$/i.test(name)) score += 20;
+    if (/葫芦|酒|法术|法宝|丹|根器/.test(name)) score += 25;
+  } else if (kind === "map") {
+    if (/影神图|立绘|头像|图标|头目|妖王|小妖|人物|boss|成就|打坐|披挂|葫芦|酒/i.test(name)) return -999;
+    var mapRe = /行旅图|落日图|寒林图|翠松隐院图|盘丝|火焰山|全地图|大地图|地图|图卷/;
+    var hasMapWord = mapRe.test(name) || (target.mapHint && hasAnyWord(name, target.mapHint));
+    var hasChapterWord = target.mustMatch && hasAnyWord(name, target.mustMatch);
+    if (sourcePage === "行旅图" || sourcePage === "地图") {
+      if (!hasChapterWord) return -999;
+      score += 95;
+    } else {
+      if (!hasMapWord) return -999;
+      score += 80;
     }
-    return { ft:ft, score:score };
-  }).filter(function(x){ return x.score > 0; });
+    if (/行旅图|落日图|寒林图|翠松隐院图/.test(name)) score += 50;
+    if (/\.(jpg|jpeg|png)$/i.test(name)) score += 14;
+  } else if (kind === "med") {
+    if (/打坐/.test(name)) score += 45;
+  }
+  return score;
+}
+
+function rankFilesForTarget(fileTitles, target, sourcePage, limit){
+  if (!fileTitles || !fileTitles.length) return [];
+  var seen = {};
+  var scored = [];
+  fileTitles.forEach(function(ft){
+    if (seen[ft]) return;
+    seen[ft] = true;
+    var s = scoreFileForTarget(ft, target, sourcePage);
+    if (s > 0) scored.push({ ft:ft, score:s });
+  });
   scored.sort(function(a, b){ return b.score - a.score; });
-  return scored.length ? scored[0].ft : null;
+  return scored.slice(0, limit || 1).map(function(x){ return x.ft; });
+}
+
+function infoFitsTarget(info, target){
+  if (!info || !info.url) return false;
+  var w = info.width || 0, h = info.height || 0;
+  if (target.minW && w && w < target.minW) return false;
+  if (target.landscape && w && h && (w / h) < 1.15) return false;
+  return true;
+}
+
+function saveImgCache(){
+  try { localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imgCache)); } catch (e) {}
 }
 
 function hydrateWikiTargets(targets, forceRefresh){
-  /* targets: [{ key, page, kind, fileHint? }] */
   var pending = targets.filter(function(t){
     if (typeof IMG_OVERRIDE !== "undefined" && IMG_OVERRIDE[t.key]) return false;
     if (!forceRefresh && imgCache[t.key]) return false;
@@ -2104,21 +2313,35 @@ function hydrateWikiTargets(targets, forceRefresh){
   });
   if (!pending.length) return;
 
-  /* Group by unique wiki page titles in batches of 15 */
-  var byPage = {};
-  pending.forEach(function(t){
-    if (!byPage[t.page]) byPage[t.page] = [];
-    byPage[t.page].push(t);
-  });
-  var pages = Object.keys(byPage);
+  var resolvedSet = {};
   var resolvedCount = 0;
 
-  function resolveBatch(idx){
-    if (idx >= pages.length) {
-      if (resolvedCount > 0) toast("已从 B站悟空Wiki 同步 " + resolvedCount + " 张真实游戏图像");
-      return;
-    }
-    var batch = pages.slice(idx, idx + 15);
+  function markResolved(target, url){
+    if (!url || resolvedSet[target.key]) return;
+    url = toFullWikiUrl(url);
+    resolvedSet[target.key] = true;
+    imgCache[target.key] = url;
+    applyRealImg(target.key, url);
+    resolvedCount++;
+    saveImgCache();
+  }
+
+  /* Collect unique pages across targets (supports target.pages array or target.page string) */
+  var pageMap = {};
+  var pageList = [];
+  pending.forEach(function(t){
+    var plist = (t.pages && t.pages.length) ? t.pages : [t.page];
+    plist.forEach(function(p){
+      if (!p) return;
+      if (!pageMap[p]) { pageMap[p] = []; pageList.push(p); }
+    });
+  });
+
+  var pageImages = {};
+
+  function fetchPageImages(idx, onDone){
+    if (idx >= pageList.length) { onDone(); return; }
+    var batch = pageList.slice(idx, idx + 15);
     bwikiJsonp({
       action:"query",
       titles:batch.join("|"),
@@ -2129,62 +2352,221 @@ function hydrateWikiTargets(targets, forceRefresh){
       var pagesObj = res && res.query && res.query.pages ? res.query.pages : {};
       var redirMap = {};
       ((res && res.query && res.query.redirects) || []).forEach(function(r){ redirMap[r.to] = r.from; });
-
-      var wantedFiles = [];
-      var fileToTargets = {};
-
       Object.keys(pagesObj).forEach(function(pid){
         var pObj = pagesObj[pid];
         if (!pObj || !pObj.images) return;
-        var origTitle = redirMap[pObj.title] || pObj.title;
-        var tList = byPage[origTitle] || byPage[pObj.title] || [];
+        var orig = redirMap[pObj.title] || pObj.title;
         var fNames = pObj.images.map(function(x){ return x.title; });
-        tList.forEach(function(t){
-          var chosen = null;
-          if (t.fileHint) {
-            chosen = fNames.filter(function(fn){ return fn.indexOf(t.fileHint) !== -1; })[0] || null;
-          }
-          if (!chosen) chosen = pickBestFile(fNames, t.page, t.kind);
-          if (chosen) {
-            if (!fileToTargets[chosen]) { fileToTargets[chosen] = []; wantedFiles.push(chosen); }
-            fileToTargets[chosen].push(t);
-          }
-        });
+        pageImages[orig] = fNames;
+        pageImages[pObj.title] = fNames;
       });
+      fetchPageImages(idx + 15, onDone);
+    }, function(){ fetchPageImages(idx + 15, onDone); });
+  }
 
-      if (!wantedFiles.length) { resolveBatch(idx + 15); return; }
+  function fetchFileInfos(fileTitles, onDone){
+    var infoMap = {};
+    var unique = [];
+    var seen = {};
+    fileTitles.forEach(function(ft){ if (ft && !seen[ft]) { seen[ft] = true; unique.push(ft); } });
+    function step(i){
+      if (i >= unique.length) { onDone(infoMap); return; }
+      var batch = unique.slice(i, i + 20);
+      bwikiJsonp({
+        action:"query",
+        titles:batch.join("|"),
+        prop:"imageinfo",
+        iiprop:"url|size"
+      }, function(res){
+        var ipages = res && res.query && res.query.pages ? res.query.pages : {};
+        Object.keys(ipages).forEach(function(pid){
+          var fp = ipages[pid];
+          var ii = fp && fp.imageinfo && fp.imageinfo[0];
+          if (ii && ii.url) infoMap[fp.title] = ii;
+        });
+        step(i + 20);
+      }, function(){ step(i + 20); });
+    }
+    step(0);
+  }
 
-      /* Fetch real CDN URLs for chosen files */
-      function fetchUrls(fIdx){
-        if (fIdx >= wantedFiles.length) { resolveBatch(idx + 15); return; }
-        var fBatch = wantedFiles.slice(fIdx, fIdx + 20);
+  /* Tier 2: File-namespace search fallback for unresolved map/scene/scroll targets */
+  function runSearchFallbacks(onDone){
+    var need = pending.filter(function(t){ return !resolvedSet[t.key] && t.fileSearch && t.fileSearch.length; });
+    if (!need.length) { onDone(); return; }
+    var ti = 0;
+    function nextTarget(){
+      if (ti >= need.length) { onDone(); return; }
+      var t = need[ti++];
+      var qi = 0;
+      function nextQuery(){
+        if (resolvedSet[t.key] || qi >= t.fileSearch.length) { nextTarget(); return; }
+        var q = t.fileSearch[qi++];
         bwikiJsonp({
           action:"query",
-          titles:fBatch.join("|"),
-          prop:"imageinfo",
-          iiprop:"url"
-        }, function(ires){
-          var ipages = ires && ires.query && ires.query.pages ? ires.query.pages : {};
-          Object.keys(ipages).forEach(function(pid){
-            var fp = ipages[pid];
-            var url = fp && fp.imageinfo && fp.imageinfo[0] && fp.imageinfo[0].url;
-            if (!url) return;
-            url = url.replace(/^http:/, "https:");
-            var list = fileToTargets[fp.title] || [];
-            list.forEach(function(t){
-              imgCache[t.key] = url;
-              applyRealImg(t.key, url);
-              resolvedCount++;
-            });
+          list:"search",
+          srnamespace:"6",
+          srlimit:"15",
+          srsearch:q
+        }, function(res){
+          var hits = (res && res.query && res.query.search) || [];
+          var titles = hits.map(function(h){ return h.title; });
+          var ranked = rankFilesForTarget(titles, t, "", 6);
+          if (!ranked.length) { nextQuery(); return; }
+          fetchFileInfos(ranked, function(infoMap){
+            for (var k = 0; k < ranked.length; k++) {
+              var info = infoMap[ranked[k]];
+              if (infoFitsTarget(info, t)) {
+                markResolved(t, info.url);
+                break;
+              }
+            }
+            nextQuery();
           });
-          try { localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imgCache)); } catch (e) {}
-          fetchUrls(fIdx + 20);
-        }, function(){ fetchUrls(fIdx + 20); });
+        }, nextQuery);
       }
-      fetchUrls(0);
-    }, function(){ resolveBatch(idx + 15); });
+      nextQuery();
+    }
+    nextTarget();
   }
-  resolveBatch(0);
+
+  /* Tier 3: Contextual HTML extraction via action=parse for stubborn map/cover targets */
+  function runParseFallbacks(onDone){
+    var need = pending.filter(function(t){ return !resolvedSet[t.key] && (t.kind === "map" || t.kind === "scene") && t.parsePages && t.parsePages.length; });
+    if (!need.length) { onDone(); return; }
+    var parsedCache = {};
+    var ti = 0;
+
+    function extractFromHtml(htmlText, t, pageName){
+      if (!htmlText) return null;
+      var doc = null;
+      try { doc = new DOMParser().parseFromString(htmlText, "text/html"); } catch (e) { return null; }
+      if (!doc) return null;
+      var imgs = [].slice.call(doc.querySelectorAll("img"));
+      var bestUrl = null, bestScore = -999;
+
+      imgs.forEach(function(im){
+        var raw = im.getAttribute("data-src") || im.getAttribute("src") || "";
+        if (raw.indexOf("patchwiki.biligame.com/images/wukong/") === -1) return;
+        var fullUrl = toFullWikiUrl(raw);
+        var alt = (im.getAttribute("alt") || "") + " " + (im.getAttribute("title") || "");
+        var box = im.closest ? (im.closest("figure, .thumb, td, tr, .tabbertab, .wikitable, div") || im.parentElement) : im.parentElement;
+        var ctx = alt + " " + (box ? (box.textContent || "").slice(0, 260) : "");
+        /* Also check nearest previous heading */
+        var prevH = "";
+        var cur = box;
+        for (var step = 0; step < 5 && cur; step++) {
+          var sib = cur.previousElementSibling;
+          while (sib) {
+            if (/^H[1-6]$/.test(sib.tagName)) { prevH = sib.textContent || ""; break; }
+            sib = sib.previousElementSibling;
+          }
+          if (prevH) break;
+          cur = cur.parentElement;
+        }
+        var fullCtx = ctx + " " + prevH;
+        if (t.exclude && hasAnyWord(alt, t.exclude)) return;
+        if (NOISE_RE.test(alt)) return;
+
+        var w = parseInt(im.getAttribute("width"), 10) || 0;
+        var h = parseInt(im.getAttribute("height"), 10) || 0;
+        if (w && w < 180) return;
+        if (t.landscape && w && h && (w / h) < 1.1) return;
+
+        var sc = 0;
+        if (t.kind === "map") {
+          var hasMap = /行旅图|落日图|寒林图|翠松隐院图|地图|全图/.test(fullCtx);
+          var hasCh = t.mustMatch && hasAnyWord(fullCtx, t.mustMatch);
+          if (pageName === "行旅图" || pageName === "地图") {
+            if (!hasCh) return;
+            sc += 110;
+          } else {
+            if (!hasMap) return;
+            sc += 95;
+          }
+          if (t.exclude && hasAnyWord(fullCtx, t.exclude) && !hasCh) return;
+          if (/\.jpg$/i.test(fullUrl)) sc += 15;
+          if (w >= 400) sc += 25;
+        } else if (t.kind === "scene") {
+          if (/影神图|头像|图标|行旅图|地图|打坐/.test(alt)) return;
+          if (/\.jpg$/i.test(fullUrl)) sc += 30;
+          if (t.mustMatch && hasAnyWord(fullCtx, t.mustMatch)) sc += 45;
+          if (w >= 350) sc += 25;
+        }
+        if (sc > bestScore) { bestScore = sc; bestUrl = fullUrl; }
+      });
+      return bestScore > 0 ? bestUrl : null;
+    }
+
+    function nextTarget(){
+      if (ti >= need.length) { onDone(); return; }
+      var t = need[ti++];
+      var pi = 0;
+      function nextPage(){
+        if (resolvedSet[t.key] || pi >= t.parsePages.length) { nextTarget(); return; }
+        var p = t.parsePages[pi++];
+        function handleHtml(htmlText){
+          var found = extractFromHtml(htmlText, t, p);
+          if (found) markResolved(t, found);
+          nextPage();
+        }
+        if (parsedCache[p] !== undefined) { handleHtml(parsedCache[p]); return; }
+        bwikiJsonp({
+          action:"parse",
+          page:p,
+          prop:"text",
+          redirects:"1"
+        }, function(res){
+          var htmlText = (res && res.parse && res.parse.text && res.parse.text["*"]) || "";
+          parsedCache[p] = htmlText;
+          handleHtml(htmlText);
+        }, function(){ parsedCache[p] = ""; nextPage(); });
+      }
+      nextPage();
+    }
+    nextTarget();
+  }
+
+  /* Execute Tier 1 -> Tier 2 -> Tier 3 */
+  fetchPageImages(0, function(){
+    var targetCandidates = {};
+    var allWanted = [];
+    pending.forEach(function(t){
+      var plist = (t.pages && t.pages.length) ? t.pages : [t.page];
+      var limit = (t.kind === "map" || t.kind === "scene" || t.kind === "scroll") ? 5 : 2;
+      var cands = [];
+      plist.forEach(function(p){
+        var files = pageImages[p];
+        if (!files || !files.length) return;
+        var top = rankFilesForTarget(files, t, p, limit);
+        top.forEach(function(ft){
+          if (cands.indexOf(ft) === -1) cands.push(ft);
+        });
+      });
+      if (cands.length) {
+        targetCandidates[t.key] = cands;
+        cands.forEach(function(ft){ allWanted.push(ft); });
+      }
+    });
+
+    fetchFileInfos(allWanted, function(infoMap){
+      pending.forEach(function(t){
+        var cands = targetCandidates[t.key] || [];
+        for (var i = 0; i < cands.length; i++) {
+          var info = infoMap[cands[i]];
+          if (infoFitsTarget(info, t)) {
+            markResolved(t, info.url);
+            break;
+          }
+        }
+      });
+      runSearchFallbacks(function(){
+        runParseFallbacks(function(){
+          if (resolvedCount > 0) toast("已从 B站悟空Wiki 同步 " + resolvedCount + " 张本回真实游戏图像");
+        });
+      });
+    });
+  });
 }
 
 
@@ -2193,9 +2575,21 @@ var IMG_OVERRIDE = {};
 var W2_URL = "https://wiki.biligame.com/wukong/%E9%BB%84%E9%A3%8E%E5%B2%AD";
 
 var WIKI_TARGETS = [
-  { key:"cover",  page:"黄风岭", kind:"scene" },
-  { key:"map-scroll", page:"平沙落日图", kind:"map" },
-  { key:"scroll", page:"风起黄昏", kind:"scroll", fileHint:"画卷" },
+  { key:"ch2-cover", page:"黄风岭", pages:["黄风岭","沙门村","卧虎寺","风起黄昏"], kind:"scene",
+    mustMatch:["黄风岭","沙门村","挟魂崖","卧虎寺","黄风阵","风起黄昏"],
+    exclude:["黑风山","翠松","小西天","雪霁","盘丝岭","盘丝洞","火焰山","花果山"],
+    fileSearch:["黄风岭","卧虎寺","沙门村"], parsePages:["黄风岭","风起黄昏"], minW:500, landscape:true },
+  { key:"ch2-map-scroll", page:"行旅图", pages:["行旅图","黄风岭","平沙落日图","风起黄昏","地图"], kind:"map",
+    fileHint:"平沙落日图",
+    mustMatch:["黄风岭","平沙落日","平沙","落日图","第二回","风起黄昏"],
+    mapHint:["行旅图","落日图","地图","全图"],
+    exclude:["黑风山","翠松","小西天","雪霁","寒林","盘丝岭","盘丝洞","火焰山","花果山"],
+    fileSearch:["平沙落日图","黄风岭 行旅图","黄风岭 地图","行旅图"],
+    parsePages:["行旅图","黄风岭","风起黄昏"], minW:600, landscape:true },
+  { key:"ch2-scroll", page:"风起黄昏", pages:["风起黄昏","黄风岭"], kind:"scroll", fileHint:"画卷",
+    mustMatch:["风起黄昏","聋","第二回","画卷"],
+    exclude:["黑风山","火照黑云","夜生白露","曲度紫鸳","日落红尘"],
+    fileSearch:["风起黄昏 画卷","第二回 画卷","风起黄昏"], minW:600, landscape:true },
   /* Hero Icons */
   { key:"ic-er",  page:"耳听怒", kind:"icon" },
   { key:"ic-mao", page:"身外身法", kind:"icon" },
@@ -2248,7 +2642,7 @@ var WIKI_TARGETS = [
 ];
 
 document.getElementById("ch2InfoboxImg").appendChild(
-  bindRealPic("cover", hdSceneArt("黄风岭", "正在加载 B站悟空Wiki 真实场景图...", "风", "sand"), "第二回 · 黄风岭", "B站悟空Wiki", W2_URL)
+  bindRealPic("ch2-cover", hdSceneArt("黄风岭", "正在加载 B站悟空Wiki 真实场景图...", "风", "sand"), "第二回 · 黄风岭", "B站悟空Wiki", W2_URL)
 );
 
 var h2 = document.getElementById("ch2HeroIcons");
@@ -2265,7 +2659,7 @@ bindTabs("data-stab2", ["c2-t1","c2-t2","c2-t3","c2-t4"]);
 bindSectNav("sectnav2");
 
 document.getElementById("ch2ScrollImg").appendChild(
-  bindRealPic("scroll", hdSceneArt("风起黄昏 · 屁", "寒夜救狐 · 噩梦惊杀 · 既见未来为何不拜", "屁", "sand"), "第二回章末画卷《风起黄昏》（点开放大）", "B站悟空Wiki", "https://wiki.biligame.com/wukong/%E9%A3%8E%E8%B5%B7%E9%BB%84%E6%98%8F")
+  bindRealPic("ch2-scroll", hdSceneArt("风起黄昏 · 聋", "寒夜救狐 · 噩梦惊杀 · 疑心生魔", "聋", "sand"), "第二回章末画卷《风起黄昏》（点开放大）", "B站悟空Wiki", "https://wiki.biligame.com/wukong/%E9%A3%8E%E8%B5%B7%E9%BB%84%E6%98%8F")
 );
 
 var c2CastEl = document.getElementById("c2LoreCast");
@@ -2568,8 +2962,8 @@ initMap({
   svgId:"c2Map", scrollSvgId:"c2ScrollSvg", filtersId:"c2Filters", sideId:"c2Side", resetBtnId:"c2ResetSel",
   scrollWrapId:"c2ScrollWrap", schemWrapId:"c2SchemWrap", scrollCanvasId:"c2ScrollCanvas",
   bgImgId:"c2BgImg", zoomBarId:"c2ZoomBar", tabAttr:"data-c2mapmode",
-  scrollArt:(IMG_OVERRIDE["map-scroll"] || imgCache["map-scroll"] || hdScrollMapArt("ch2")),
-  scrollFallback:hdScrollMapArt("ch2"), scrollSlotKey:"map-scroll",
+  scrollArt:(IMG_OVERRIDE["ch2-map-scroll"] || imgCache["ch2-map-scroll"] || hdScrollMapArt("ch2")),
+  scrollFallback:hdScrollMapArt("ch2"), scrollSlotKey:"ch2-map-scroll",
   scrollTitle:"第二回官方行旅图《平沙落日图》", scrollCredit:"B站悟空Wiki", scrollHref:W2_URL,
   schemW:1040, schemH:720,
   types:{ shrine:{n:"土地庙",c:"var(--gold)"}, boss:{n:"Boss",c:"var(--seal)"}, warn:{n:"防遗漏",c:"#D44B3E"}, med:{n:"打坐",c:"var(--ink-2)"}, item:{n:"道具",c:"var(--gold)"}, spirit:{n:"精魄",c:"var(--wisp)"}, npc:{n:"人物",c:"var(--patina)"} },
@@ -2641,7 +3035,7 @@ bindChapterProg("ch2", "ch2prog");
 /* Automatically resolve real game images from BWIKI on load */
 hydrateWikiTargets(WIKI_TARGETS, false);
 var rbtn2 = document.getElementById("refreshImgBtn");
-if (rbtn2) rbtn2.addEventListener("click", function(){ toast("正在从 B站悟空Wiki 拉取最新游戏原图..."); hydrateWikiTargets(WIKI_TARGETS, true); });
+if (rbtn2) rbtn2.addEventListener("click", function(){ WIKI_TARGETS.forEach(function(t){ delete imgCache[t.key]; }); saveImgCache(); toast("正在从 B站悟空Wiki 重新同步本回真实原图与行旅图..."); hydrateWikiTargets(WIKI_TARGETS, true); });
 
 syncAll("*");
 })();
