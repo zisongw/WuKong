@@ -787,7 +787,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
       <a href="ch3.html">第三回 · 夜生白露</a>
       <a href="ch4.html">第四回 · 曲度紫鸳</a>
       <a href="ch5.html">第五回 · 日落红尘</a>
-      <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
+      <a href="ch6.html">第六回 · 未竟</a>
     </nav>
       <button class="rail-btn rail-next" type="button" aria-label="向右滚动章回" tabindex="-1">›</button>
     </div>
@@ -808,6 +808,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
           <a class="btn ghost" href="ch3.html">第三回 · 夜生白露 →</a>
           <a class="btn ghost" href="ch4.html">第四回 · 曲度紫鸳 →</a>
           <a class="btn ghost" href="ch5.html">第五回 · 日落红尘 →</a>
+          <a class="btn ghost" href="ch6.html">第六回 · 未竟 →</a>
         </div>
       </div>
       <div class="hero-art" id="homeHeroArt"></div>
@@ -832,7 +833,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
           <div class="active-root"><b>鼻嗅爱</b><span>第三回 · 黄眉（<a href="ch3.html">入卷</a>）</span></div>
           <div class="active-root"><b>舌尝思</b><span>第四回 · 百眼魔君（<a href="ch4.html">入卷</a>）</span></div>
           <div class="active-root"><b>身本忧</b><span>第五回 · 红孩儿（<a href="ch5.html">入卷</a>）</span></div>
-          <div><b>意见欲</b><span>二郎显圣真君 / 梅山真结局</span></div>
+          <div class="active-root"><b>意见欲</b><span>第六回 · 花果山 / 隐·梅山（<a href="ch6.html">入卷</a>）</span></div>
         </div>
       </div>
 
@@ -950,6 +951,14 @@ var CHAPTER_IDS = {
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
     "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+  ],
+  ch6: [
+    "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
+    "c6-b-wanglingguan","c6-b-tiaolang","c6-b-shizi","c6-b-dutongling","c6-b-shuimu","c6-b-langbobo","c6-b-dashigandang",
+    "c6-b-jinjiuxi","c6-b-buyunlu","c6-b-fengchi","c6-b-bibilang","c6-b-erlang","c6-b-shiyuan","c6-b-dasheng",
+    "c6-set-armor","c6-set-boots","c6-set-crown","c6-set-bracers","c6-set-staff",
+    "c6-i-oldset","c6-i-shiyun","c6-i-wuyundan","c6-i-bishuizhu","c6-i-xianbao",
+    "c6-i-qiankun","c6-i-baihua","c6-i-sanjian","c6-i-qingqiong","c6-end-true"
   ]
 };
 
@@ -1490,7 +1499,7 @@ var chapters = [
   { no:"第三回", ti:"夜生白露", pl:"小西天", href:"ch3.html", key:"ch3" },
   { no:"第四回", ti:"曲度紫鸳", pl:"盘丝岭", href:"ch4.html", key:"ch4" },
   { no:"第五回", ti:"日落红尘", pl:"火焰山", href:"ch5.html", key:"ch5" },
-  { no:"第六回", ti:"未竟",     pl:"花果山" }
+  { no:"第六回", ti:"未竟",     pl:"花果山", href:"ch6.html", key:"ch6" }
 ];
 var scrollEl = document.getElementById("scroll");
 chapters.forEach(function(c){
@@ -1520,7 +1529,7 @@ var endSteps = [
   { id:"end-cuili",  t:"第三回 · 翠笠武师", s:"极乐谷瓜田（弥勒支线 · 得禁字法）", href:"ch3.html#c3-hidden" },
   { id:"end-huiyue", t:"第四回 · 晦月魔君", s:"隐·紫云山（黑手道人线 · 得绣花针）", href:"ch4.html#c4-hidden" },
   { id:"end-bishui", t:"第五回 · 璧水金睛兽", s:"隐·璧水洞（皓斧力士线）", href:"ch5.html#c5-hidden" },
-  { id:"end-mile",   t:"浮屠塔见弥勒，入「隐·梅山」战二郎神", s:"第三回小西天冲寒道一侧，取回「意」解锁真结局", goal:true, href:"ch3.html#c3-hidden" }
+  { id:"end-mile",   t:"浮屠塔见弥勒，入「隐·梅山」战二郎神", s:"第三回浮屠塔入口，取回「意」回花果山石卵解锁《未竟》真结局", goal:true, href:"ch6.html#c6-hidden" }
 ];
 var tr = document.getElementById("endTrack");
 endSteps.forEach(function(step){
@@ -1537,13 +1546,13 @@ endSteps.forEach(function(step){
 
 syncers.push(function(){
   var parts = [];
-  ["ch1","ch2","ch3","ch4","ch5"].forEach(function(k, i){
+  ["ch1","ch2","ch3","ch4","ch5","ch6"].forEach(function(k, i){
     var ids = CHAPTER_IDS[k] || [];
     var done = ids.filter(isDone).length;
     var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
     var hp = document.getElementById("homeProg-" + k);
     if (hp) hp.textContent = done ? ("已完成 " + done + "/" + ids.length + " · " + pct + "%") : "未开始 · 0%";
-    parts.push("第" + ["一","二","三","四","五"][i] + "回：" + done + "/" + ids.length);
+    parts.push("第" + ["一","二","三","四","五","六"][i] + "回：" + done + "/" + ids.length);
   });
   var b = document.getElementById("homeSummaryBadge");
   if (b) b.textContent = parts.join(" ｜ ");

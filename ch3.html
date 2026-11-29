@@ -940,7 +940,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
       <a href="ch3.html" aria-current="page">第三回 · 夜生白露</a>
       <a href="ch4.html">第四回 · 曲度紫鸳</a>
       <a href="ch5.html">第五回 · 日落红尘</a>
-      <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
+      <a href="ch6.html">第六回 · 未竟</a>
     </nav>
       <button class="rail-btn rail-next" type="button" aria-label="向右滚动章回" tabindex="-1">›</button>
     </div>
@@ -1315,6 +1315,14 @@ var CHAPTER_IDS = {
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
     "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+  ],
+  ch6: [
+    "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
+    "c6-b-wanglingguan","c6-b-tiaolang","c6-b-shizi","c6-b-dutongling","c6-b-shuimu","c6-b-langbobo","c6-b-dashigandang",
+    "c6-b-jinjiuxi","c6-b-buyunlu","c6-b-fengchi","c6-b-bibilang","c6-b-erlang","c6-b-shiyuan","c6-b-dasheng",
+    "c6-set-armor","c6-set-boots","c6-set-crown","c6-set-bracers","c6-set-staff",
+    "c6-i-oldset","c6-i-shiyun","c6-i-wuyundan","c6-i-bishuizhu","c6-i-xianbao",
+    "c6-i-qiankun","c6-i-baihua","c6-i-sanjian","c6-i-qingqiong","c6-end-true"
   ]
 };
 
@@ -2158,7 +2166,10 @@ function initMap(cfg){
           var sTab = document.querySelector("[" + cfg.tabAttr + '="scroll"]');
           if (sTab) sTab.click();
         }
-        applyZoom(z.zIdx || 2);
+        if (z.chart && window.__subChartCtrl && window.__subChartCtrl[cfg.scrollSvgId]) {
+          window.__subChartCtrl[cfg.scrollSvgId](z.chart);
+        }
+        applyZoom(typeof z.zIdx === "number" ? z.zIdx : 2);
         setTimeout(function(){
           var tw = cnv.scrollWidth, th = cnv.scrollHeight;
           var targetX = Math.max(0, (z.cx / 1000) * tw - swEl.clientWidth / 2);
@@ -2208,7 +2219,7 @@ function initMap(cfg){
   if (cfg.scrollSvgId) {
     window.__mapCtrl = window.__mapCtrl || {};
     window.__mapCtrl[cfg.scrollSvgId] = {
-      setActiveChart:function(k){ activeChartKey = k; refresh(); },
+      setActiveChart:function(k){ activeChartKey = k; if (scrollSvg) { var rp = scrollSvg.querySelectorAll("path[data-chart]"); for (var i = 0; i < rp.length; i++) { rp[i].style.display = (rp[i].getAttribute("data-chart") === k) ? "" : "none"; } } refresh(); },
       selectPin:selectPin,
       marks:cfg.marks,
       types:cfg.types
@@ -2976,6 +2987,13 @@ function mountOfficialSubCharts(opts){
     }, force);
   }
 
+  window.__subChartCtrl = window.__subChartCtrl || {};
+  window.__subChartCtrl[opts.scrollSvgId] = function(slotKey){
+    for (var i = 0; i < opts.charts.length; i++) {
+      if (opts.charts[i].slotKey === slotKey) { if (activeIdx !== i) activateChart(i); return true; }
+    }
+    return false;
+  };
   activateChart(0);
   doLoad(false);
 
@@ -3341,7 +3359,10 @@ var c3ml = document.getElementById("c3MedList");
 });
 
 var c3ScrollSvg = document.getElementById("c3ScrollSvg");
-var c3P1s = null, c3P2s = null, c3P3s = null;
+var c3P1s = sv("path",{"data-chart":"ch3-map-leiyin",d:"M495 790 L575 685 L545 605 L485 520 L585 510 L495 405 L500 310 L500 205 L500 165",class:"routeline",visibility:"hidden"});
+var c3P2s = sv("path",{"data-chart":"ch3-map-leiyin",d:"M415 745 L585 510 L665 555",class:"bellline",visibility:"hidden"});
+var c3P3s = sv("path",{"data-chart":"ch3-map-leiyin",d:"M365 785 L485 520 L495 405 L385 225",class:"drumline",visibility:"hidden"});
+c3ScrollSvg.appendChild(c3P1s); c3ScrollSvg.appendChild(c3P2s); c3ScrollSvg.appendChild(c3P3s);
 
 var c3Svg = document.getElementById("c3Map");
 var d3 = sv("defs",{}), f3 = sv("filter",{id:"fblur",x:"-20%",y:"-20%",width:"140%",height:"140%"}); f3.appendChild(sv("feGaussianBlur",{stdDeviation:"11"})); d3.appendChild(f3); c3Svg.appendChild(d3);
@@ -3376,69 +3397,70 @@ initMap({
     if (b) return [real || hdPortraitArt(b.glyph, b.name, b.area, b.tone), b.name + " · 影神图", "B站悟空Wiki", "https://wiki.biligame.com/wukong/" + encodeURIComponent(b.wiki), null, "tall", hdPortraitArt(b.glyph, b.name, b.area, b.tone)];
     return [real || hdSceneArt(m.n, m.a, m.n.slice(0,1), "frost"), m.n, "B站悟空Wiki", W3_URL, null, "", hdSceneArt(m.n, m.a, m.n.slice(0,1), "frost")];
   },
-  zones:[{"n": "全境总览", "all": true}, {"n": "雪山径", "cx": 185, "cy": 460, "zIdx": 2}, {"n": "浮屠界", "cx": 220, "cy": 260, "zIdx": 2}, {"n": "苦海", "cx": 500, "cy": 455, "zIdx": 2}, {"n": "极乐谷", "cx": 610, "cy": 285, "zIdx": 2}, {"n": "小雷音寺", "cx": 475, "cy": 105, "zIdx": 2}, {"n": "秘境(浮屠塔/瓜田/六六村)", "cx": 875, "cy": 285, "zIdx": 2}],
+  zones:[{"n": "全境总览", "all": true}, {"n": "雪山径", "chart": "ch3-map-xueshan", "cx": 500, "cy": 540, "zIdx": 0}, {"n": "浮屠牢(1~4层)", "chart": "ch3-map-fl1", "cx": 500, "cy": 500, "zIdx": 0}, {"n": "浮屠界·浮屠塔", "chart": "ch3-map-futujie", "cx": 500, "cy": 500, "zIdx": 0}, {"n": "苦海·龟岛", "chart": "ch3-map-kuhai", "cx": 510, "cy": 545, "zIdx": 1}, {"n": "苦海北岸与戒语廊", "chart": "ch3-map-leiyin", "cx": 500, "cy": 745, "zIdx": 2}, {"n": "极乐谷与瓜田", "chart": "ch3-map-leiyin", "cx": 540, "cy": 495, "zIdx": 2}, {"n": "小雷音寺", "chart": "ch3-map-leiyin", "cx": 500, "cy": 235, "zIdx": 2}, {"n": "隐·梅山", "chart": "ch3-map-meishan", "cx": 500, "cy": 480, "zIdx": 0}],
   marks:(window.__c3Marks = [
-    {"id": "c3-sh-pishuang", "type": "shrine", "x": 122, "y": 652, "n": "披霜道", "a": "雪山径", "d": "起点，左梯收巡山鬼精魄。", "sx": 435, "sy": 785, "chart": "ch3-map-xueshan", "sleft": true},
-    {"id": "c3-sh-zhaojian", "type": "shrine", "x": 205, "y": 568, "n": "照鉴湖", "a": "雪山径", "d": "打坐①、困龙须、亢金龙战场。", "sx": 515, "sy": 515, "chart": "ch3-map-xueshan", "sleft": true},
-    {"id": "c3-sh-xiaceng", "type": "shrine", "x": 142, "y": 442, "n": "浮屠下层", "a": "浮屠界", "d": "隔壁牢房见小张太子与灰蛰双头鼠。", "sx": 495, "sy": 725, "chart": "ch3-map-fl1", "sleft": false},
-    {"id": "c3-sh-shangceng", "type": "shrine", "x": 185, "y": 358, "n": "浮屠上层", "a": "浮屠界", "d": "跳洞战魔将·莲眼解锁全部紫门。", "sx": 525, "sy": 655, "chart": "ch3-map-fl3", "sleft": false},
-    {"id": "c3-sh-jingtong", "type": "shrine", "x": 312, "y": 268, "n": "经筒外", "a": "浮屠界", "d": "香藤①、三冬虫①、太乙紫金丹、打坐②冰崖。", "sx": 435, "sy": 725, "chart": "ch3-map-futujie", "sleft": true},
-    {"id": "c3-sh-anshen", "type": "shrine", "x": 396, "y": 342, "n": "安身寺", "a": "浮屠界", "d": "二战赤尻马猴，葫芦仙人授安身法。", "sx": 625, "sy": 365, "chart": "ch3-map-futujie", "sleft": false},
-    {"id": "c3-sh-guidao", "type": "shrine", "x": 472, "y": 462, "n": "龟岛", "a": "苦海", "d": "亢金星君救八戒、左缘碧藕金丹、右崖青背龙。", "sx": 275, "sy": 765, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-sh-beian", "type": "shrine", "x": 524, "y": 585, "n": "苦海北岸", "a": "苦海", "d": "右无量蝠龟泪，左辰龙六六村、破庙蓝桥风月。", "sx": 488, "sy": 665, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-sh-yinian", "type": "shrine", "x": 635, "y": 445, "n": "一念壁", "a": "极乐谷", "d": "打坐④、不白、跳崖拿想蕴与燃葫芦。", "sx": 568, "sy": 495, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-sh-kuaihuo", "type": "shrine", "x": 586, "y": 352, "n": "快活林", "a": "极乐谷", "d": "门旁白狐干尸领白狐毫，左冰洞浪里个浪。", "sx": 518, "sy": 372, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-sh-zuiye", "type": "shrine", "x": 706, "y": 352, "n": "罪业塔林", "a": "极乐谷", "d": "对斗笠客用安身法生火（瓜田2/3）、老人参精。", "sx": 652, "sy": 355, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-sh-changsheng", "type": "shrine", "x": 536, "y": 248, "n": "长生大道", "a": "极乐谷", "d": "雪山摸魔将·妄相得神魂三将、香藤③。", "sx": 505, "sy": 255, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-sh-simen", "type": "shrine", "x": 494, "y": 162, "n": "寺门", "a": "小雷音寺", "d": "右廊甜雪、二楼马哥、不空/不净。", "sx": 500, "sy": 775, "chart": "ch3-map-leiyin", "sleft": false},
-    {"id": "c3-sh-fututa", "type": "shrine", "x": 855, "y": 96, "n": "浮屠塔", "a": "冲寒道", "d": "全篇真结局大门（五章隐藏全清后回此见弥勒）。", "hidden": 1, "sx": 345, "sy": 425, "chart": "ch3-map-futujie", "sleft": true},
-    {"id": "c3-sh-liuliu", "type": "shrine", "x": 855, "y": 605, "n": "六六村", "a": "如意画轴", "d": "辰龙种药 / 寅虎升阶 / 申猴 / 戌狗大本营。", "hidden": 1, "sx": 332, "sy": 608, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-b-chikao", "type": "boss", "x": 162, "y": 608, "n": "赤尻马猴", "a": "雪山径", "d": "三战马猴初战。", "card": 1, "sx": 468, "sy": 635, "chart": "ch3-map-xueshan", "sleft": false},
-    {"id": "c3-b-kangjinlong", "type": "boss", "x": 272, "y": 552, "n": "亢金龙", "a": "照鉴湖冰面", "d": "定风珠可打落飞龙，战后入浮屠界。", "card": 1, "major": 1, "sx": 545, "sy": 325, "chart": "ch3-map-xueshan", "sleft": false},
-    {"id": "c3-b-lianyan", "type": "boss", "x": 118, "y": 342, "left": 1, "n": "魔将·莲眼", "a": "浮屠上层跳洞", "d": "解全部紫封牢门 + 神魂·四将（1/4）。", "card": 1, "major": 1, "sx": 415, "sy": 435, "chart": "ch3-map-fl3", "sleft": true},
-    {"id": "c3-b-miaoyin", "type": "boss", "x": 242, "y": 252, "n": "魔将·妙音", "a": "浮屠界轮藏", "d": "【先清9掌灯狱使再杀！】得神魂·一将（2/4）。", "card": 1, "major": 1, "sx": 505, "sy": 435, "chart": "ch3-map-fl4", "sleft": false},
-    {"id": "c3-b-kangjinxing", "type": "boss", "x": 445, "y": 502, "left": 1, "n": "亢金星君", "a": "苦海龟岛", "d": "击败解救猪八戒入队。", "card": 1, "sx": 242, "sy": 718, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-b-qingbeilong", "type": "boss", "x": 546, "y": 468, "n": "青背龙", "a": "龟岛右崖", "d": "四渎龙神，开旁箱得泡酒物【十二重楼胶】。", "card": 1, "major": 1, "sx": 348, "sy": 725, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-b-chenlong", "type": "boss", "x": 426, "y": 612, "left": 1, "n": "辰龙（开六六村）", "a": "苦海北岸左浅海", "d": "击败后找戌狗取坚骨丸交付，解锁【六六村】！", "card": 1, "major": 1, "sx": 378, "sy": 652, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-b-bubai", "type": "boss", "x": 688, "y": 452, "n": "不白", "a": "极乐谷一念壁", "d": "双战得精魄。", "card": 1, "spirit": 1, "sx": 552, "sy": 442, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-b-langlilang", "type": "boss", "x": 548, "y": 392, "left": 1, "n": "浪里个浪", "a": "快活林冰洞", "d": "寒蛙弱火，得小活师×1。", "card": 1, "sx": 432, "sy": 395, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-b-renshen", "type": "boss", "x": 736, "y": 308, "n": "老人参精", "a": "罪业塔林雪林", "d": "拔发光人参触发，得精魄与千年人参种子。", "card": 1, "spirit": 1, "sx": 705, "sy": 318, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-b-buneng", "type": "boss", "x": 646, "y": 302, "n": "不能", "a": "极乐谷亭院", "d": "击败得顶配双爆精魄【不能】。", "card": 1, "spirit": 1, "major": 1, "sx": 585, "sy": 308, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-b-jiebo", "type": "boss", "x": 448, "y": 196, "left": 1, "n": "魔将·劫波", "a": "小雷音寺门前", "d": "得神魂·二将（4/4），回浮屠下层换楮白枪头！", "card": 1, "major": 1, "sx": 495, "sy": 165, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-b-bujing", "type": "boss", "x": 558, "y": 124, "n": "不净", "a": "小雷音寺东偏殿", "d": "掉不净精魄，殿内即打坐⑤。", "card": 1, "spirit": 1, "sx": 675, "sy": 515, "chart": "ch3-map-leiyin", "sleft": false},
-    {"id": "c3-b-huangmei", "type": "boss", "x": 524, "y": 56, "n": "黄眉", "a": "小雷音寺大殿", "d": "禁字法/劈棍破金身，夺「鼻嗅爱」。", "card": 1, "major": 1, "sx": 500, "sy": 265, "chart": "ch3-map-leiyin", "sleft": false},
-    {"id": "end-cuili", "type": "boss", "x": 895, "y": 378, "n": "翠笠武师（禁字法）", "a": "极乐谷瓜田", "d": "辟火罩完克！得奇术【禁字法】与真结局 3/5。", "card": 1, "hidden": 1, "major": 1, "sx": 745, "sy": 455, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-b-yinhu", "type": "boss", "x": 962, "y": 605, "left": 1, "n": "寅虎（第3珍玩槽）", "a": "六六村铁匠铺", "d": "切磋首胜必得变身【乌川】+永久【第3珍玩槽】！", "card": 1, "hidden": 1, "major": 1, "sx": 315, "sy": 562, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-lan-all", "type": "warn", "x": 136, "y": 394, "left": 1, "n": "9只掌灯狱使（吉祥灯）", "a": "浮屠界 1~5 层", "d": "【杀妙音前必清！】红眼杀光 9 只拿珍玩吉祥灯。", "sx": 565, "sy": 455, "chart": "ch3-map-fl1", "sleft": false},
-    {"id": "c3-b-wuliangfu", "type": "warn", "x": 635, "y": 635, "n": "无量蝠（龟泪）", "a": "苦海北岸右蛇骨", "d": "【八戒在队限定！】击败摸蛇骨岸边拾回蓝神器龟泪！", "card": 1, "sx": 648, "sy": 682, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-soul-wangxiang", "type": "warn", "x": 602, "y": 248, "n": "魔将·妄相尸骸", "a": "长生大道雪山", "d": "交互巨尸直接拾取神魂·三将（3/4）。", "sx": 595, "sy": 232, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-b-bukong", "type": "warn", "x": 418, "y": 122, "left": 1, "n": "不空（先变白狐！）", "a": "小雷音寺左偏殿", "d": "【先用白狐毫变身再进殿！】战后回快活林换珍玩白狐毫。", "card": 1, "spirit": 1, "sx": 325, "sy": 515, "chart": "ch3-map-leiyin", "sleft": true},
-    {"id": "c3-m-zhaojian", "type": "med", "x": 234, "y": 608, "n": "打坐① 照鉴湖雪树", "a": "雪山径照鉴湖", "d": "照鉴湖土地庙左前大雪树下，+1 灵光点。", "sx": 438, "sy": 488, "chart": "ch3-map-xueshan", "sleft": true},
-    {"id": "c3-m-bingya", "type": "med", "x": 358, "y": 252, "n": "打坐② 冰崖底", "a": "浮屠界经筒外", "d": "太乙紫金丹供桌后【打破木栅栏】直抵冰瀑下，+1 灵光点。", "sx": 565, "sy": 588, "chart": "ch3-map-futujie", "sleft": false},
-    {"id": "c3-m-jieyu", "type": "med", "x": 664, "y": 548, "n": "打坐③ 戒语廊佛像", "a": "苦海戒语廊", "d": "蛇骨左雕像群上山抵戒语廊菩萨像前，+1 灵光点。", "sx": 615, "sy": 568, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-m-yinian", "type": "med", "x": 674, "y": 498, "n": "打坐④ 一念壁石道", "a": "极乐谷一念壁", "d": "一念壁沿山道走至最顶处右侧，+1 灵光点。", "sx": 618, "sy": 472, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-m-leiyin", "type": "med", "x": 592, "y": 152, "n": "打坐⑤ 雷音寺偏殿", "a": "小雷音寺东偏殿", "d": "东偏殿击败不净后旁蒲团，+1 灵光点。", "sx": 695, "sy": 558, "chart": "ch3-map-leiyin", "sleft": false},
-    {"id": "c3-i-kunlong", "type": "item", "x": 286, "y": 604, "n": "泡酒物 · 困龙须", "a": "照鉴湖最右尽头", "d": "开箱拾取，延长定身法持续时间。", "sx": 682, "sy": 472, "chart": "ch3-map-xueshan", "sleft": false},
-    {"id": "c3-i-huizhe", "type": "item", "x": 92, "y": 452, "left": 1, "n": "变身 · 灰蛰", "a": "浮屠下层牢房", "d": "与小张太子同排牢房双头鼠尸拔刀获取。", "sx": 392, "sy": 595, "chart": "ch3-map-fl1", "sleft": true},
-    {"id": "c3-i-taiyi", "type": "item", "x": 298, "y": 222, "n": "太乙紫金丹 & 香藤①", "a": "浮屠界经筒外", "d": "穿洞采落伽香藤①、砸绿缸三冬虫①、供桌拿太乙紫金丹。", "sx": 482, "sy": 625, "chart": "ch3-map-futujie", "sleft": false},
-    {"id": "c3-i-bioujd", "type": "item", "x": 420, "y": 454, "left": 1, "n": "碧藕金丹", "a": "苦海龟岛左缘", "d": "龟岛左边缘向下跳两层石台拾取，永久生命上限。", "sx": 215, "sy": 785, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-i-lanqiao", "type": "item", "x": 474, "y": 648, "n": "神酒 · 蓝桥风月", "a": "苦海北岸破庙", "d": "北岸左破庙石塔下拾取，自带 3 个泡酒槽！", "sx": 442, "sy": 595, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-i-ranhulu", "type": "item", "x": 734, "y": 414, "n": "燃葫芦 & 想蕴", "a": "一念壁旁跳崖", "d": "首战不白旁跳崖拾五蕴「想蕴」与山洞特品「燃葫芦」。", "sx": 645, "sy": 425, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-i-vine3", "type": "item", "x": 566, "y": 206, "n": "落伽香藤 ③ & 虫②", "a": "长生大道木门", "d": "穿雪地木门采落伽香藤③与三冬虫②。", "sx": 538, "sy": 212, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-i-jiuzhuan", "type": "item", "x": 382, "y": 86, "left": 1, "n": "九转金丹", "a": "小雷音寺左偏殿后", "d": "不空偏殿二楼后方雪沟拾取，永久气力上限。", "sx": 295, "sy": 435, "chart": "ch3-map-leiyin", "sleft": true},
-    {"id": "c3-i-tianxue", "type": "item", "x": 532, "y": 188, "n": "泡酒物 · 甜雪", "a": "小雷音寺寺门右廊", "d": "右廊香炉跳亭拾取。", "sx": 615, "sy": 715, "chart": "ch3-map-leiyin", "sleft": false},
-    {"id": "c3-sp-xunshan", "type": "spirit", "x": 84, "y": 612, "n": "精魄 · 巡山鬼", "a": "雪山径披霜道", "d": "披霜道左梯蓝光精英，击败收精魄。", "sx": 385, "sy": 715, "chart": "ch3-map-xueshan", "sleft": true},
-    {"id": "c3-npc-taizi", "type": "npc", "x": 96, "y": 408, "left": 1, "n": "小张太子（楮白枪）", "a": "浮屠下层牢房", "d": "接「魔将神归」任务，集齐 4 道神魂换神兵楮白枪头！", "sx": 412, "sy": 655, "chart": "ch3-map-fl1", "sleft": true},
-    {"id": "c3-npc-yuan", "type": "npc", "x": 358, "y": 368, "left": 1, "n": "葫芦仙人（安身法）", "a": "浮屠界安身寺", "d": "二战马猴后亲授奇术「安身法」。", "sx": 665, "sy": 315, "chart": "ch3-map-futujie", "sleft": false},
-    {"id": "c3-npc-fox", "type": "npc", "x": 540, "y": 326, "left": 1, "n": "白狐干尸（白狐毫）", "a": "极乐谷快活林", "d": "互动领白狐毫，变白狐斩不空后回此换珍玩白狐毫。", "sx": 475, "sy": 355, "chart": "ch3-map-kuhai", "sleft": true},
-    {"id": "c3-npc-douli", "type": "npc", "x": 674, "y": 392, "n": "斗笠客（生火取暖）", "a": "罪业塔林雪地", "d": "对其施放【安身法】画火圈烤火，推进瓜田隐藏关 2/3！", "sx": 672, "sy": 392, "chart": "ch3-map-kuhai", "sleft": false},
-    {"id": "c3-npc-mage", "type": "npc", "x": 458, "y": 142, "left": 1, "n": "马天霸（马哥③）", "a": "小雷音寺二楼双钟", "d": "西侧二楼走廊双钟旁，务必聊至台词重复！", "sx": 365, "sy": 635, "chart": "ch3-map-leiyin", "sleft": true},
-    {"id": "end-mile", "type": "npc", "x": 962, "y": 136, "left": 1, "n": "弥勒（启隐·梅山）", "a": "浮屠塔壁画", "d": "集齐前五章隐藏后在此见弥勒进入隐·梅山战二郎神！", "hidden": 1, "major": 1, "sx": 500, "sy": 560, "chart": "ch3-map-meishan", "sleft": false},
-    {"id": "c3-lan-f2", "type": "warn", "x": 160, "y": 390, "n": "掌灯狱使 ⑤（二层）", "a": "浮屠牢2层", "d": "二层走廊红眼巡逻的 1 只掌灯狱使（杀妙音前必清！）。", "chart": "ch3-map-fl2", "sx": 505, "sy": 515, "sleft": false, "major": 1},
-    {"id": "c3-sh-lunzang", "type": "shrine", "x": 225, "y": 285, "n": "轮藏 · 土地庙", "a": "浮屠牢4层", "d": "魔将·妙音门前土地庙；回头跳缺口平台清第 9 只掌灯狱使拿吉祥灯！", "chart": "ch3-map-fl4", "sx": 495, "sy": 655, "sleft": true},
-    {"id": "c3-lan-f4", "type": "warn", "x": 215, "y": 240, "n": "第 9 只掌灯狱使（回头跳崖！）", "a": "浮屠牢4层·轮藏", "d": "切记先不打妙音！传轮藏回头跳下缺口平台清完最后 1 只即弹珍玩【吉祥灯】！", "chart": "ch3-map-fl4", "sx": 365, "sy": 565, "sleft": true, "major": 1},
-    {"id": "c3-sh-dadian", "type": "shrine", "x": 524, "y": 96, "n": "大殿 · 土地庙", "a": "小雷音寺", "d": "黄眉终战前土地庙。", "chart": "ch3-map-leiyin", "sx": 500, "sy": 365, "sleft": true},
-    {"id": "c3-b-erlang", "type": "boss", "x": 962, "y": 88, "n": "二郎显圣真君（梅见峰）", "a": "隐·梅山", "d": "集齐前五回隐藏后由浮屠塔进入隐·梅山迎战二郎神，芭蕉扇破架势条最稳，战后取回第六根「意」！", "hidden": 1, "chart": "ch3-map-meishan", "sx": 500, "sy": 365, "sleft": false, "major": 1}
+    {"id": "c3-sh-pishuang", "type": "shrine", "x": 122, "y": 652, "n": "披霜道", "a": "雪山径", "d": "起点，左梯收巡山鬼精魄。", "sx": 435, "sy": 765, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-sh-zhaojian", "type": "shrine", "x": 205, "y": 568, "n": "照鉴湖", "a": "雪山径", "d": "打坐①、困龙须、亢金龙战场。", "sx": 515, "sy": 505, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-sh-xiaceng", "type": "shrine", "x": 142, "y": 442, "n": "浮屠下层", "a": "浮屠界", "d": "隔壁牢房见小张太子与灰蛰双头鼠。", "sx": 495, "sy": 675, "chart": "ch3-map-fl1", "sleft": false},
+    {"id": "c3-sh-shangceng", "type": "shrine", "x": 185, "y": 358, "n": "浮屠上层", "a": "浮屠界", "d": "跳洞战魔将·莲眼解锁全部紫门。", "sx": 525, "sy": 625, "chart": "ch3-map-fl3", "sleft": false},
+    {"id": "c3-sh-jingtong", "type": "shrine", "x": 312, "y": 268, "n": "经筒外", "a": "浮屠界", "d": "香藤①、三冬虫①、太乙紫金丹、打坐②冰崖。", "sx": 455, "sy": 715, "chart": "ch3-map-futujie", "sleft": true},
+    {"id": "c3-sh-anshen", "type": "shrine", "x": 396, "y": 342, "n": "安身寺", "a": "浮屠界", "d": "二战赤尻马猴，葫芦仙人授安身法。", "sx": 595, "sy": 375, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-sh-guidao", "type": "shrine", "x": 472, "y": 462, "n": "龟岛", "a": "苦海", "d": "亢金星君救八戒、左缘碧藕金丹、右崖青背龙。", "sx": 512, "sy": 622, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-sh-beian", "type": "shrine", "x": 524, "y": 585, "n": "苦海北岸", "a": "苦海", "d": "右无量蝠龟泪，左辰龙六六村、破庙蓝桥风月。", "sx": 495, "sy": 790, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-sh-yinian", "type": "shrine", "x": 635, "y": 445, "n": "一念壁", "a": "极乐谷", "d": "打坐④、不白、跳崖拿想蕴与燃葫芦。", "sx": 545, "sy": 605, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-sh-kuaihuo", "type": "shrine", "x": 586, "y": 352, "n": "快活林", "a": "极乐谷", "d": "门旁白狐干尸领白狐毫，左冰洞浪里个浪。", "sx": 485, "sy": 520, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-sh-zuiye", "type": "shrine", "x": 706, "y": 352, "n": "罪业塔林", "a": "极乐谷", "d": "对斗笠客用安身法生火（瓜田2/3）、老人参精。", "sx": 585, "sy": 510, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-sh-changsheng", "type": "shrine", "x": 536, "y": 248, "n": "长生大道", "a": "极乐谷", "d": "雪山摸魔将·妄相得神魂三将、香藤③。", "sx": 495, "sy": 405, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-sh-simen", "type": "shrine", "x": 494, "y": 162, "n": "寺门", "a": "小雷音寺", "d": "右廊甜雪、二楼马哥、不空/不净。", "sx": 500, "sy": 305, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-sh-fututa", "type": "shrine", "x": 855, "y": 96, "n": "浮屠塔", "a": "冲寒道", "d": "全篇真结局大门（五章隐藏全清后回此见弥勒）。", "hidden": 1, "sx": 375, "sy": 455, "chart": "ch3-map-futujie", "sleft": true},
+    {"id": "c3-sh-liuliu", "type": "shrine", "x": 855, "y": 605, "n": "六六村（辰龙如意画轴）", "a": "如意画轴", "d": "辰龙种药 / 寅虎升阶 / 申猴 / 戌狗大本营。", "hidden": 1, "sx": 300, "sy": 745, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-b-chikao", "type": "boss", "x": 162, "y": 608, "n": "赤尻马猴", "a": "雪山径", "d": "三战马猴初战。", "card": 1, "sx": 475, "sy": 615, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-b-kangjinlong", "type": "boss", "x": 272, "y": 552, "n": "亢金龙", "a": "照鉴湖冰面", "d": "定风珠可打落飞龙，战后入浮屠界。", "card": 1, "major": 1, "sx": 535, "sy": 335, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-b-lianyan", "type": "boss", "x": 118, "y": 342, "left": 1, "n": "魔将·莲眼", "a": "浮屠上层跳洞", "d": "解全部紫封牢门 + 神魂·四将（1/4）。", "card": 1, "major": 1, "sx": 435, "sy": 455, "chart": "ch3-map-fl3", "sleft": true},
+    {"id": "c3-b-miaoyin", "type": "boss", "x": 242, "y": 252, "n": "魔将·妙音", "a": "浮屠界轮藏", "d": "【先清9掌灯狱使再杀！】得神魂·一将（2/4）。", "card": 1, "major": 1, "sx": 515, "sy": 435, "chart": "ch3-map-fl4", "sleft": false},
+    {"id": "c3-b-kangjinxing", "type": "boss", "x": 445, "y": 502, "left": 1, "n": "亢金星君", "a": "苦海龟岛", "d": "击败解救猪八戒入队。", "card": 1, "sx": 512, "sy": 495, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-b-qingbeilong", "type": "boss", "x": 546, "y": 468, "n": "青背龙", "a": "龟岛右崖", "d": "四渎龙神，开旁箱得泡酒物【十二重楼胶】。", "card": 1, "major": 1, "sx": 558, "sy": 555, "chart": "ch3-map-kuhai", "sleft": false},
+    {"id": "c3-b-chenlong", "type": "boss", "x": 426, "y": 612, "left": 1, "n": "辰龙（开六六村）", "a": "苦海北岸左浅海", "d": "击败后找戌狗取坚骨丸交付，解锁【六六村】！", "card": 1, "major": 1, "sx": 365, "sy": 785, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-b-bubai", "type": "boss", "x": 688, "y": 452, "n": "不白", "a": "极乐谷一念壁", "d": "双战得精魄。", "card": 1, "spirit": 1, "sx": 595, "sy": 585, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-langlilang", "type": "boss", "x": 548, "y": 392, "left": 1, "n": "浪里个浪", "a": "快活林冰洞", "d": "寒蛙弱火，得小活师×1。", "card": 1, "sx": 395, "sy": 540, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-b-renshen", "type": "boss", "x": 736, "y": 308, "n": "老人参精", "a": "罪业塔林雪林", "d": "拔发光人参触发，得精魄与千年人参种子。", "card": 1, "spirit": 1, "sx": 655, "sy": 455, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-buneng", "type": "boss", "x": 646, "y": 302, "n": "不能", "a": "极乐谷亭院", "d": "击败得顶配双爆精魄【不能】。", "card": 1, "spirit": 1, "major": 1, "sx": 535, "sy": 455, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-jiebo", "type": "boss", "x": 448, "y": 196, "left": 1, "n": "魔将·劫波", "a": "小雷音寺门前", "d": "得神魂·二将（4/4），回浮屠下层换楮白枪头！", "card": 1, "major": 1, "sx": 500, "sy": 345, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-bujing", "type": "boss", "x": 558, "y": 124, "n": "不净", "a": "小雷音寺东偏殿", "d": "掉不净精魄，殿内即打坐⑤。", "card": 1, "spirit": 1, "sx": 625, "sy": 225, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-huangmei", "type": "boss", "x": 524, "y": 56, "n": "黄眉", "a": "小雷音寺大殿", "d": "禁字法/劈棍破金身，夺「鼻嗅爱」。", "card": 1, "major": 1, "sx": 500, "sy": 165, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "end-cuili", "type": "boss", "x": 895, "y": 378, "n": "翠笠武师（禁字法）", "a": "极乐谷瓜田", "d": "辟火罩完克！得奇术【禁字法】与真结局 3/5。", "card": 1, "hidden": 1, "major": 1, "sx": 685, "sy": 535, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-yinhu", "type": "boss", "x": 962, "y": 605, "left": 1, "n": "寅虎（六六村画轴内）", "a": "六六村铁匠铺", "d": "切磋首胜必得变身【乌川】+永久【第3珍玩槽】！", "card": 1, "hidden": 1, "major": 1, "sx": 295, "sy": 695, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-lan-all", "type": "warn", "x": 136, "y": 394, "left": 1, "n": "9只掌灯狱使（吉祥灯）", "a": "浮屠界 1~5 层", "d": "【杀妙音前必清！】红眼杀光 9 只拿珍玩吉祥灯。", "sx": 575, "sy": 485, "chart": "ch3-map-fl1", "sleft": false},
+    {"id": "c3-b-wuliangfu", "type": "warn", "x": 635, "y": 635, "n": "无量蝠（龟泪）", "a": "苦海北岸右蛇骨", "d": "【八戒在队限定！】击败摸蛇骨岸边拾回蓝神器龟泪！", "card": 1, "sx": 635, "sy": 775, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-soul-wangxiang", "type": "warn", "x": 602, "y": 248, "n": "魔将·妄相尸骸", "a": "长生大道雪山", "d": "交互巨尸直接拾取神魂·三将（3/4）。", "sx": 575, "sy": 395, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-b-bukong", "type": "warn", "x": 418, "y": 122, "left": 1, "n": "不空（先变白狐！）", "a": "小雷音寺左偏殿", "d": "【先用白狐毫变身再进殿！】战后回快活林换珍玩白狐毫。", "card": 1, "spirit": 1, "sx": 375, "sy": 225, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-m-zhaojian", "type": "med", "x": 234, "y": 608, "n": "打坐① 照鉴湖雪树", "a": "雪山径照鉴湖", "d": "照鉴湖土地庙左前大雪树下，+1 灵光点。", "sx": 440, "sy": 475, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-m-bingya", "type": "med", "x": 358, "y": 252, "n": "打坐② 冰崖底", "a": "浮屠界经筒外", "d": "太乙紫金丹供桌后【打破木栅栏】直抵冰瀑下，+1 灵光点。", "sx": 565, "sy": 585, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-m-jieyu", "type": "med", "x": 664, "y": 548, "n": "打坐③ 戒语廊佛像", "a": "苦海戒语廊", "d": "蛇骨左雕像群上山抵戒语廊菩萨像前，+1 灵光点。", "sx": 575, "sy": 685, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-m-yinian", "type": "med", "x": 674, "y": 498, "n": "打坐④ 一念壁石道", "a": "极乐谷一念壁", "d": "一念壁沿山道走至最顶处右侧，+1 灵光点。", "sx": 565, "sy": 550, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-m-leiyin", "type": "med", "x": 592, "y": 152, "n": "打坐⑤ 雷音寺偏殿", "a": "小雷音寺东偏殿", "d": "东偏殿击败不净后旁蒲团，+1 灵光点。", "sx": 645, "sy": 255, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-i-kunlong", "type": "item", "x": 286, "y": 604, "n": "泡酒物 · 困龙须", "a": "照鉴湖最右尽头", "d": "开箱拾取，延长定身法持续时间。", "sx": 650, "sy": 465, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-i-huizhe", "type": "item", "x": 92, "y": 452, "left": 1, "n": "变身 · 灰蛰", "a": "浮屠下层牢房", "d": "与小张太子同排牢房双头鼠尸拔刀获取。", "sx": 405, "sy": 550, "chart": "ch3-map-fl1", "sleft": true},
+    {"id": "c3-i-taiyi", "type": "item", "x": 298, "y": 222, "n": "太乙紫金丹 & 香藤①", "a": "浮屠界经筒外", "d": "穿洞采落伽香藤①、砸绿缸三冬虫①、供桌拿太乙紫金丹。", "sx": 495, "sy": 625, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-i-bioujd", "type": "item", "x": 420, "y": 454, "left": 1, "n": "碧藕金丹", "a": "苦海龟岛左缘", "d": "龟岛左边缘向下跳两层石台拾取，永久生命上限。", "sx": 468, "sy": 560, "chart": "ch3-map-kuhai", "sleft": true},
+    {"id": "c3-i-lanqiao", "type": "item", "x": 474, "y": 648, "n": "神酒 · 蓝桥风月", "a": "苦海北岸破庙", "d": "北岸左破庙石塔下拾取，自带 3 个泡酒槽！", "sx": 415, "sy": 740, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-i-ranhulu", "type": "item", "x": 734, "y": 414, "n": "燃葫芦 & 想蕴", "a": "一念壁旁跳崖", "d": "首战不白旁跳崖拾五蕴「想蕴」与山洞特品「燃葫芦」。", "sx": 645, "sy": 575, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-i-vine3", "type": "item", "x": 566, "y": 206, "n": "落伽香藤 ③ & 虫②", "a": "长生大道木门", "d": "穿雪地木门采落伽香藤③与三冬虫②。", "sx": 435, "sy": 375, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-i-jiuzhuan", "type": "item", "x": 382, "y": 86, "left": 1, "n": "九转金丹", "a": "小雷音寺左偏殿后", "d": "不空偏殿二楼后方雪沟拾取，永久气力上限。", "sx": 355, "sy": 185, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-i-tianxue", "type": "item", "x": 532, "y": 188, "n": "泡酒物 · 甜雪", "a": "小雷音寺寺门右廊", "d": "右廊香炉跳亭拾取。", "sx": 575, "sy": 285, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-sp-xunshan", "type": "spirit", "x": 84, "y": 612, "n": "精魄 · 巡山鬼", "a": "雪山径披霜道", "d": "披霜道左梯蓝光精英，击败收精魄。", "sx": 385, "sy": 695, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-npc-taizi", "type": "npc", "x": 96, "y": 408, "left": 1, "n": "小张太子（楮白枪）", "a": "浮屠下层牢房", "d": "接「魔将神归」任务，集齐 4 道神魂换神兵楮白枪头！", "sx": 415, "sy": 620, "chart": "ch3-map-fl1", "sleft": true},
+    {"id": "c3-npc-yuan", "type": "npc", "x": 358, "y": 368, "left": 1, "n": "葫芦仙人（安身法）", "a": "浮屠界安身寺", "d": "二战马猴后亲授奇术「安身法」。", "sx": 625, "sy": 325, "chart": "ch3-map-futujie", "sleft": false},
+    {"id": "c3-npc-fox", "type": "npc", "x": 540, "y": 326, "left": 1, "n": "白狐干尸（白狐毫）", "a": "极乐谷快活林", "d": "互动领白狐毫，变白狐斩不空后回此换珍玩白狐毫。", "sx": 435, "sy": 505, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-npc-douli", "type": "npc", "x": 674, "y": 392, "n": "斗笠客（生火取暖）", "a": "罪业塔林雪地", "d": "对其施放【安身法】画火圈烤火，推进瓜田隐藏关 2/3！", "sx": 625, "sy": 485, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-npc-mage", "type": "npc", "x": 458, "y": 142, "left": 1, "n": "马天霸（马哥③）", "a": "小雷音寺二楼双钟", "d": "西侧二楼走廊双钟旁，务必聊至台词重复！", "sx": 425, "sy": 265, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "end-mile", "type": "npc", "x": 962, "y": 136, "left": 1, "n": "弥勒（启隐·梅山）", "a": "浮屠塔壁画", "d": "集齐前五章隐藏后在此见弥勒进入隐·梅山战二郎神！", "hidden": 1, "major": 1, "sx": 355, "sy": 395, "chart": "ch3-map-futujie", "sleft": true},
+    {"id": "c3-lan-f2", "type": "warn", "x": 160, "y": 390, "n": "掌灯狱使 ⑤（二层）", "a": "浮屠牢2层", "d": "二层走廊红眼巡逻的 1 只掌灯狱使（杀妙音前必清！）。", "chart": "ch3-map-fl2", "sx": 525, "sy": 505, "sleft": false, "major": 1},
+    {"id": "c3-sh-lunzang", "type": "shrine", "x": 225, "y": 285, "n": "轮藏 · 土地庙", "a": "浮屠牢4层", "d": "魔将·妙音门前土地庙；回头跳缺口平台清第 9 只掌灯狱使拿吉祥灯！", "chart": "ch3-map-fl4", "sx": 495, "sy": 625, "sleft": false},
+    {"id": "c3-lan-f4", "type": "warn", "x": 215, "y": 240, "n": "第 9 只掌灯狱使（回头跳崖！）", "a": "浮屠牢4层·轮藏", "d": "切记先不打妙音！传轮藏回头跳下缺口平台清完最后 1 只即弹珍玩【吉祥灯】！", "chart": "ch3-map-fl4", "sx": 395, "sy": 555, "sleft": true, "major": 1},
+    {"id": "c3-sh-dadian", "type": "shrine", "x": 524, "y": 96, "n": "大殿 · 土地庙", "a": "小雷音寺", "d": "黄眉终战前土地庙。", "chart": "ch3-map-leiyin", "sx": 500, "sy": 210, "sleft": false},
+    {"id": "c3-b-erlang", "type": "boss", "x": 962, "y": 88, "n": "二郎显圣真君（梅见峰）", "a": "隐·梅山", "d": "集齐前五回隐藏后由浮屠塔进入隐·梅山迎战二郎神，芭蕉扇破架势条最稳，战后取回第六根「意」！", "hidden": 1, "chart": "ch3-map-meishan", "sx": 500, "sy": 420, "sleft": false, "major": 1},
+    {"id": "c3-sh-meijian", "type": "shrine", "x": 915, "y": 120, "n": "梅见峰 土地庙", "a": "隐·梅山", "d": "由浮屠塔中央壁画见弥勒进入隐·梅山，迎战二郎显圣真君。", "hidden": 1, "chart": "ch3-map-meishan", "sx": 485, "sy": 595, "sleft": true}
   ])
 });
 bindRouteToggle(document.getElementById("c3RouteMainBtn"), [c3P1, c3P1s], "显示主线路线", "隐藏主线路线");
@@ -3453,8 +3475,8 @@ mountOfficialSubCharts({
   charts:[
     { slotKey:"ch3-map-xueshan", label:"雪山径", seqIdx:4, matchWords:["雪山径"], excludeWords:["图标","浮屠","苦海","雷音","梅山"], fallbackPages:["雪山径","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["雪山径","披霜道","照鉴湖","亢金龙"] },
     { slotKey:"ch3-map-futujie", label:"浮屠界", seqIdx:9, matchWords:["浮屠界"], excludeWords:["图标","浮屠牢","1层","2层","3层","4层"], fallbackPages:["浮屠界","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠界","经筒外","冲寒道","浮屠塔","安身寺"] },
-    { slotKey:"ch3-map-kuhai",   label:"苦海·龟岛", seqIdx:10, matchWords:["苦海","龟岛"], excludeWords:["图标"], fallbackPages:["苦海","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["苦海","龟岛","六六村","戒语廊","极乐谷","一念壁","快活林","罪业塔林","瓜田","长生大道"] },
-    { slotKey:"ch3-map-leiyin",  label:"小雷音寺", seqIdx:11, matchWords:["小雷音寺","雷音寺"], excludeWords:["图标"], fallbackPages:["小雷音寺","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["小雷音寺","寺门","大殿","不空","不净","黄眉"] },
+    { slotKey:"ch3-map-kuhai",   label:"苦海·龟岛（仅龟背）", seqIdx:10, matchWords:["苦海","龟岛"], excludeWords:["图标"], fallbackPages:["苦海","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["苦海","龟岛","六六村","戒语廊","极乐谷","一念壁","快活林","罪业塔林","瓜田","长生大道"] },
+    { slotKey:"ch3-map-leiyin",  label:"苦海北岸·极乐谷·小雷音寺", seqIdx:11, matchWords:["小雷音寺","雷音寺"], excludeWords:["图标"], fallbackPages:["小雷音寺","雪山寒林图"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["小雷音寺","寺门","大殿","不空","不净","黄眉"] },
     { slotKey:"ch3-map-fl1",     label:"浮屠牢1层", seqIdx:5, matchWords:["浮屠牢1层","浮屠牢一"], excludeWords:["图标"], fallbackPages:["浮屠界"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠下层","小张太子","掌灯狱使","灰蛰"] },
     { slotKey:"ch3-map-fl2",     label:"浮屠牢2层", seqIdx:6, matchWords:["浮屠牢2层","浮屠牢二"], excludeWords:["图标"], fallbackPages:["浮屠界"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠","掌灯狱使"] },
     { slotKey:"ch3-map-fl3",     label:"浮屠牢3层", seqIdx:7, matchWords:["浮屠牢3层","浮屠牢三"], excludeWords:["图标"], fallbackPages:["浮屠界"], fallbackArt:hdScrollMapArt("ch3"), areaMatch:["浮屠上层","莲眼","掌灯狱使"] },

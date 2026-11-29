@@ -416,7 +416,7 @@ def update_file(path):
 
 
 def main():
-    for fn in ("ch2.html", "ch3.html", "ch4.html", "ch5.html"):
+    for fn in ("ch2.html", "ch3.html", "ch4.html", "ch5.html", "ch6.html"):
         update_file(fn)
 
 

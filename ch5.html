@@ -944,7 +944,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
       <a href="ch3.html">第三回 · 夜生白露</a>
       <a href="ch4.html">第四回 · 曲度紫鸳</a>
       <a href="ch5.html" aria-current="page">第五回 · 日落红尘</a>
-      <a href="#soon-6" class="off" data-soon="第六回 未竟">第六回</a>
+      <a href="ch6.html">第六回 · 未竟</a>
     </nav>
       <button class="rail-btn rail-next" type="button" aria-label="向右滚动章回" tabindex="-1">›</button>
     </div>
@@ -1208,7 +1208,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
       </div>
       <div class="ch-pager">
         <a class="btn ghost" href="ch4.html">← 上一回：第四回 · 曲度紫鸳</a>
-        <a class="btn seal-btn" href="ch3.html#c3-hidden">前五回齐聚 · 回浮屠塔启梅山 →</a>
+        <a class="btn seal-btn" href="ch6.html">下一回：第六回 · 未竟（花果山与隐·梅山） →</a>
       </div>
     </div>
   </section>
@@ -1311,6 +1311,14 @@ var CHAPTER_IDS = {
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
     "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+  ],
+  ch6: [
+    "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
+    "c6-b-wanglingguan","c6-b-tiaolang","c6-b-shizi","c6-b-dutongling","c6-b-shuimu","c6-b-langbobo","c6-b-dashigandang",
+    "c6-b-jinjiuxi","c6-b-buyunlu","c6-b-fengchi","c6-b-bibilang","c6-b-erlang","c6-b-shiyuan","c6-b-dasheng",
+    "c6-set-armor","c6-set-boots","c6-set-crown","c6-set-bracers","c6-set-staff",
+    "c6-i-oldset","c6-i-shiyun","c6-i-wuyundan","c6-i-bishuizhu","c6-i-xianbao",
+    "c6-i-qiankun","c6-i-baihua","c6-i-sanjian","c6-i-qingqiong","c6-end-true"
   ]
 };
 
@@ -2207,7 +2215,10 @@ function initMap(cfg){
           var sTab = document.querySelector("[" + cfg.tabAttr + '="scroll"]');
           if (sTab) sTab.click();
         }
-        applyZoom(z.zIdx || 2);
+        if (z.chart && window.__subChartCtrl && window.__subChartCtrl[cfg.scrollSvgId]) {
+          window.__subChartCtrl[cfg.scrollSvgId](z.chart);
+        }
+        applyZoom(typeof z.zIdx === "number" ? z.zIdx : 2);
         setTimeout(function(){
           var tw = cnv.scrollWidth, th = cnv.scrollHeight;
           var targetX = Math.max(0, (z.cx / 1000) * tw - swEl.clientWidth / 2);
@@ -2257,7 +2268,7 @@ function initMap(cfg){
   if (cfg.scrollSvgId) {
     window.__mapCtrl = window.__mapCtrl || {};
     window.__mapCtrl[cfg.scrollSvgId] = {
-      setActiveChart:function(k){ activeChartKey = k; refresh(); },
+      setActiveChart:function(k){ activeChartKey = k; if (scrollSvg) { var rp = scrollSvg.querySelectorAll("path[data-chart]"); for (var i = 0; i < rp.length; i++) { rp[i].style.display = (rp[i].getAttribute("data-chart") === k) ? "" : "none"; } } refresh(); },
       selectPin:selectPin,
       marks:cfg.marks,
       types:cfg.types
@@ -3025,6 +3036,13 @@ function mountOfficialSubCharts(opts){
     }, force);
   }
 
+  window.__subChartCtrl = window.__subChartCtrl || {};
+  window.__subChartCtrl[opts.scrollSvgId] = function(slotKey){
+    for (var i = 0; i < opts.charts.length; i++) {
+      if (opts.charts[i].slotKey === slotKey) { if (activeIdx !== i) activateChart(i); return true; }
+    }
+    return false;
+  };
   activateChart(0);
   doLoad(false);
 
@@ -3364,7 +3382,10 @@ var c5ml = document.getElementById("c5MedList");
 
 /* Official Scroll SVG Overlay + Ink Schematic SVG */
 var c5ScrollSvg = document.getElementById("c5ScrollSvg");
-var c5P1s = null, c5P2s = null, c5P3s = null;
+var c5P1s = sv("path",{"data-chart":"ch5-map-huoyan",d:"M435 815 L445 675 L465 585 L495 535 L515 435 L535 245 L545 175",class:"routeline",visibility:"hidden"});
+var c5P2s = sv("path",{"data-chart":"ch5-map-huoyan",d:"M435 815 L515 745 L495 535 L345 315 L355 245",class:"bellline",visibility:"hidden"});
+var c5P3s = sv("path",{"data-chart":"ch5-map-danzao",d:"M455 765 L365 615 L485 515 L505 315 L365 565",class:"drumline",visibility:"hidden"});
+c5ScrollSvg.appendChild(c5P1s); c5ScrollSvg.appendChild(c5P2s); c5ScrollSvg.appendChild(c5P3s);
 
 var c5Svg = document.getElementById("c5Map");
 var d5 = sv("defs",{}), f5 = sv("filter",{id:"s5blur",x:"-20%",y:"-20%",width:"140%",height:"140%"}); f5.appendChild(sv("feGaussianBlur",{stdDeviation:"11"})); d5.appendChild(f5); c5Svg.appendChild(d5);
@@ -3399,7 +3420,7 @@ initMap({
     if (b) return [real || hdPortraitArt(b.glyph, b.name, b.area, b.tone), b.name + " · 影神图", "B站悟空Wiki", "https://wiki.biligame.com/wukong/" + encodeURIComponent(b.wiki), null, "tall", hdPortraitArt(b.glyph, b.name, b.area, b.tone)];
     return [real || hdSceneArt(m.n, m.a, m.n.slice(0,1), "lava"), m.n, "B站悟空Wiki", W5_URL, null, "", hdSceneArt(m.n, m.a, m.n.slice(0,1), "lava")];
   },
-  zones:[{"n": "全境总览", "all": true}, {"n": "灰烬林", "cx": 220, "cy": 450, "zIdx": 2}, {"n": "丹灶谷", "cx": 420, "cy": 290, "zIdx": 2}, {"n": "火光地与陨砖坑", "cx": 565, "cy": 155, "zIdx": 2}, {"n": "清凉坡与隐·璧水洞", "cx": 875, "cy": 300, "zIdx": 2}],
+  zones:[{"n": "全境总览", "all": true}, {"n": "灰烬林", "chart": "ch5-map-huoyan", "cx": 470, "cy": 665, "zIdx": 2}, {"n": "丹灶谷（马哥/上清葫芦）", "chart": "ch5-map-danzao", "cx": 500, "cy": 500, "zIdx": 0}, {"n": "火光地与清凉坡", "chart": "ch5-map-huoyan", "cx": 460, "cy": 310, "zIdx": 2}, {"n": "隐·璧水洞（真结局 5/5）", "chart": "ch5-map-bishui", "cx": 500, "cy": 480, "zIdx": 0}],
   marks:(window.__c5Marks = [
     {"id": "c5-sh-huijin", "type": "shrine", "x": 118, "y": 638, "n": "灰烬台", "a": "灰烬林", "d": "起点，击败皓斧力士聊至重复 + 褐铁战车①。", "sx": 435, "sy": 815, "chart": "ch5-map-huoyan", "sleft": true},
     {"id": "c5-sh-chunqiu", "type": "shrine", "x": 206, "y": 558, "n": "春秋寨", "a": "灰烬林", "d": "石父精魄、打坐①、落伽香藤①。", "sx": 445, "sy": 675, "chart": "ch5-map-huoyan", "sleft": true},
