@@ -927,6 +927,72 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 @media (max-width:760px){.mg-frame{height:560px}}
 .side-back-btn{margin-bottom:8px}
 
+
+/* ===== v14 · 推荐路线（按土地庙顺序，依据游民星空全探索攻略） ===== */
+.rt-tools{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:12px 14px 12px;margin:4px 0 26px}
+.rt-tools-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rt-tools-row > b{font-family:var(--med);font-weight:400;font-size:18px;color:var(--gold);letter-spacing:.05em}
+.rt-btns{display:flex;gap:8px;flex-wrap:wrap}
+.rt-btns .btn[disabled]{opacity:.55;cursor:default}
+.rt-ov{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.rt-ov-g{display:grid;grid-template-columns:8.5em 1fr;gap:10px;align-items:start}
+.rt-ov-r{font-size:13.5px;color:var(--ink-2);padding-top:3px;line-height:1.45}
+.rt-ov-g.hid .rt-ov-r{color:var(--patina)}
+.rt-ov-chips{display:flex;flex-wrap:wrap;gap:5px 0;list-style:none;margin:0;padding:0}
+.rt-ov-chips li{display:flex;align-items:center}
+.rt-ov-chips li + li::before{content:"";width:10px;height:1px;background:var(--line-strong);margin:0 3px}
+.rt-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;line-height:1.5;color:var(--ink);text-decoration:none;background:var(--paper)}
+.rt-chip b{min-width:21px;height:21px;padding:0 3px;border-radius:999px;display:grid;place-items:center;font-size:11.5px;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.rt-chip:hover,.rt-chip:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.rt-chip.hid{border-style:dashed;border-color:var(--patina)}
+.rt-chip.hid b{border-color:var(--patina);color:var(--patina)}
+.rt-chip.done{color:var(--smoke)}
+.rt-chip.done b{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+.rt-chip.now{border-color:var(--seal);border-style:solid;box-shadow:inset 0 0 0 1px var(--seal)}
+.rt-chip.now b{border-color:var(--seal);color:var(--seal)}
+@media (max-width:640px){.rt-ov-g{grid-template-columns:1fr;gap:4px}}
+.rt-region{margin:0 0 36px}
+.rt-rh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:12px}
+.rt-rh h4{margin:0;font-family:var(--med);font-weight:400;font-size:24px;line-height:1.25;color:var(--gold);letter-spacing:.05em}
+.rt-rh small{color:var(--smoke);font-size:13.5px}
+.rt-region.hid .rt-rh{border-bottom-style:dashed}
+.rt-region.hid .rt-rh h4{color:var(--patina)}
+.rt-strip{max-width:880px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:0 0 14px}
+.rt-stages{list-style:none;margin:0 0 0 14px;padding:0;border-left:2px solid var(--line-strong)}
+.rt-region.hid .rt-stages{border-left-style:dashed;border-left-color:var(--patina)}
+.rt-stage{position:relative;padding:0 0 24px 28px;scroll-margin-top:140px}
+.rt-stage:last-child{padding-bottom:6px}
+.rt-no{position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.rt-stage.hid .rt-no,.rt-stage.rev .rt-no{border-style:dashed;border-color:var(--patina);color:var(--patina)}
+.rt-stage.complete .rt-no{background:var(--gold);border-style:solid;border-color:var(--gold);color:var(--paper)}
+.rt-sh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px;max-width:880px}
+.rt-sh h5{margin:0;font-family:var(--med);font-weight:400;font-size:20px;line-height:1.35;letter-spacing:.04em}
+.rt-kind{font-size:12px;color:var(--patina);border:1px dashed var(--patina);border-radius:3px;padding:0 5px;line-height:1.6}
+.rt-cnt{font-size:13px;color:var(--smoke);font-variant-numeric:tabular-nums}
+.rt-src{margin-left:auto;font-size:13px;color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--line-strong);white-space:nowrap}
+.rt-src:hover,.rt-src:focus-visible{color:var(--gold);border-bottom-color:var(--gold)}
+.rt-stage .warn-banner{max-width:820px}
+.rt-steps{list-style:none;margin:4px 0 0;padding:0;counter-reset:rs;max-width:46em}
+.rt-steps > li{position:relative;padding:3px 0 3px 32px;line-height:1.75}
+.rt-steps > li::before{counter-increment:rs;content:counter(rs);position:absolute;left:0;top:5px;width:22px;text-align:right;font-size:12px;color:var(--smoke);font-variant-numeric:tabular-nums}
+.rt-go{color:var(--ink-2)}
+.rt-arrow{color:var(--gold);margin-right:7px;font-weight:700}
+.rt-task label{display:flex;gap:9px;cursor:pointer;align-items:flex-start}
+.rt-task input,.rt-mini input{margin-top:7px;accent-color:var(--seal);width:15px;height:15px;flex:none}
+.rt-task.done > label > span,.rt-multi.done > .rt-mt{color:var(--smoke);text-decoration:line-through;text-decoration-color:var(--seal)}
+.rt-multi{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.rt-mini{display:inline-flex;flex-wrap:wrap;gap:2px 12px}
+.rt-mini label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+.rt-mini input{margin-top:0}
+.rt-multi .tag{margin-left:0}
+.rt-hl{animation:rtflash 1.8s ease}
+@keyframes rtflash{0%,45%{background:var(--seal-soft)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.rt-hl{animation:none;outline:2px solid var(--seal);outline-offset:2px}}
+.rt-hide-done .rt-task.done{display:none}
+.rt-hide-done .rt-stage.complete .rt-steps,.rt-hide-done .rt-stage.complete .warn-banner{display:none}
+.rt-k{color:var(--gold);font-weight:700}
+.story-intro{color:var(--ink-2);margin:0 0 16px}
+.spoil .btn[aria-expanded="false"]{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
 </style>
 </head>
 <body>
@@ -993,12 +1059,13 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
   <section class="blk" id="c4-story">
     <div class="wrap">
       <h3><span class="idx">壹</span>剧情解析</h3>
-      <p class="lede">拆解天蓬元帅被贬的仙宫秘辛、紫蛛儿百年守洞的“戒网”悲剧、四妹留符与鹤仙人炼丹悬念、紫云山晦月魔君与《西游记》盘丝洞原著对照。</p>
+      <p class="lede">这一节是完整的剧情解析，包含主线、隐藏关卡与章末动画的剧透，默认折叠。建议打通本回后再展开阅读。</p>
       <div class="spoil">
-        <span>含第四回全部主线、八戒旧情、四妹结局、隐·紫云山晦月魔君与动画《勿听》剧透，可按需折叠。</span>
-        <button class="btn sm" type="button" id="spoilBtn4" aria-expanded="true" aria-controls="storyBody4">收起剧透</button>
+        <span>剧情解析已折叠，展开前请确认不介意剧透。</span>
+        <button class="btn sm" type="button" id="spoilBtn4" aria-expanded="false" aria-controls="storyBody4">展开剧情解析（含剧透）</button>
       </div>
-      <div class="story open" id="storyBody4">
+      <div class="story" id="storyBody4">
+        <p class="story-intro measure">拆解天蓬元帅被贬的仙宫秘辛、紫蛛儿百年守洞的“戒网”悲剧、四妹留符与鹤仙人炼丹悬念、紫云山晦月魔君与《西游记》盘丝洞原著对照。</p>
         <div class="story-tabs" role="tablist">
           <button type="button" role="tab" aria-selected="true" data-stab4="c4-t1">因果全貌（四幕完整剧情）</button>
           <button type="button" role="tab" aria-selected="false" data-stab4="c4-t2">动画《勿听》解析</button>
@@ -1072,9 +1139,9 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 
   <section class="blk" id="c4-route">
     <div class="wrap">
-      <h3><span class="idx">贰</span>推荐流程路线（9 阶段防遗漏顺序）</h3>
-      <p class="lede">严格按本顺序推进，一次收齐黑手道人「下毒手」、马哥救人、四张紫符、小黄龙「金岚」、紫云山「毒敌大王」「靡道人藕雹」「晦月魔君绣花针」及全部 6 处打坐处。</p>
-      <ol class="route" id="c4RouteList"></ol>
+      <h3><span class="idx">贰</span>推荐路线（按土地庙顺序）</h3>
+      <p class="lede">按游民星空<a href="https://www.gamersky.com/handbook/202408/1803231.shtml" target="_blank" rel="noopener">《全探索图文攻略》↗</a>的顺序整理：以土地庙为节点从上往下走。<span class="rt-k">→</span> 是走法提示，带方框的是要完成的事，勾选会和互动地图、图鉴、收集表同步；每段右上角能直接打开游民对应页的实景截图。</p>
+      <div class="rt-body" id="c4RouteList"></div>
     </div>
   </section>
 
@@ -1269,7 +1336,7 @@ var CHAPTER_IDS = {
     "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
     "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
     "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
-    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie"
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2"
   ],
   ch3: [
     "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
@@ -1283,7 +1350,7 @@ var CHAPTER_IDS = {
     "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
     "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
     "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
-    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin"
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang"
   ],
   ch4: [
     "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
@@ -1296,7 +1363,7 @@ var CHAPTER_IDS = {
     "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
     "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
     "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
-    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun"
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi"
   ],
   ch5: [
     "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
@@ -1664,7 +1731,7 @@ function bindSpoiler(btnId, bodyId){
     var open = !d.classList.contains("open");
     d.classList.toggle("open", open);
     b.setAttribute("aria-expanded", String(open));
-    b.textContent = open ? "收起剧透" : "展开剧情解析";
+    b.textContent = open ? "收起剧透" : "展开剧情解析（含剧透）";
   });
 }
 function bindTabs(attr, panes){
@@ -3141,74 +3208,268 @@ var c4CastEl = document.getElementById("c4LoreCast");
   box.appendChild(bd); c4CastEl.appendChild(box);
 });
 
-var c4Route = [
-  { rkey:"rt-lanxi", h:"兰喜村 · 朱家大院", sub:"四妹初现 / 战二姐入盘丝洞", glyph:"喜", mood:"silk", items:[
-    { id:"c4-sh-zhujia", t:"点亮「朱家大院」，沿院落推进触发四妹暗中指路，击败「二姐」后纵身跃入盘丝洞", tag:["boss","主线"] }
-  ]},
-  { rkey:"rt-suiyu", h:"盘丝洞 · 上层与碎玉池（高危防遗漏：黑手道人断臂！）", sub:"下毒手 / 紫云山前置 1/2 / 打坐①", glyph:"手", mood:"ember",
-    warn:"碎玉池战「黑手道人（初战）」时，务必【换低攻击力武器绕背打断他背后 4 只手臂】才必掉暴击叠毒神甲【下毒手】！直接打死本周目永久错过！",
-    items:[
-      { id:"c4-sh-shangceng", t:"点亮「上层」，左行至悬崖木台完成打坐①", tag:["med","打坐①"] },
-      { id:"c4-sh-suiyu", t:"由上层右侧洞口跳下抵「碎玉池」，打破悬吊巨茧迎战【黑手道人（初战）】", tag:["boss","紫云山 1/2"] },
-      { id:"c4-i-xiadushou", t:"绕背打断黑手道人 4 只手臂，确认拾取臂甲【下毒手】！", tag:["warn","断臂限定"] }
-    ]},
-  { rkey:"rt-huajian", h:"盘丝洞 · 花间桥、中层与绝想崖", sub:"紫符①② / 湘妃葫芦 / 琴螂仙 / 马哥 / 百足虫 / 右手虫", glyph:"符", mood:"silk", items:[
-    { id:"c4-sh-huajian", t:"点亮「花间桥」，左侧高台撕下【紫色符纸 ①】；入左院开四妹嫁妆箱拿仙品【湘妃葫芦】并击败【琴螂仙】拿琴螂原体", tag:["warn","紫符 1/4 + 湘妃"] },
-    { id:"c4-sh-zhongceng", t:"抵「中层」破巨茧救出【马天霸（马哥）】聊至重复；完成打坐②、拾取【碧藕金丹】与【落伽香藤①】，并击败【百足虫】", tag:["med","马哥 + 打坐② + 金丹"] },
-    { id:"c4-sh-juexiang", t:"点亮「绝想崖」，先撕【紫色符纸 ②】，再击败「右手虫」踏桥前往下层", tag:["warn","紫符 2/4 + 主线"] }
-  ]},
-  { rkey:"rt-duolong", h:"盘丝洞 · 堕龙壁、底层与濯垢泉", sub:"紫符③ / 小黄龙金岚 / 波里个波 / 猪八戒 / 行蕴 / 紫蛛儿", glyph:"龙", mood:"frost", items:[
-    { id:"c4-sh-duolong", t:"点亮「堕龙壁」，先撕【紫色符纸 ③】；集齐前三条四渎龙后在此击败【小黄龙】→ 得神变身【金岚】！", tag:["warn","紫符 3/4 + 小黄龙"] },
-    { id:"c4-sh-diceng", t:"点亮「底层」，完成打坐③，钻旁水洞击败毒蛙【波里个波】", tag:["med","打坐③ + 精魄"] },
-    { id:"c4-sh-ruoxian", t:"抵「若仙庵」两度击败入魔的【猪八戒】，过「濯垢泉」旁佛头拾五蕴之一【行蕴】，终战【紫蛛儿】逃出盘丝洞", tag:["boss","行蕴 + 紫蛛儿"] }
-  ]},
-  { rkey:"rt-huanghua", h:"黄花观 · 山道、虎蛇虫林与观门", sub:"虫总兵 / 打坐④⑤ / 落伽香藤② / 开隐·紫云山壁画", glyph:"观", mood:"sand", items:[
-    { id:"c4-sh-shandao", t:"点亮「山道」，经虎蛇虫林完成打坐④，抵「观门」枯树采【落伽香藤②】", tag:["med","打坐④ + 藤2"] },
-    { id:"c4-b-chongzongbing", t:"观门大院击败「虫总兵」得精魄，偏院树下完成打坐⑤", tag:["med","打坐⑤ + 精魄"] },
-    { id:"c4-b-heishou2", t:"先别冲金光苑打百眼！由观门/金光苑右侧山道前往击败【黑手道人（二战）】，互动壁画进入【隐·紫云山】！", tag:["side","开启隐·紫云山"] }
-  ]},
-  { rkey:"rt-ziyun1", h:"隐·紫云山 · 绕仙居与落花庄（全作最高危防遗漏！）", sub:"先杀毒敌大王 / 靡道人藕雹 / 打坐⑥ / 香藤③", glyph:"蝎", mood:"ember",
-    warn:"【绝对铁律】绝对禁止先冲巢云顶触发「晦月魔君」！必须先完成：①绕仙居砸酒坛杀「毒敌大王」；②落花庄刷「藕雹」交「靡道人」并击败！先打晦月将导致两者永久消失！",
-    items:[
-      { id:"c4-sh-qianhua", t:"点亮「千花谷」，过桥右树下完成本回最后打坐⑥（6/6），采【落伽香藤③】与【太乙紫金丹】", tag:["med","打坐⑥ + 金丹"] },
-      { id:"c4-b-dudi", t:"抵「绕仙居」主动砸破屋前酒坛激怒并击败【毒敌大王】→ 必得【倒马毒钩】与特品【彩玉葫芦】！", tag:["warn","晦月前必杀"] },
-      { id:"c4-b-midaoren", t:"抵「落花庄」对话靡道人 → 刷黄袍道士掉落关键道具【藕雹】→ 回报并击败靡道人得变身【藕雹】！", tag:["warn","晦月前必清"] }
-    ]},
-  { rkey:"rt-ziyun2", h:"隐·紫云山 · 巢云顶（真结局 4/5）", sub:"晦月魔君 · 镇关法宝「绣花针」", glyph:"针", mood:"silk", items:[
-    { id:"c4-sh-chaoyun", t:"确认毒敌大王与靡道人均已打勾完成，点亮「巢云顶」" },
-    { id:"end-huiyue", t:"击败二阶段隐藏妖王【晦月魔君】→ 必得法宝【绣花针】（真结局 4/5！）", tag:["warn","真结局 4/5"] }
-  ]},
-  { rkey:"rt-simei", h:"黄花观 · 金光苑（撕第 4 张紫符救四妹！）", sub:"王灵官短战 / 鹤仙人 / 九转金丹", glyph:"鹤", mood:"ember",
-    warn:"务必在击败「百眼魔君」之前撕掉金光苑左侧院门的最后一张【紫色符纸 ④】！",
-    items:[
-      { id:"c4-tal-4", t:"传送回「金光苑」，上左阶院门撕下【紫色符纸 ④】触发王灵官与鹤仙人过场，开启旁屋金盒必拿【九转金丹】！", tag:["warn","百眼前必撕"] }
-    ]},
-  { rkey:"rt-baiyan", h:"黄花观 · 金光苑终战百眼魔君", sub:"绣花针破百目金光阵 · 夺「舌尝思」", glyph:"目", mood:"sand", items:[
-    { id:"c4-sh-jinguang", t:"装备法宝【绣花针】，备好解毒药与回血佳酿" },
-    { id:"c4-b-baiyan", t:"进院击败章末妖王【百眼魔君】（二阶段张开金光领域瞬间立刻按【绣花针】直接震碎领域硬直！）→ 收回【舌尝思】！", tag:["boss","章末"] }
-  ]}
-];
-var c4rl = document.getElementById("c4RouteList");
-c4Route.forEach(function(st){
-  var li = el("li");
-  li.appendChild(el("h5", null, [st.h, el("small", { text:st.sub })]));
-  if (st.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 防遗漏：</b>" + st.warn }));
-  var stp = el("div", { cls:"strip" });
-  stp.appendChild(bindRealPic(st.rkey, hdSceneArt(st.h.split(" · ")[0], st.sub, st.glyph, st.mood), st.h, "B站悟空Wiki", W4_URL));
-  li.appendChild(stp);
-  var ul = el("ul", { cls:"todo" });
-  st.items.forEach(function(it){
-    var row = el("li"), lab = el("label");
-    lab.appendChild(check(it.id));
-    var sp = el("span", { text:it.t });
-    if (it.tag) sp.appendChild(el("span", { cls:"tag t-" + it.tag[0], text:it.tag[1] }));
-    lab.appendChild(sp); row.appendChild(lab);
-    function upd(){ row.classList.toggle("done", isDone(it.id)); }
-    upd(); syncers.push(function(c){ if (c === it.id || c === "*") upd(); });
-    ul.appendChild(row);
+
+/* ===== v14 · 推荐路线渲染（按土地庙顺序；数据依据游民星空《全探索图文攻略》） ===== */
+function gsUrl(p){
+  var n = String(p).split(",")[0];
+  return "https://www.gamersky.com/handbook/202408/1803231" + (n === "1" ? "" : "_" + n) + ".shtml";
+}
+function renderRouteV14(listId, data, mkPics, chKey){
+  var host = document.getElementById(listId); if (!host) return;
+  var tasks = [], stages = [], no = 0, nextTarget = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var tools = el("div", { cls:"rt-tools" });
+  var row = el("div", { cls:"rt-tools-row" });
+  row.appendChild(el("b", { text:"路线总览" }));
+  var btns = el("div", { cls:"rt-btns" });
+  var nextBtn = el("button", { cls:"btn seal-btn sm", type:"button", text:"跳到下一步" });
+  var hideBtn = el("button", { cls:"btn ghost sm", type:"button", "aria-pressed":"false", text:"隐藏已完成" });
+  btns.appendChild(nextBtn); btns.appendChild(hideBtn); row.appendChild(btns);
+  tools.appendChild(row);
+  var ov = el("ol", { cls:"rt-ov", "aria-label":"按土地庙排列的路线，点击跳转" });
+  tools.appendChild(ov);
+  host.parentNode.insertBefore(tools, host);
+
+  function jump(target){
+    if (!target) return;
+    target.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"start" });
+  }
+
+  data.forEach(function(rg){
+    var sec = el("section", { cls:"rt-region" + (rg.hid ? " hid" : "") });
+    sec.appendChild(el("header", { cls:"rt-rh" }, [ el("h4", { text:rg.r }), rg.sub ? el("small", { text:rg.sub }) : null ]));
+    var pics = mkPics ? (mkPics(rg) || []) : [];
+    if (pics.length) {
+      var sp = el("div", { cls:"strip rt-strip" });
+      pics.forEach(function(p){ if (p) sp.appendChild(p); });
+      sec.appendChild(sp);
+    }
+    var ovg = el("li", { cls:"rt-ov-g" + (rg.hid ? " hid" : "") });
+    ovg.appendChild(el("span", { cls:"rt-ov-r", text:rg.r }));
+    var chips = el("ol", { cls:"rt-ov-chips" });
+    ovg.appendChild(chips); ov.appendChild(ovg);
+
+    var ol = el("ol", { cls:"rt-stages" });
+    rg.st.forEach(function(stg){
+      no++;
+      var sid = chKey + "-rt-" + no;
+      var kind = stg.k || (rg.hid ? "hid" : "");
+      var li = el("li", { cls:"rt-stage" + (kind ? " " + kind : ""), id:sid });
+      li.appendChild(el("span", { cls:"rt-no", text:String(no), "aria-hidden":"true" }));
+      var sh = el("div", { cls:"rt-sh" });
+      sh.appendChild(el("h5", { text:stg.n }));
+      if (kind === "hid") sh.appendChild(el("span", { cls:"rt-kind", text:"隐藏关卡" }));
+      if (kind === "rev") sh.appendChild(el("span", { cls:"rt-kind", text:"回访" }));
+      var cnt = el("span", { cls:"rt-cnt" }); sh.appendChild(cnt);
+      if (stg.gs) sh.appendChild(el("a", { cls:"rt-src", href:gsUrl(stg.gs), target:"_blank", rel:"noopener", text:"游民图文 第 " + String(stg.gs).replace(",", "–") + " 页 ↗" }));
+      li.appendChild(sh);
+      if (stg.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 注意：</b>" + stg.warn }));
+      var steps = el("ol", { cls:"rt-steps" });
+      var ids = [];
+      stg.s.forEach(function(x){
+        if (typeof x === "string") {
+          steps.appendChild(el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), x ]));
+          return;
+        }
+        var r, rIds;
+        if (Object.prototype.toString.call(x) === "[object Array]") {
+          rIds = [x[0]];
+          r = el("li", { cls:"rt-task" });
+          var lab = el("label");
+          lab.appendChild(check(x[0]));
+          var tx = el("span", { text:x[1] });
+          if (x[2]) tx.appendChild(el("span", { cls:"tag t-" + x[2][0], text:x[2][1] }));
+          lab.appendChild(tx); r.appendChild(lab);
+        } else {
+          rIds = x.ids.map(function(p){ return p[0]; });
+          r = el("li", { cls:"rt-task rt-multi" });
+          r.appendChild(el("span", { cls:"rt-mt", text:x.t }));
+          var mini = el("span", { cls:"rt-mini" });
+          x.ids.forEach(function(p){
+            var lb = el("label"), cb = check(p[0]);
+            cb.setAttribute("aria-label", x.t + " " + p[1]);
+            lb.appendChild(cb); lb.appendChild(el("span", { text:p[1] }));
+            mini.appendChild(lb);
+          });
+          r.appendChild(mini);
+          if (x.tag) r.appendChild(el("span", { cls:"tag t-" + x.tag[0], text:x.tag[1] }));
+        }
+        rIds.forEach(function(i){ ids.push(i); });
+        tasks.push({ ids:rIds, row:r, stage:li });
+        steps.appendChild(r);
+      });
+      li.appendChild(steps);
+      ol.appendChild(li);
+      var chip = el("a", { cls:"rt-chip" + (kind ? " hid" : ""), href:"#" + sid, title:rg.r + " · " + stg.n }, [ el("b", { text:String(no) }), stg.n ]);
+      chip.addEventListener("click", function(ev){ ev.preventDefault(); jump(li); });
+      chips.appendChild(el("li", null, [chip]));
+      stages.push({ li:li, chip:chip, ids:ids, cnt:cnt });
+    });
+    sec.appendChild(ol);
+    host.appendChild(sec);
   });
-  li.appendChild(ul); c4rl.appendChild(li);
-});
+
+  function upd(){
+    nextTarget = null;
+    tasks.forEach(function(t){
+      var d = t.ids.every(isDone);
+      t.row.classList.toggle("done", d);
+      if (!d && !nextTarget) nextTarget = t;
+    });
+    stages.forEach(function(s){
+      var n = s.ids.filter(isDone).length;
+      s.cnt.textContent = s.ids.length ? (n + " / " + s.ids.length) : "";
+      var comp = s.ids.length > 0 && n === s.ids.length;
+      s.li.classList.toggle("complete", comp);
+      s.chip.classList.toggle("done", comp);
+      s.chip.classList.toggle("now", !!nextTarget && nextTarget.stage === s.li);
+    });
+    nextBtn.disabled = !nextTarget;
+    nextBtn.textContent = nextTarget ? "跳到下一步" : "本回路线已全部完成";
+  }
+  syncers.push(function(){ upd(); });
+  upd();
+
+  nextBtn.addEventListener("click", function(){
+    if (!nextTarget) return;
+    var r = nextTarget.row;
+    r.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"center" });
+    r.classList.remove("rt-hl"); void r.offsetWidth; r.classList.add("rt-hl");
+  });
+  hideBtn.addEventListener("click", function(){
+    var on = !host.classList.contains("rt-hide-done");
+    host.classList.toggle("rt-hide-done", on);
+    hideBtn.setAttribute("aria-pressed", String(on));
+    hideBtn.textContent = on ? "显示已完成" : "隐藏已完成";
+  });
+}
+
+var ROUTE_V14 = [
+{ r:"兰喜村", sub:"朱家大院", rk:[["rt-lanxi","喜","silk"]], st:[
+  { n:"朱家大院", gs:45, s:[
+    ["c4-sh-zhujia","朱家大院土地庙上香"],
+    ["c4-b-erjie","击败「二姐」",["boss","主线"]],
+    "进入盘丝洞"
+  ]}
+]},
+{ r:"盘丝洞 · 上层", sub:"上层 · 碎玉池 · 花间桥", rk:[["rt-suiyu","手","ember"]], st:[
+  { n:"上层", gs:46, s:[
+    ["c4-sh-shangceng","上层土地庙上香"]
+  ]},
+  { n:"碎玉池", gs:47, s:[
+    ["c4-sh-suiyu","碎玉池土地庙上香"],
+    ["c4-m-suiyu","土地庙旁的水中坐【打坐蒲团】",["med","打坐 1/6"]],
+    ["c4-b-heishou1","第一次击败「黑手道人」",["boss","支线"]],
+    ["c4-i-xiadushou","拾取臂甲「下毒手」",["item","披挂"]]
+  ]},
+  { n:"花间桥", gs:48, s:[
+    ["c4-sh-huajian","花间桥土地庙上香"],
+    ["c4-i-xiangfei","贴着「大喜」的房子里有一堆宝箱，其中有【湘妃葫芦】",["item","葫芦"]],
+    ["c4-b-qinlang","击败「琴螂仙」",["boss","支线"]],
+    ["c4-b-xietaizi","击败「蝎太子」，吸收精魄",["spirit","精魄"]],
+    ["c4-tal-1","发紫光的小塔处遇到四妹，揭下第 1 张符纸",["side","紫符 1/4"]],
+    ["c4-m-zhongceng","往中层走的路上坐【打坐蒲团】",["med","打坐 2/6"]]
+  ]}
+]},
+{ r:"盘丝洞 · 中层", sub:"中层 · 千红窟 · 绝想崖 · 堕龙壁", rk:[["rt-huajian","符","silk"]], st:[
+  { n:"中层", gs:49, s:[
+    ["c4-sh-zhongceng","中层土地庙上香"],
+    ["c4-b-baizu","击败「百足虫」（从千红窟土地庙也能走到这里）",["boss","主线"]],
+    ["c4-i-mage","打破超大号的茧，救出马哥，聊到重复",["side","马哥"]],
+    ["c4-i-bioujd","高台金盒拿【碧藕金丹】",["item","金丹"]],
+    ["c4-i-vine1","中层枯树采【落伽香藤】",["item","香藤"]],
+    ["c4-tal-2","小塔处揭下第 2 张符纸",["side","紫符 2/4"]]
+  ]},
+  { n:"千红窟", gs:50, s:[
+    "千红窟土地庙上香（和中层的百足虫战场相通）"
+  ]},
+  { n:"绝想崖", gs:51, s:[
+    ["c4-sh-juexiang","绝想崖土地庙上香"],
+    ["c4-b-youshou","击败「右手虫」",["boss","主线"]],
+    "岔路口走左边的桥"
+  ]},
+  { n:"堕龙壁", gs:52, s:[
+    ["c4-sh-duolong","堕龙壁土地庙上香"],
+    ["c4-b-xiaohuanglong","击败四渎龙「小黄龙」",["boss","四渎龙"]],
+    ["c4-tal-3","进洞往高处走，揭下第 3 张符纸",["side","紫符 3/4"]],
+    "接着是一段较长的过场"
+  ]}
+]},
+{ r:"盘丝洞 · 底层", sub:"底层 · 若仙庵 · 濯垢泉 · 万慈窟", rk:[["rt-duolong","龙","frost"]], st:[
+  { n:"底层", gs:53, s:[
+    ["c4-sh-diceng","底层土地庙上香"],
+    ["c4-m-diceng","土地庙附近钻过狭缝，右边坐【打坐蒲团】",["med","打坐 3/6"]],
+    ["c4-b-boligebo","击败「波里个波」",["boss","支线"]]
+  ]},
+  { n:"若仙庵", gs:54, s:[
+    ["c4-sh-ruoxian","若仙庵土地庙上香"],
+    ["c4-b-bajie","两次击败「猪八戒」",["boss","主线"]]
+  ]},
+  { n:"濯垢泉", gs:55, s:[
+    ["c4-sh-zhuogou","濯垢泉土地庙上香"],
+    ["c4-i-xingyun","水池边的佛头上拿五蕴之一【行蕴】",["side","五蕴"]]
+  ]},
+  { n:"万慈窟", gs:56, s:[
+    "万慈窟土地庙上香",
+    ["c4-b-zizhuer","击败「紫蛛儿」",["boss","主线"]]
+  ]}
+]},
+{ r:"黄花观 · 前院", sub:"山道 · 虎蛇虫林 · 观门", rk:[["rt-huanghua","观","sand"]], st:[
+  { n:"山道", gs:57, s:[
+    ["c4-sh-shandao","黄花观山道土地庙上香"]
+  ]},
+  { n:"虎蛇虫林", gs:58, s:[
+    "虎蛇虫林土地庙上香",
+    ["c4-m-hushe","左边悬崖边坐【打坐蒲团】",["med","打坐 4/6"]],
+    ["c4-b-chongzongbing","击败「虫总兵」",["boss","支线"]]
+  ]},
+  { n:"观门", gs:59, warn:"点亮金光苑土地庙后先别往里打，先去完成隐·紫云山。", s:[
+    ["c4-sh-guanmen","观门土地庙上香，进入院子"],
+    ["c4-i-vine2","观门前枯树采【落伽香藤】",["item","香藤"]],
+    ["c4-m-guanmen","院子右边坐【打坐蒲团】，葫芦仙人也在这里",["med","打坐 5/6"]],
+    ["c4-sh-jinguang","点亮金光苑土地庙",["warn","先做隐藏"]]
+  ]}
+]},
+{ r:"隐·紫云山", sub:"隐藏关卡 · 真结局 4/5", hid:1, rk:[["rt-ziyun1","蝎","ember"],["rt-ziyun2","针","silk"]], st:[
+  { n:"入口", gs:60, s:[
+    ["c4-b-heishou2","第二次击败「黑手道人」，进入隐·紫云山",["boss","入口"]],
+    "和树上的红蛇对话"
+  ]},
+  { n:"千花谷 · 绕仙居", gs:60, warn:"毒敌大王可以不打——不打的话他会在晦月魔君战帮你；想拿他的【彩玉葫芦】就在晦月之前先打他。", s:[
+    ["c4-sh-qianhua","千花谷土地庙上香"],
+    ["c4-sh-raoxian","绕仙居土地庙上香"],
+    ["c4-m-ziyun","附近高地上坐【打坐蒲团】",["med","打坐 6/6"]],
+    ["c4-b-dudi","（可选）击败「毒敌大王」",["boss","可选"]],
+    ["c4-i-caiyu","击败毒敌大王后拿到【彩玉葫芦】",["item","葫芦"]]
+  ]},
+  { n:"落花庄", gs:61, s:[
+    ["c4-sh-luohua","落花庄土地庙上香"],
+    "遇到糜道人，接下任务",
+    "在附近刷道士，直到掉落【藕雹】",
+    ["c4-b-midaoren","把藕雹交给糜道人，然后击败他",["boss","支线"]],
+    ["c4-i-vine3","落花庄枯树采【落伽香藤】",["item","香藤"]]
+  ]},
+  { n:"巢云顶", gs:62, s:[
+    ["c4-sh-chaoyun","巢云顶土地庙上香"],
+    ["end-huiyue","击败「晦月魔君」",["boss","真结局 4/5"]],
+    ["c4-i-xiuhua","拿到法宝【绣花针】（章末妖王的克星）",["item","法宝"]]
+  ]}
+]},
+{ r:"黄花观 · 金光苑", sub:"第 4 张符纸 · 章末", rk:[["rt-simei","鹤","ember"],["rt-baiyan","目","sand"]], st:[
+  { n:"金光苑", gs:63, warn:"第 4 张符纸在天王殿，揭下后会触发剧情。", s:[
+    "缩地回金光苑土地庙",
+    ["c4-tal-4","天王殿揭下第 4 张符纸",["side","紫符 4/4"]],
+    ["c4-b-wanglingguan","击败「王灵官」，见到鹤仙人",["boss","支线"]],
+    ["c4-i-jiuzhuan","旁屋金盒拿【九转金丹】",["item","金丹"]],
+    "进如意画轴把琴螂原体交给辰龙；再喂小琴螂吃 3 个茧圆（盘丝洞里刷茧掉落），得琴螂仙精魄",
+    "回金光苑土地庙，装备绣花针",
+    ["c4-b-baiyan","击败章末妖王「百眼魔君」",["boss","章末"]],
+    "（可选）回到第二次打黑手道人的地方，穿过旁边的门，大树旁有一块墓碑"
+  ]}
+]}
+];
+renderRouteV14("c4RouteList", ROUTE_V14, function(rg){ return (rg.rk || []).map(function(k){ return bindRealPic(k[0], hdSceneArt(rg.r.split(" · ")[0], rg.sub || "", k[1], k[2]), rg.r, "B站悟空Wiki", W4_URL); }); }, "ch4");
 
 var c4Bosses = [
   { id:"c4-b-erjie", wiki:"二姐", cat:"main", spirit:1, glyph:"二", tone:"silk", name:"二姐", tier:"头目 · 主线", area:"兰喜村·朱家大院", quest:"喜宴截杀", reward:"二姐精魄、开启盘丝洞入口", diff:2, tips:["毒液喷射前摇明显，绕侧身定身配合身外身法轻松速杀。"], build:[["法术","定身法 + 身外身法"],["抗性","度瘴散解毒"]] },
@@ -3329,7 +3590,7 @@ var gw4 = document.getElementById("c4GourdWine");
 
 var c4ml = document.getElementById("c4MedList");
 [
-  ["c4-m-suiyu","崖","① 盘丝洞·上层崖岸","上层土地庙前行左转悬崖凉亭边。"],
+  ["c4-m-suiyu","池","① 盘丝洞·碎玉池","碎玉池土地庙旁的水中。"],
   ["c4-m-zhongceng","窟","② 盘丝洞·中层洞窟","中层破茧高台旁隐蔽洞窟内。"],
   ["c4-m-diceng","泉","③ 盘丝洞·底层岩台","底层通往若仙庵/濯垢泉途中左侧岩台。"],
   ["c4-m-hushe","松","④ 黄花观·虎蛇虫林","山道通往观门途中松树石台下。"],
@@ -3420,7 +3681,7 @@ initMap({
     {"id": "c4-tal-2", "type": "warn", "x": 484, "y": 462, "n": "紫色符纸 ②", "a": "盘丝洞绝想崖", "d": "右手虫前石碑，四妹支线 2/4。", "sx": 445, "sy": 325, "chart": "ch4-map-mid", "sleft": true},
     {"id": "c4-tal-3", "type": "warn", "x": 945, "y": 592, "left": 1, "n": "紫色符纸 ③", "a": "盘丝洞堕龙壁", "d": "堕龙壁后方岔路石碑，四妹支线 3/4。", "hidden": 1, "sx": 655, "sy": 625, "chart": "ch4-map-bot", "sleft": false},
     {"id": "c4-tal-4", "type": "warn", "x": 458, "y": 124, "left": 1, "n": "紫色符纸 ④（王灵官）", "a": "黄花观金光苑左院", "d": "【杀百眼前必撕！】触发王灵官与鹤仙人剧情 + 九转金丹！", "card": 1, "major": 1, "sx": 365, "sy": 355, "chart": "ch4-map-huanghua", "sleft": true},
-    {"id": "c4-m-suiyu", "type": "med", "x": 278, "y": 492, "left": 1, "n": "打坐① 上层崖岸", "a": "盘丝洞上层", "d": "上层土地庙左转悬崖凉亭边，+1 灵光点。", "sx": 355, "sy": 655, "chart": "ch4-map-top", "sleft": true},
+    {"id": "c4-m-suiyu", "type": "med", "x": 278, "y": 492, "left": 1, "n": "打坐① 碎玉池", "a": "盘丝洞碎玉池", "d": "碎玉池土地庙旁的水中，+1 灵光点。", "sx": 355, "sy": 655, "chart": "ch4-map-top", "sleft": true},
     {"id": "c4-m-zhongceng", "type": "med", "x": 392, "y": 322, "left": 1, "n": "打坐② 中层洞窟", "a": "盘丝洞中层", "d": "破茧高台旁隐蔽洞窟内，+1 灵光点。", "sx": 375, "sy": 525, "chart": "ch4-map-mid", "sleft": true},
     {"id": "c4-m-diceng", "type": "med", "x": 432, "y": 552, "left": 1, "n": "打坐③ 底层岩台", "a": "盘丝洞底层", "d": "底层通往若仙庵途中左侧岩台，+1 灵光点。", "sx": 415, "sy": 625, "chart": "ch4-map-bot", "sleft": true},
     {"id": "c4-m-hushe", "type": "med", "x": 668, "y": 308, "n": "打坐④ 虎蛇虫林", "a": "黄花观山道", "d": "山道通往观门途中松树石台，+1 灵光点。", "sx": 585, "sy": 715, "chart": "ch4-map-huanghua", "sleft": false},
