@@ -989,6 +989,28 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .rt-hide-done .rt-task.done{display:none}
 .rt-hide-done .rt-stage.complete .rt-steps,.rt-hide-done .rt-stage.complete .warn-banner{display:none}
 .rt-k{color:var(--gold);font-weight:700}
+.rt-need{margin:4px 0 2px 24px;padding:6px 10px;border-left:3px solid var(--seal);background:var(--seal-soft);border-radius:0 4px 4px 0;font-size:14px;line-height:1.65;color:var(--ink);max-width:40em}
+.rt-go .rt-need{margin-left:0}
+.rt-need b{color:var(--seal);margin-right:8px;font-weight:700}
+.rt-task.done .rt-need{opacity:.55}
+.rt-shots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px 24px}
+.rt-go .rt-shots{margin-left:0}
+.rt-shots .fig.rt-shot{width:200px;aspect-ratio:16/9}
+.rt-shots .fig.rt-shot figcaption{font-size:12px;padding:12px 7px 5px}
+.rt-shots .fig.broken{width:200px;min-height:70px}
+@media (max-width:520px){.rt-shots .fig.rt-shot,.rt-shots .fig.broken{width:calc(50% - 4px)}}
+.rt-miss{margin:12px 0 0;border-top:1px dashed var(--line-strong);padding-top:10px}
+.rt-miss summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:revert}
+.rt-miss summary b{font-family:var(--med);font-weight:400;font-size:16px;color:var(--seal);letter-spacing:.04em}
+.rt-miss-n{font-size:12.5px;color:var(--smoke)}
+.rt-miss-list{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:6px;max-width:58em}
+.rt-miss-list li{font-size:14px;line-height:1.6}
+.rt-miss-list li.done{opacity:.5}
+.rt-miss-list li.done .rt-miss-t{text-decoration:line-through;text-decoration-color:var(--seal)}
+.rt-miss-a{color:var(--ink);text-decoration:none}
+.rt-miss-a:hover .rt-miss-t,.rt-miss-a:focus-visible .rt-miss-t{color:var(--gold)}
+.rt-miss-w{color:var(--smoke);font-size:12.5px;margin-right:8px}
+.rt-miss-need{margin:1px 0 0;color:var(--ink-2);font-size:13.5px}
 .story-intro{color:var(--ink-2);margin:0 0 16px}
 .spoil .btn[aria-expanded="false"]{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
 </style>
@@ -1329,7 +1351,7 @@ var CHAPTER_IDS = {
     "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
     "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
     "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
-    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin","r-mage"
   ],
   ch2: [
     "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
@@ -1341,7 +1363,7 @@ var CHAPTER_IDS = {
     "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
     "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
     "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
-    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2"
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2","c2-r-rat","c2-r-rat2","c2-i-xingjiu","c2-r-pig1","c2-r-gu1","c2-r-gu2","c2-r-gu3"
   ],
   ch3: [
     "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
@@ -1355,7 +1377,7 @@ var CHAPTER_IDS = {
     "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
     "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
     "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
-    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang"
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang","c3-i-xiangyun","c3-i-vine1","c3-i-vine2","c3-i-vine3","c3-i-worm1","c3-i-worm2","c3-i-guilei","c3-i-mage","c3-i-baihu","c3-r-anshenfa","c3-r-douli1","c3-r-douli2","c3-r-baifo","c3-r-fox","c3-r-zhang"
   ],
   ch4: [
     "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
@@ -1368,7 +1390,7 @@ var CHAPTER_IDS = {
     "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
     "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
     "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
-    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi"
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi","c4-i-worm1","c4-i-worm2","c4-i-worm3","c4-i-vine4","c4-i-miaoxian","c4-i-cocoon1","c4-i-cocoon2","c4-i-cocoon3","c4-s-qinlang"
   ],
   ch5: [
     "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
@@ -1381,7 +1403,7 @@ var CHAPTER_IDS = {
     "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
-    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui","c5-i-dingyan","c5-r-haofu2","c5-s-xinghong","c5-i-worm2"
   ],
   ch6: [
     "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
@@ -3194,9 +3216,35 @@ function gsUrl(p){
   var n = String(p).split(",")[0];
   return "https://www.gamersky.com/handbook/202408/1803231" + (n === "1" ? "" : "_" + n) + ".shtml";
 }
+var GS_IMG = {
+  A:"https://img1.gamersky.com/image2024/08/20240822_ax_156_1/",
+  B:"https://img1.gamersky.com/image2024/08/20240823_ax_156_1/",
+  C:"https://img1.gamersky.com/image2024/08/20240823_ax_156_2/",
+  D:"https://img1.gamersky.com/image2024/08/20240823_ax_156_3/",
+  E:"https://img1.gamersky.com/image2024/08/20240831_ax_156_1/",
+  F:"https://img1.gamersky.com/image2024/08/20240824_ax_156_1/",
+  G:"https://img1.gamersky.com/image2024/08/20240824_ax_156_2/",
+  H:"https://img1.gamersky.com/image2024/08/20240825_ax_156_1/",
+  I:"https://img1.gamersky.com/image2024/08/20240825_ax_156_2/",
+  J:"https://img1.gamersky.com/image2024/08/20240826_ax_156_1/",
+  K:"https://img1.gamersky.com/image2024/08/20240819_ax_156_2/",
+  L:"https://img1.gamersky.com/image2024/08/20240831_ax_156_2/",
+  M:"https://img1.gamersky.com/image2024/08/20240821_ax_156_2/",
+  N:"https://img1.gamersky.com/image2024/08/20240828_ax_156_1/",
+  O:"https://img1.gamersky.com/image2024/08/20240827_ax_156_1/",
+  P:"https://img1.gamersky.com/image2024/08/20240831_ax_156_5/",
+  Q:"https://img1.gamersky.com/image2024/08/20240821_ax_156_1/"
+};
+function gsShot(code, cap, page){
+  /* code 形如 "B1663"（前缀字母 = 图床目录，后面是文件号），也可直接给完整 URL */
+  var full, thumb;
+  if (/^https?:/.test(code)) { full = code; thumb = code; }
+  else { var base = GS_IMG[code.charAt(0)], n = code.slice(1); full = base + n + ".jpg"; thumb = base + n + "_S.jpg"; }
+  return pic(thumb, cap, "游民星空", page ? gsUrl(page) : "https://www.gamersky.com/handbook/202408/1803231.shtml", full, "rt-shot", full);
+}
 function renderRouteV14(listId, data, mkPics, chKey){
   var host = document.getElementById(listId); if (!host) return;
-  var tasks = [], stages = [], no = 0, nextTarget = null;
+  var tasks = [], stages = [], conds = [], no = 0, nextTarget = null;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var tools = el("div", { cls:"rt-tools" });
@@ -3247,20 +3295,36 @@ function renderRouteV14(listId, data, mkPics, chKey){
       if (stg.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 注意：</b>" + stg.warn }));
       var steps = el("ol", { cls:"rt-steps" });
       var ids = [];
+      function addShots(row, ims){
+        if (!ims || !ims.length) return;
+        var box = el("div", { cls:"rt-shots" });
+        ims.forEach(function(im){ box.appendChild(gsShot(im[0], im[1] || "", stg.gs)); });
+        row.appendChild(box);
+      }
+      function addNeed(row, need){
+        if (!need) return;
+        row.appendChild(el("div", { cls:"rt-need" }, [ el("b", { text:"条件" }), need ]));
+      }
       stg.s.forEach(function(x){
-        if (typeof x === "string") {
-          steps.appendChild(el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), x ]));
+        if (typeof x === "string" || (x && x.go)) {
+          var gtxt = typeof x === "string" ? x : x.go;
+          var gli = el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), gtxt ]);
+          if (x && x.need) addNeed(gli, x.need);
+          if (x && x.im) addShots(gli, x.im);
+          steps.appendChild(gli);
           return;
         }
-        var r, rIds;
-        if (Object.prototype.toString.call(x) === "[object Array]") {
-          rIds = [x[0]];
-          r = el("li", { cls:"rt-task" });
+        var r, rIds, need = null, ims = null, label = "";
+        if (Object.prototype.toString.call(x) === "[object Array]" || (x && x.id)) {
+          var o = x.id ? x : { id:x[0], t:x[1], tag:x[2], need:x[3] };
+          rIds = [o.id]; need = o.need; ims = o.im; label = o.t;
+          r = el("li", { cls:"rt-task" + (need ? " rt-cond" : "") });
           var lab = el("label");
-          lab.appendChild(check(x[0]));
-          var tx = el("span", { text:x[1] });
-          if (x[2]) tx.appendChild(el("span", { cls:"tag t-" + x[2][0], text:x[2][1] }));
+          lab.appendChild(check(o.id));
+          var tx = el("span", { text:o.t });
+          if (o.tag) tx.appendChild(el("span", { cls:"tag t-" + o.tag[0], text:o.tag[1] }));
           lab.appendChild(tx); r.appendChild(lab);
+          addNeed(r, need); addShots(r, ims);
         } else {
           rIds = x.ids.map(function(p){ return p[0]; });
           r = el("li", { cls:"rt-task rt-multi" });
@@ -3274,9 +3338,13 @@ function renderRouteV14(listId, data, mkPics, chKey){
           });
           r.appendChild(mini);
           if (x.tag) r.appendChild(el("span", { cls:"tag t-" + x.tag[0], text:x.tag[1] }));
+          need = x.need; label = x.t;
+          if (need) r.classList.add("rt-cond");
+          addNeed(r, need); addShots(r, x.im);
         }
         rIds.forEach(function(i){ ids.push(i); });
         tasks.push({ ids:rIds, row:r, stage:li });
+        if (need) conds.push({ row:r, ids:rIds, t:label, need:need, where:rg.r + " · " + stg.n });
         steps.appendChild(r);
       });
       li.appendChild(steps);
@@ -3290,7 +3358,27 @@ function renderRouteV14(listId, data, mkPics, chKey){
     host.appendChild(sec);
   });
 
+  var condItems = [];
+  if (conds.length) {
+    var det = el("details", { cls:"rt-miss", open:"open" });
+    det.appendChild(el("summary", null, [ el("b", { text:"本回有前置条件 / 容易错过的项目" }), el("span", { cls:"rt-miss-n", text:conds.length + " 项" }) ]));
+    var mol = el("ol", { cls:"rt-miss-list" });
+    conds.forEach(function(c){
+      var a = el("a", { href:"#", cls:"rt-miss-a" }, [ el("span", { cls:"rt-miss-w", text:c.where }), el("span", { cls:"rt-miss-t", text:c.t }) ]);
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        c.row.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"center" });
+        c.row.classList.remove("rt-hl"); void c.row.offsetWidth; c.row.classList.add("rt-hl");
+      });
+      var mli = el("li", null, [ a, el("p", { cls:"rt-miss-need", text:c.need }) ]);
+      mol.appendChild(mli); condItems.push({ li:mli, ids:c.ids });
+    });
+    det.appendChild(mol);
+    tools.appendChild(det);
+  }
+
   function upd(){
+    condItems.forEach(function(c){ c.li.classList.toggle("done", c.ids.every(isDone)); });
     nextTarget = null;
     tasks.forEach(function(t){
       var d = t.ids.every(isDone);
@@ -3326,125 +3414,167 @@ function renderRouteV14(listId, data, mkPics, chKey){
 }
 
 var ROUTE_V14 = [
-{ r:"雪山径", sub:"披霜道 · 照鉴湖", rk:[["rt-xueshan","雪","frost"]], st:[
+{ r:"雪山径", sub:"披霜道 · 照鉴湖", st:[
   { n:"披霜道", gs:26, s:[
-    ["c3-sh-pishuang","披霜道土地庙上香"],
-    ["c3-b-chikao","第一次击败「赤尻马猴」",["boss","马猴 1/3"]],
-    "继续往前会遇到小西天的土地，和他对话"
+    { go:"走出满是佛像的洞之前回头看，有个宝箱（旁边水池里可能捡到泡酒物「嫩玉藕」）", im:[["K19035","佛像洞出口"]] },
+    { id:"c3-sh-pishuang", t:"出洞后披霜道土地庙上香（解锁赭黄套装）", im:[["K19162","披霜道土地庙"]] },
+    { go:"（可选）回去找戌狗买丹方「益气膏」，找申猴买宝莲玉葫芦、霹雳角、落伽香藤、三冬虫——之后在别处也能买" },
+    { go:"走雪路上山，右边小亭子旁有条岔路，也搜一下", im:[["K19188","右边小亭子旁的岔路"]] },
+    { id:"c3-b-chikao", t:"上山第一次击败「赤尻马猴」（打到最后他会逃走）", tag:["boss","马猴 1/3"] },
+    { go:"继续上山到寺门口（左边有棺材），进门搜院子，然后走左边的路上去", im:[["K19226","寺门口"],["K19246","院子左边的路"]] },
+    { go:"走过木地板，打前面的小怪得精魄「巡山鬼」，关着的大门旁有宝箱；再回到木地板，走右边的路下去", im:[["K19302","木地板和右边的路"]] },
+    { go:"先搜周围（左边亭子里有宝箱），再过桥到中间的台地，会触发小西天土地的剧情", im:[["K19349","中间的台地"]] }
   ]},
   { n:"照鉴湖", gs:27, s:[
-    ["c3-sh-zhaojian","照鉴湖土地庙上香"],
-    ["c3-m-zhaojian","湖岸边的树下坐【打坐蒲团】",["med","打坐 1/5"]],
-    ["c3-i-kunlong","沿湖岸走到最右边尽头，开箱拿泡酒物【困龙须】",["item","泡酒物"]],
-    ["c3-b-kangjinlong","湖面上击败「亢金龙」，随后会被抓进浮屠界",["boss","主线"]]
+    { id:"c3-sh-zhaojian", t:"照鉴湖土地庙上香；先搜湖岸两侧，最后再进湖", im:[["K19402","照鉴湖土地庙"]] },
+    { go:"湖岸右边走到头有棵梨树（可能掉交梨种子）；左边很多僵尸的地方有棺材", im:[["K19437","右边的梨树"],["K19462","左边的棺材"]] },
+    { id:"c3-m-zhaojian", t:"中间的树下坐【打坐蒲团】", tag:["med","打坐 1/5"], im:[["K19480","中间的树下"]] },
+    { id:"c3-b-kangjinlong", t:"进湖触发剧情，击败「亢金龙」——它飞到空中放闪电时别停在原地", tag:["boss","主线"], im:[["K19533","亢金龙"],["K19565","空中放闪电"]] }
   ]}
 ]},
-{ r:"浮屠界 · 牢狱", sub:"下层 · 上层 · 轮藏", rk:[["rt-futu","灯","ember"]], st:[
-  { n:"下层", gs:28, warn:"浮屠界一共有 9 只掌灯狱使（提灯的红眼小怪），全部击杀才能拿到珍玩【吉祥灯】；轮藏回头跳崖那几只最容易漏。", s:[
-    "醒来后先和隔壁牢房的小张太子对话",
-    ["c3-sh-xiaceng","下层土地庙上香"],
-    { t:"一层击杀掌灯狱使", ids:[["c3-lan-1","①"],["c3-lan-2","②"],["c3-lan-3","③"],["c3-lan-4","④"]], tag:["side","吉祥灯"] }
+{ r:"浮屠界 · 牢狱", sub:"下层 · 上层 · 轮藏", st:[
+  { n:"下层", gs:28, warn:"牢里的提灯狱卒（掌灯狱使）一共 9 只：一楼 4 只、三楼 4 只、顶层藏着 1 只。一定要在打魔将·妙音之前全部打死——妙音一死它们就消失，图鉴和掉落都补不了。", s:[
+    { go:"走出牢房，和隔壁牢房的神秘人（小张太子）反复对话；记住门上有紫色圆圈封印的牢房，之后能开", im:[["K19642","隔壁牢房"]] },
+    { ids:[["c3-lan-1","①"],["c3-lan-2","②"],["c3-lan-3","③"],["c3-lan-4","④"]], t:"一楼的 4 只掌灯狱使", tag:["warn","妙音前必杀"], need:"打完魔将·妙音后狱使会全部消失。", im:[["K19771","掌灯狱使"]] },
+    { id:"c3-sh-xiaceng", t:"往前还有一间锁着的牢房；遇到下层土地庙上香，然后左拐从里面继续走", im:[["K19804","下层土地庙"]] },
+    { go:"牢房里外两层都搜，一直走到头遇到楼梯（背后走到头有棺材）；楼梯下佛像前桌上拿珍玩「细磁茶盂」，上二楼", im:[["K19885","楼梯下的佛像"]] },
+    { go:"二楼出门先左拐：牢房里有棺材，走到头可以跳洞回一楼；再回二楼出门右拐继续", im:[["K19987","二楼出门"]] },
+    { go:"二楼也有锁着的牢房；往前过木桥、穿隧道，找到上三楼的楼梯——先探完二楼（外面有宝箱）再上去", im:[["K110019","二楼木桥"],["K110064","上三楼的楼梯"]] }
   ]},
   { n:"上层", gs:29, s:[
-    ["c3-sh-shangceng","上到三楼，上层土地庙上香"],
-    ["c3-lan-5","二层击杀掌灯狱使 ⑤",["side","吉祥灯"]],
-    ["c3-b-lianyan","从上层土地庙旁边的洞跳下去，击败「魔将·莲眼」，所有牢门随之打开",["boss","四魔将"]],
-    ["c3-i-huizhe","回牢房和小张太子对话；旁边鼠妖尸体胸前插着刀，拔出来得变身【灰蛰】",["item","变身"]]
+    { id:"c3-sh-shangceng", t:"三楼上层土地庙上香" },
+    { id:"c3-b-lianyan", t:"从土地庙左边的洞跳下去（先落到中间房檐，再跳到底），击败「魔将·莲眼」：珍玩「耐雪枝」和神魂·四将", tag:["boss","四魔将"], im:[["K110132","左边的洞"],["K110134","先跳到房檐"]] },
+    { go:"出去回到二楼木桥处：之前锁着的牢门现在能开了，进去打怪得精魄「夜叉奴」，还有棺材；再回一楼把另外三间锁着的牢房搜完", im:[["K110206","回到二楼木桥"],["K110249","锁着的牢房"]] },
+    { id:"c3-i-huizhe", t:"一楼和小张太子反复对话；他旁边地上的尸体胸前插着刀，拔出来得变身【灰蛰】", tag:["item","变身"], need:"这具尸体是第二回躲在沙门村房子里的那只鼠妖。如果这里没有尸体，说明第二回没和他对话完：回沙门村对话后刷新再来；或者做完四魔将任务后去沙门村触发对话，再到牢房二楼打他拿。", im:[["K110410","小张太子和尸体"]] },
+    { go:"回三楼土地庙继续，附近牢房有棺材；往前过木桥，左边的洞可以直接跳进去，采蘑菇出来的怪掉精魄「菇男」", im:[["K110441","三楼牢房"],["K110487","左边的洞"]] },
+    { ids:[["c3-lan-5","⑤"],["c3-lan-6","⑥"],["c3-lan-7","⑦"],["c3-lan-8","⑧"]], t:"三楼的 4 只掌灯狱使", tag:["warn","妙音前必杀"] },
+    { go:"找到上四楼的楼梯，先探完三楼（尽头牢房有宝箱）；上四楼先往前走到头开宝箱，再出来走斜木桥上顶楼", im:[["K110539","上四楼的楼梯"],["K110573","斜木桥"]] },
+    { go:"走上斜木桥后先往右，走到头跳下去，进入一片没去过的牢房：两口棺材、精魄「戒刀僧」", im:[["K110605","顶楼先往右"]] },
+    { id:"c3-i-worm1", t:"这片隐藏牢房里拿【三冬虫】", tag:["item","三冬虫"] },
+    { id:"c3-lan-9", t:"击败藏在这里的最后一只掌灯狱使 ⑨", tag:["warn","最容易漏"], need:"要在打魔将·妙音之前来。" },
+    { id:"c3-lan-all", t:"9 只全部击杀后掉落珍玩【吉祥灯】", tag:["item","珍玩"], need:"9 只掌灯狱使必须全部在妙音死之前打掉。", im:[["L11","隐藏牢房"]] }
   ]},
   { n:"轮藏", gs:30, s:[
-    ["c3-sh-lunzang","轮藏土地庙上香"],
-    { t:"三层与轮藏回头跳崖处击杀掌灯狱使", ids:[["c3-lan-6","⑥"],["c3-lan-7","⑦"],["c3-lan-8","⑧"],["c3-lan-9","⑨"]], tag:["side","吉祥灯"] },
-    ["c3-lan-all","9 只全清，拿到珍玩【吉祥灯】",["item","珍玩"]],
-    ["c3-b-miaoyin","击败「魔将·妙音」",["boss","四魔将"]]
+    { id:"c3-sh-lunzang", t:"回到斜木桥左边，轮藏土地庙上香" },
+    { id:"c3-b-miaoyin", t:"过石桥进中间的圆筒，击败「魔将·妙音」，得神魂·一将", tag:["boss","四魔将"], need:"打之前确认 9 只掌灯狱使都清完了。", im:[["K110655","圆筒"]] },
+    { go:"出圆筒过石桥到经筒外土地庙；左右两边都搜（左边走到头的缺口也能跳回隐藏牢房，但狱使已经没了）", im:[["K110728","经筒外土地庙"],["K110812","左边的缺口"]] }
   ]}
 ]},
-{ r:"浮屠界 · 出狱", sub:"经筒外 · 冲寒道 · 浮屠塔 · 安身寺", rk:[["rt-fututa","塔","frost"]], st:[
+{ r:"浮屠界 · 出狱", sub:"经筒外 · 冲寒道 · 浮屠塔 · 安身寺", st:[
   { n:"经筒外", gs:31, s:[
-    ["c3-sh-jingtong","经筒外土地庙上香"],
-    ["c3-i-taiyi","穿过山洞，供桌上拿【太乙紫金丹】",["item","金丹"]],
-    ["c3-m-bingya","路边围栏后面（打破木栅栏下去）坐【打坐蒲团】",["med","打坐 2/5"]]
+    { id:"c3-sh-jingtong", t:"经筒外土地庙上香" },
+    { id:"c3-i-vine1", t:"进山洞，有水池，角落的树上采【落伽香藤】", tag:["item","香藤"], im:[["K110860","水池角落的树"]] },
+    { id:"c3-i-taiyi", t:"穿过山洞，路边小盒子里拿【太乙紫金丹】", tag:["item","金丹"] },
+    { id:"c3-m-bingya", t:"先别往前：翻过小盒子后面的围栏，往里走到头坐【打坐蒲团】", tag:["med","打坐 2/5"], im:[["K110925","小盒子后面的围栏"]] },
+    { go:"往前到岔路口：先右拐上去打一群怪，再走左边上长阶梯，到冲寒道土地庙", im:[["K110975","岔路口"]] }
   ]},
   { n:"冲寒道 · 浮屠塔", gs:32, s:[
-    "冲寒道土地庙上香：右边通往浮屠塔，左边通往安身寺",
-    ["c3-sh-fututa","先往右点亮浮屠塔土地庙（隐藏结局的入口就在这里，记住它）",["side","真结局入口"]]
+    { go:"冲寒道土地庙上香；雪坡分上下两条路，先往右下" },
+    { id:"c3-sh-fututa", t:"过桥一直往前进浮屠塔大门，点亮浮屠塔土地庙（隐藏结局的入口在这里）", tag:["side","真结局入口"], im:[["K111068","往右下的路"],["K111125","浮屠塔大门"]] },
+    { go:"缩地回冲寒道，再走左边往上去安身寺" }
   ]},
   { n:"安身寺", gs:33, s:[
-    ["c3-sh-anshen","往左进入安身寺：遇到葫芦仙人，第二次击败「赤尻马猴」",["boss","马猴 2/3"]],
-    "继续前进，前往苦海"
+    { go:"岔路口走右边上长阶梯（右边有棺材）；左边雪地一路上山也能到，两边都可以探", im:[["K111214","两条路"]] },
+    { id:"c3-sh-anshen", t:"安身寺土地庙上香", im:[["K111245","安身寺土地庙"]] },
+    { go:"另一边雪地也有棺材；上山石台上打长翅膀拿扇子的怪，得精魄「隼居士」；过桥开宝箱拿虚空结", im:[["K111295","石台上的怪"],["K111327","过桥的宝箱"]] },
+    { id:"c3-r-anshenfa", t:"进安身寺第二次击败赤尻马猴，葫芦仙人教你【安身法】", tag:["warn","马猴 2/3"], need:"安身法后面在罪业塔林救斗笠和尚必须用到。", im:[["K111359","安身寺"]] },
+    { go:"房子左侧有宝箱，往前触发剧情，前往苦海", im:[["K111381","往前触发剧情"]] }
   ]}
 ]},
-{ r:"苦海", sub:"龟岛 · 苦海北岸 · 如意画轴 · 戒语廊", rk:[["rt-kuhai","龟","jade"]], st:[
+{ r:"苦海", sub:"龟岛 · 苦海北岸 · 如意画轴 · 戒语廊", st:[
   { n:"龟岛", gs:34, s:[
-    ["c3-b-kangjinxing","击败「亢金星君」",["boss","主线"]],
-    ["c3-sh-guidao","龟岛土地庙上香"],
-    ["c3-b-qingbeilong","击败岛边钓鱼的四渎龙「青背龙」",["boss","四渎龙"]],
-    ["c3-i-bioujd","龟岛边缘往下跳两层，拿【碧藕金丹】",["item","金丹"]]
+    { id:"c3-b-kangjinxing", t:"击败「亢金星君」，得龙珠；八戒往龟头方向走了，先探龟岛两侧再去找他", tag:["boss","主线"] },
+    { id:"c3-sh-guidao", t:"回头往下，龟岛土地庙上香（解锁龙鳞套装）", im:[["K111488","龟岛土地庙"],["https://img1.gamersky.com/upimg/pic/2024/12/24/origin_202412242042244555.jpg","龟岛地图"]] },
+    { id:"c3-b-qingbeilong", t:"土地庙附近的悬崖边（龟岛右侧）有只龙在钓鱼：击败四渎龙「青背龙」，开宝箱拿泡酒物「十二重楼胶」", tag:["boss","四渎龙"], need:"需要第二回拿到的【飞龙鳞片】。", im:[["K111566","钓鱼的青背龙"],["K111568","宝箱"]] },
+    { go:"龟岛两侧的下层藏着棺材（左边 2 个、右边 1 个）", im:[["K111590","下层的棺材"]] },
+    { id:"c3-i-bioujd", t:"左侧下层供桌上拿【碧藕金丹】", tag:["item","金丹"], im:[["K111622","左侧下层供桌"]] },
+    { go:"搜完到龟头处和八戒对话，触发剧情", im:[["K111648","龟头"]] }
   ]},
-  { n:"苦海北岸", gs:35, warn:"打完无量蝠要调查蛇将骸骨，等龟将落泪后回到它身边捡【龟泪】，走太早会错过。", s:[
-    ["c3-sh-beian","苦海北岸土地庙上香"],
-    ["c3-b-chenlong","往左击败「辰龙」，顺手救下斗笠和尚",["boss","支线"]],
-    ["c3-i-lanqiao","左边破庙的石塔下拾神酒【蓝桥风月】",["item","神酒"]],
-    ["c3-b-wuliangfu","往右击败「无量蝠」→ 调查蛇将骸骨 → 回龟将身边捡【龟泪】",["boss","龟泪"]],
-    "找戌狗拿药，回来交给辰龙"
+  { n:"苦海北岸", gs:35, warn:"这一段八戒跟着你，很多 NPC 和事件有他的对话，事后回来补就听不到了。土地庙出发三条路：先左、再右，最后往前。", s:[
+    { id:"c3-sh-beian", t:"苦海北岸土地庙上香", im:[["K111681","苦海北岸土地庙"],["K111870","苦海北岸简图"]] },
+    { id:"c3-i-kunlong", t:"（可选）缩地回照鉴湖：之前打亢金龙的湖面上，右边边缘一棵枯树下拿泡酒物【困龙须】", tag:["item","泡酒物"], need:"游民是在到达苦海北岸之后才回去拿的。", im:[["M143","湖面右边的枯树"]] },
+    { go:"先往左，远处有座庙门（等下去），先到海边", im:[["K111860","三条路"]] },
+    { id:"c3-b-chenlong", t:"海边和八戒一起击败「辰龙」，他会喊着要戌狗的丹药；旁边码头有宝箱", tag:["boss","支线"], im:[["K111913","海边"],["K111945","码头宝箱"]] },
+    { id:"c3-r-douli1", t:"往前经过庙门，从妖怪手里救下斗笠和尚，反复对话", tag:["side","瓜田 1/3"], need:"瓜田隐藏关卡的第一步，别跳过。" },
+    { id:"c3-i-lanqiao", t:"左边水池边有棺材，另一边拿酒【蓝桥风月】（能同时泡三个泡酒物）", tag:["item","神酒"], im:[["K112016","水池边"],["K112018","蓝桥风月"]] },
+    { go:"回土地庙走右边：海岸边有棺材，见到蛇将的骸骨", im:[["K112045","蛇将骸骨"]] },
+    { id:"c3-b-wuliangfu", t:"和八戒一起击败「无量蝠」，然后调查蛇将骸骨", tag:["boss","支线"], im:[["K112075","调查骸骨"]] },
+    { id:"c3-i-guilei", t:"回到龟将身边，捡起泡酒物【龟泪】", tag:["item","泡酒物"], need:"要先打完无量蝠并调查蛇将骸骨，龟将落泪后才有。", im:[["K112108","龟将身边"]] },
+    { id:"c3-i-vine2", t:"继续走右边，经过小院子，树上采【落伽香藤】", tag:["item","香藤"], im:[["K112147","小院子的树"]] },
+    { go:"往前进山洞（有棺材），穿过去跳下就回到土地庙正前方的出口路", im:[["K112203","山洞出口"]] }
   ]},
   { n:"如意画轴", gs:36, s:[
-    ["c3-sh-liuliu","进入如意画轴：申猴、戌狗都在，辰龙可以帮你种药材"],
-    ["c3-b-yinhu","挑战铁匠「寅虎」",["boss","支线"]]
+    { go:"缩地到第二回卧虎寺·地窖，找戌狗拿药（同时得丹方「坚骨药」）", im:[["K112247","地窖的戌狗"]] },
+    { id:"c3-sh-liuliu", t:"回苦海北岸把药交给辰龙，得【如意画轴】，进入六六村", tag:["side","六六村"], need:"要先在海边打败辰龙。", im:[["K112267","交给辰龙"],["K112408","六六村"]] },
+    { id:"c3-b-yinhu", t:"左边大院挑战铁匠「寅虎」，获胜得变身【乌川】；再对话解锁第三个珍玩栏和玄铁套装", tag:["boss","支线"], im:[["K112479","寅虎"]] }
   ]},
   { n:"戒语廊", gs:37, s:[
-    ["c3-sh-jieyu","戒语廊土地庙上香"],
-    ["c3-m-jieyu","坐【打坐蒲团】",["med","打坐 3/5"]],
-    "亭子里遇到小和尚，和他对话",
-    "依次拜四尊佛像，找到上山的路，前往极乐谷"
+    { go:"回北岸土地庙直走进山洞，左边出去有棺材，往前过桥", im:[["K112540","过桥"]] },
+    { id:"c3-sh-jieyu", t:"戒语廊土地庙上香" },
+    { id:"c3-m-jieyu", t:"走下雪坡，左边坐【打坐蒲团】（前面桌上有丹方「聚珍伏虎丸」），然后右边进洞", tag:["med","打坐 3/5"], im:[["K112588","雪坡左边"]] },
+    { go:"两排雕像的房间里打红发怪，得精魄「赤发鬼」；广场中间小亭子遇到小和尚", im:[["K112619","两排雕像的房间"],["K112643","小亭子"]] },
+    { go:"小和尚右边的路上山会被雪堵住——要先拜完四尊佛像", im:[["K112680","被堵住的路"]] },
+    { id:"c3-r-baifo", t:"拜四尊佛像：①小和尚左边；②往下走阶梯后右边；③阶梯下左拐穿洞往前；④穿过隧道，红发怪守着", tag:["side","开路"], im:[["K112704","第 1 尊"],["K112760","第 2 尊"],["K112785","第 3 尊"],["K112811","第 4 尊"]] },
+    { go:"跳过围墙回小亭子和小和尚对话，上山的路就通了；走上去钻进洞", im:[["K112849","回小亭子"],["K112880","通了的路"]] }
   ]}
 ]},
-{ r:"极乐谷 · 上", sub:"一念壁 · 快活林", rk:[["rt-jile","狐","frost"]], st:[
+{ r:"极乐谷", sub:"一念壁 · 快活林 · 罪业塔林 · 无忧涧 · 长生大道", st:[
   { n:"一念壁", gs:38, s:[
-    ["c3-sh-yinian","一念壁土地庙上香"],
-    "第一次击败「不白」",
-    ["c3-i-ranhulu","从打不白的地方跳下去，在佛头上拿五蕴之一【想蕴】",["side","五蕴"]],
-    ["c3-m-yinian","到【打坐蒲团】处打坐，并在这里再次击败不白",["med","打坐 4/5"]],
-    ["c3-b-bubai","两次击败不白后吸收精魄",["spirit","精魄"]]
+    { id:"c3-sh-yinian", t:"走出隧道，一念壁土地庙上香" },
+    { go:"往前打「不白」，打到一半他会逃走——先别进洞追，从旁边山崖跳下去，下面有隐藏空间", im:[["K112962","旁边的山崖"]] },
+    { id:"c3-i-ranhulu", t:"往前的棺材里拿【燃葫芦】", tag:["item","葫芦"], im:[["K113044","棺材"]] },
+    { id:"c3-i-xiangyun", t:"再往前，佛头上拿五蕴之一【想蕴】，跳下去回到打不白的地方", tag:["side","五蕴"], im:[["K113082","佛头"]] },
+    { id:"c3-i-weilai", t:"进洞去追不白，路上左边桌上的盒子里拿珍玩【未来珠】", tag:["item","珍玩"], im:[["K113092","进洞"],["K113115","左边桌上的盒子"]] },
+    { id:"c3-m-yinian", t:"到【打坐蒲团】处坐一下", tag:["med","打坐 4/5"] },
+    { id:"c3-b-bubai", t:"在打坐蒲团处再次击败不白，得精魄「不白」；然后滑下长雪坡", tag:["boss","主线"], need:"不白要打两次才算击败。", im:[["K113175","滑下雪坡"]] }
   ]},
-  { n:"快活林", gs:39, s:[
-    ["c3-sh-kuaihuo","快活林土地庙上香"],
-    "门旁尸体处和小狐狸对话（支线，后面回来交任务）",
-    ["c3-b-langlilang","左边洞里击败「浪里个浪」",["boss","支线"]]
-  ]}
-]},
-{ r:"极乐谷 · 下", sub:"罪业塔林 · 无忧涧 · 长生大道", rk:[["rt-guatian","瓜","jade"],["rt-changsheng","枪","frost"]], st:[
+  { n:"快活林", gs:39, warn:"极乐谷很大，认准土地庙就不会迷路：从快活林出发，进左边的洞（一直贴左走）去罪业塔林；右边下去是无忧涧；中间主路通往长生大道。", s:[
+    { id:"c3-sh-kuaihuo", t:"快活林土地庙上香", im:[["https://img1.gamersky.com/upimg/pic/2024/12/25/origin_202412251528201650.jpg","极乐谷标注地图"],["K113393","极乐谷简图"]] },
+    { id:"c3-r-fox", t:"中间主路起点的门旁，和尸体上的小狐狸对话（会给你变狐狸的能力）", tag:["side","不空前置"], need:"之后去小雷音寺找不空要用到。建议先变回猴子搜地图，找到人再变狐狸。", im:[["K113337","门旁的小狐狸"],["K113384","变狐狸"]] }
+  ]},
   { n:"罪业塔林", gs:40, s:[
-    ["c3-sh-zuiye","罪业塔林土地庙上香"],
-    "土地庙附近用法术画出火圈，救下冻僵的斗笠和尚",
-    ["c3-b-renshen","塔边拔起发光的人参，击败「老人参精」",["boss","支线"]]
+    { id:"c3-b-langlilang", t:"从快活林进左边的洞，击败大青蛙「浪里个浪」", tag:["boss","支线"], im:[["K113437","浪里个浪"]] },
+    { id:"c3-sh-zuiye", t:"一直贴左走，过河到罪业塔林土地庙上香" },
+    { id:"c3-r-douli2", t:"附近再次遇到斗笠和尚：等他喊冷，用【安身法】画个火圈救他，坐下后反复对话", tag:["side","瓜田 2/3"], need:"需要安身寺学到的【安身法】。", im:[["K113508","喊冷的斗笠和尚"],["K113540","坐进火圈"]] },
+    { go:"往前走到头有座塔，塔后面拿酒「琼浆」", im:[["K113563","塔后面"]] },
+    { id:"c3-b-renshen", t:"拔塔周围的人参，击败「老人参精」：衣甲「山珍蓑衣」、种子和精魄", tag:["boss","支线"], need:"要拔人参它才会出现。", im:[["K113616","老人参精"]] }
   ]},
   { n:"无忧涧", gs:41, s:[
-    ["c3-sh-wuyou","无忧涧土地庙上香"],
-    ["c3-b-buneng","击败「不能」",["boss","主线"]],
-    ["end-cuili","沿河流走到尽头跳下山崖，在瓜田击败斗笠和尚「翠笠武师」",["boss","真结局 3/5"]]
+    { id:"c3-sh-wuyou", t:"从快活林走右边下去，无忧涧土地庙在小河右边高处、石桥桥头", im:[["K113711","无忧涧土地庙"]] },
+    { id:"c3-b-buneng", t:"土地庙左右两条路都能到：击败跪在雪地里的「不能」（打掉一管血后他会挣脱再打）", tag:["boss","主线"], im:[["K113764","不能"]] },
+    { go:"桥下小河里打鸦香客，得精魄「鸦香客」", im:[["K113789","桥下小河"]] },
+    { go:"顺着河走到头，从有两个火盆的地方跳下山崖，到瓜田土地庙", im:[["K113821","两个火盆"]] },
+    { id:"end-cuili", t:"在瓜田击败斗笠和尚「翠笠武师」，学到【禁字法】（打黄眉专用）", tag:["boss","真结局 3/5"], need:"要先在苦海北岸救下他、在罪业塔林用安身法画火圈救他，瓜田里才会遇到。", im:[["K113903","瓜田"]] }
   ]},
   { n:"长生大道", gs:42, s:[
-    ["c3-sh-changsheng","长生大道土地庙上香"],
-    ["c3-soul-wangxiang","右边的魔将尸体处收取神魂",["side","四魔将"]],
-    "继续前进，到小雷音寺"
+    { id:"c3-sh-changsheng", t:"从快活林走中间主路，长生大道土地庙上香（旁边门后右拐是去小雷音寺的出口，最后再去）" },
+    { id:"c3-soul-wangxiang", t:"土地庙右边雪地里有魔将尸体，互动得神魂·三将", tag:["side","四魔将"], im:[["K113989","土地庙右边"],["K114025","魔将尸体"]] },
+    { id:"c3-i-worm2", t:"再探土地庙左边：沿大路一座门旁有小胖怪，打碎旁边发光罐子拿【三冬虫】（附近巨人可能掉珍玩「金棕衣」）", tag:["item","三冬虫"], im:[["K114073","门旁的罐子"]] },
+    { id:"c3-i-vine3", t:"沿大路走到头，树上采【落伽香藤】", tag:["item","香藤"], im:[["K114096","大路尽头的树"]] }
   ]}
 ]},
-{ r:"小雷音寺", sub:"寺门 · 大殿", rk:[["rt-leiyin","寺","sand"],["rt-huangmei","佛","ember"]], st:[
+{ r:"小雷音寺", sub:"寺门 · 大殿", st:[
   { n:"寺门", gs:43, s:[
-    ["c3-b-jiebo","寺门口击败「魔将·劫波」",["boss","四魔将"]],
-    ["c3-sh-simen","寺门土地庙上香"],
-    "缩地回浮屠界下层牢房，找小张太子交任务",
-    ["c3-b-haishang","小雷音寺东面击败「海上僧」",["boss","头目"]],
-    "小雷音寺西面走楼梯上楼，找马哥聊天",
-    ["c3-b-bukong","变成狐狸进偏殿，击败「不空」",["boss","支线"]],
-    ["c3-i-jiuzhuan","不空所在偏殿二楼后方的雪沟拾【九转金丹】",["item","金丹"]],
-    ["c3-b-bujing","大殿前东边侧殿击败「不净」",["boss","主线"]],
-    ["c3-m-leiyin","东侧殿里坐【打坐蒲团】",["med","打坐 5/5"]]
+    { id:"c3-b-jiebo", t:"长生大道右拐到小雷音寺门口，击败「魔将·劫波」，得神魂·二将", tag:["boss","四魔将"], im:[["K114152","劫波"]] },
+    { id:"c3-sh-simen", t:"进寺，寺门土地庙上香" },
+    { id:"c3-r-zhang", t:"四将神魂集齐后，缩地回浮屠界下层牢房找小张太子交任务，得打造【楮白枪】的材料", tag:["side","四魔将"], need:"莲眼、妙音、妄相、劫波四个神魂都要拿到。", im:[["K114225","交任务"],["K114267","小张太子"]] },
+    { go:"回小雷音寺：土地庙左边是死路先搜；中间路直通大殿（最后去）；先走右边，最右边的路有重要收集", im:[["https://img1.gamersky.com/upimg/pic/2024/12/25/origin_202412251540267404.jpg","小雷音寺标注地图"],["N11","右边的路"]] },
+    { go:"上坡后最右边的路，背石碑的巨龟雕像前开宝箱拿虚空结", im:[["K114380","巨龟雕像"]] },
+    { id:"c3-b-haishang", t:"穿过大门，靠近左边那口方形的井，「海上僧」就会出现；击败得变身【皓霜】", tag:["boss","头目"], need:"要走近那口方井它才会出现。", im:[["K114416","方形的井"]] },
+    { go:"往前到长方形小广场（泥塑金刚守着），左侧小亭子里拿泡酒物「甜雪」", im:[["N14","长方形小广场"],["K114471","左侧小亭子"]] },
+    { go:"出去到正中间的大广场：中间房子里开盒子拿珍玩「雷榍」，北面击败守大殿入口的泥塑金刚（精魄）", im:[["K114511","正中间的广场"]] },
+    { id:"c3-i-mage", t:"去广场西面进房子上楼，楼上往北走再遇马哥，反复对话（没预购的话他会送争先红葫芦）", tag:["side","马哥"], need:"马哥每一回都要聊到台词重复，第五回才能拿到变身「黯雷」。", im:[["N17","上楼后往北"],["K114551","马哥"]] },
+    { go:"马哥面对的方向桌上拿丹方「轻身散」", im:[["K114574","桌上的丹方"]] },
+    { id:"c3-i-jiuzhuan", t:"马哥左手边的院子里拿【九转金丹】", tag:["item","金丹"], im:[["K114602","马哥左手边的院子"]] },
+    { id:"c3-b-bukong", t:"上楼后往西走到最西边的房子，找到「不空」并击败他", tag:["boss","支线"], need:"进门之前先用小狐狸给的能力变成狐狸，才会有剧情；如果走到不空面前才变，他会直接翻脸开打。", im:[["K114631","最西边的房子"],["K114670","不空"]] }
   ]},
   { n:"大殿", gs:44, s:[
-    ["c3-sh-dadian","大殿土地庙上香"],
-    "缩地回快活林土地庙，到门旁找小狐狸交任务",
-    ["c3-b-huangmei","进大殿击败章末妖王「黄眉」（途中第三次对上赤尻马猴）",["boss","章末"]]
+    { go:"（可选）在小雷音寺刷盲僧，有概率掉头冠「闭眼禅」", im:[["K114710","盲僧"]] },
+    { id:"c3-b-bujing", t:"回中间广场往北到最北面的院子，先去右边击败「不净」", tag:["boss","主线"] },
+    { id:"c3-m-leiyin", t:"不净所在的房间里坐【打坐蒲团】", tag:["med","打坐 5/5"], im:[["K114818","不净的房间"]] },
+    { id:"c3-sh-dadian", t:"往北上阶梯，大门左边点亮大殿土地庙（先别进去）", im:[["K114820","大殿土地庙"]] },
+    { id:"c3-i-baihu", t:"缩地到快活林土地庙，门旁找小狐狸交任务，得珍玩「白狐毫」", tag:["item","珍玩"], need:"要先在小雷音寺找到不空。", im:[["K114855","交任务"]] },
+    { id:"c3-b-huangmei", t:"进大殿击败章末妖王「黄眉」：一阶段后会被收进袋子，和八戒一起第三次对上赤尻马猴，再打二阶段（金身很硬，用最强的攻击打碎它；装上禁字法）", tag:["boss","章末"], need:"禁字法来自瓜田的翠笠武师；忘了装可以用缩地青符回土地庙换。", im:[["K115020","黄眉"]] }
   ]}
 ]}
 ];
@@ -3529,8 +3659,8 @@ renderTables("c3LootTables", [
     ["c3-b-jiebo","神魂·二将（劫波）","小雷音寺门前","四魂齐聚找小张太子换枪头"],
     ["c3-i-bioujd","碧藕金丹","龟岛左缘跳两层","永久生命上限"],
     ["c3-i-taiyi","太乙紫金丹","经筒外二洞供桌","永久法力上限"],
-    ["c3-i-jiuzhuan","九转金丹","小雷音寺左偏殿后雪沟","永久气力上限"],
-    ["c3-lan-all","珍玩 · 吉祥灯","清完 9 只掌灯狱使","聚形散气触发魔音加攻"],
+    ["c3-i-jiuzhuan","九转金丹","小雷音寺·西面楼上马哥左手边的院子","永久气力上限"],
+    ["c3-lan-all","珍玩 · 吉祥灯","一楼4只、三楼4只、顶层隐藏牢房1只，妙音前全清","聚形散气触发魔音加攻"],
     ["c3-b-wuliangfu","泡酒物 · 龟泪","苦海北岸八戒在队打无量蝠","满血饮酒直接回蓝！"],
     ["c3-i-lanqiao","神酒 · 蓝桥风月","苦海北岸左破庙石塔下","自带 3 个泡酒槽！"],
     ["c3-i-ranhulu","燃葫芦 & 想蕴","一念壁首战不白旁跳崖","免疫寒冻 + 五蕴之一"]
@@ -3593,10 +3723,10 @@ var gw3 = document.getElementById("c3GourdWine");
 
 var c3ml = document.getElementById("c3MedList");
 [
-  ["c3-m-zhaojian","湖","① 雪山径·照鉴湖雪树下","照鉴湖土地庙左前方大雪树下。"],
+  ["c3-m-zhaojian","湖","① 雪山径·照鉴湖雪树下","照鉴湖湖岸中间的树下。"],
   ["c3-m-bingya","冰","② 浮屠界·冰崖底（隐蔽）","经筒外穿二洞抵太乙紫金丹供桌，【打破背后木栅栏】直抵冰瀑下！"],
-  ["c3-m-jieyu","廊","③ 苦海·戒语廊佛像前","戒语廊右侧山路宏伟菩萨像正前。"],
-  ["c3-m-yinian","壁","④ 极乐谷·一念壁石道旁","一念壁沿山道走至最顶处右侧。"],
+  ["c3-m-jieyu","廊","③ 苦海·戒语廊佛像前","戒语廊土地庙走下雪坡，左边。"],
+  ["c3-m-yinian","壁","④ 极乐谷·一念壁石道旁","一念壁追不白的洞里，第二次打不白的地方。"],
   ["c3-m-leiyin","殿","⑤ 小雷音寺·佛殿内","大殿前东侧偏殿不净旁蒲团。"]
 ].forEach(function(m){
   var d = el("div");
@@ -3685,19 +3815,19 @@ initMap({
     {"id": "c3-b-wuliangfu", "type": "warn", "x": 635, "y": 635, "n": "无量蝠（龟泪）", "a": "苦海北岸右蛇骨", "d": "【八戒在队限定！】击败摸蛇骨岸边拾回蓝神器龟泪！", "card": 1, "sx": 635, "sy": 775, "chart": "ch3-map-leiyin", "sleft": false},
     {"id": "c3-soul-wangxiang", "type": "warn", "x": 602, "y": 248, "n": "魔将·妄相尸骸", "a": "长生大道雪山", "d": "交互巨尸直接拾取神魂·三将（3/4）。", "sx": 575, "sy": 395, "chart": "ch3-map-leiyin", "sleft": false},
     {"id": "c3-b-bukong", "type": "warn", "x": 418, "y": 122, "left": 1, "n": "不空（先变白狐！）", "a": "小雷音寺左偏殿", "d": "【先用白狐毫变身再进殿！】战后回快活林换珍玩白狐毫。", "card": 1, "spirit": 1, "sx": 375, "sy": 225, "chart": "ch3-map-leiyin", "sleft": true},
-    {"id": "c3-m-zhaojian", "type": "med", "x": 234, "y": 608, "n": "打坐① 照鉴湖雪树", "a": "雪山径照鉴湖", "d": "照鉴湖土地庙左前大雪树下，+1 灵光点。", "sx": 440, "sy": 475, "chart": "ch3-map-xueshan", "sleft": true},
+    {"id": "c3-m-zhaojian", "type": "med", "x": 234, "y": 608, "n": "打坐① 照鉴湖雪树", "a": "雪山径照鉴湖", "d": "湖岸中间的树下，+1 灵光点。", "sx": 440, "sy": 475, "chart": "ch3-map-xueshan", "sleft": true},
     {"id": "c3-m-bingya", "type": "med", "x": 358, "y": 252, "n": "打坐② 冰崖底", "a": "浮屠界经筒外", "d": "太乙紫金丹供桌后【打破木栅栏】直抵冰瀑下，+1 灵光点。", "sx": 565, "sy": 585, "chart": "ch3-map-futujie", "sleft": false},
-    {"id": "c3-m-jieyu", "type": "med", "x": 664, "y": 548, "n": "打坐③ 戒语廊佛像", "a": "苦海戒语廊", "d": "蛇骨左雕像群上山抵戒语廊菩萨像前，+1 灵光点。", "sx": 575, "sy": 685, "chart": "ch3-map-leiyin", "sleft": false},
+    {"id": "c3-m-jieyu", "type": "med", "x": 664, "y": 548, "n": "打坐③ 戒语廊佛像", "a": "苦海戒语廊", "d": "戒语廊土地庙走下雪坡，左边，+1 灵光点。", "sx": 575, "sy": 685, "chart": "ch3-map-leiyin", "sleft": false},
     {"id": "c3-m-yinian", "type": "med", "x": 674, "y": 498, "n": "打坐④ 一念壁石道", "a": "极乐谷一念壁", "d": "一念壁沿山道走至最顶处右侧，+1 灵光点。", "sx": 565, "sy": 550, "chart": "ch3-map-leiyin", "sleft": false},
     {"id": "c3-m-leiyin", "type": "med", "x": 592, "y": 152, "n": "打坐⑤ 雷音寺偏殿", "a": "小雷音寺东偏殿", "d": "东偏殿击败不净后旁蒲团，+1 灵光点。", "sx": 645, "sy": 255, "chart": "ch3-map-leiyin", "sleft": false},
-    {"id": "c3-i-kunlong", "type": "item", "x": 286, "y": 604, "n": "泡酒物 · 困龙须", "a": "照鉴湖最右尽头", "d": "开箱拾取，延长定身法持续时间。", "sx": 650, "sy": 465, "chart": "ch3-map-xueshan", "sleft": false},
+    {"id": "c3-i-kunlong", "type": "item", "x": 286, "y": 604, "n": "泡酒物 · 困龙须", "a": "照鉴湖湖面", "d": "打亢金龙的湖面右边边缘枯树下（到苦海北岸后回去拿；地图坐标待校准）。", "sx": 650, "sy": 465, "chart": "ch3-map-xueshan", "sleft": false},
     {"id": "c3-i-huizhe", "type": "item", "x": 92, "y": 452, "left": 1, "n": "变身 · 灰蛰", "a": "浮屠下层牢房", "d": "与小张太子同排牢房双头鼠尸拔刀获取。", "sx": 405, "sy": 550, "chart": "ch3-map-fl1", "sleft": true},
     {"id": "c3-i-taiyi", "type": "item", "x": 298, "y": 222, "n": "太乙紫金丹 & 香藤①", "a": "浮屠界经筒外", "d": "穿洞采落伽香藤①、砸绿缸三冬虫①、供桌拿太乙紫金丹。", "sx": 495, "sy": 625, "chart": "ch3-map-futujie", "sleft": false},
     {"id": "c3-i-bioujd", "type": "item", "x": 420, "y": 454, "left": 1, "n": "碧藕金丹", "a": "苦海龟岛左缘", "d": "龟岛左边缘向下跳两层石台拾取，永久生命上限。", "sx": 468, "sy": 560, "chart": "ch3-map-kuhai", "sleft": true},
     {"id": "c3-i-lanqiao", "type": "item", "x": 474, "y": 648, "n": "神酒 · 蓝桥风月", "a": "苦海北岸破庙", "d": "北岸左破庙石塔下拾取，自带 3 个泡酒槽！", "sx": 415, "sy": 740, "chart": "ch3-map-leiyin", "sleft": true},
     {"id": "c3-i-ranhulu", "type": "item", "x": 734, "y": 414, "n": "燃葫芦 & 想蕴", "a": "一念壁旁跳崖", "d": "首战不白旁跳崖拾五蕴「想蕴」与山洞特品「燃葫芦」。", "sx": 645, "sy": 575, "chart": "ch3-map-leiyin", "sleft": false},
     {"id": "c3-i-vine3", "type": "item", "x": 566, "y": 206, "n": "落伽香藤 ③ & 虫②", "a": "长生大道木门", "d": "穿雪地木门采落伽香藤③与三冬虫②。", "sx": 435, "sy": 375, "chart": "ch3-map-leiyin", "sleft": true},
-    {"id": "c3-i-jiuzhuan", "type": "item", "x": 382, "y": 86, "left": 1, "n": "九转金丹", "a": "小雷音寺左偏殿后", "d": "不空偏殿二楼后方雪沟拾取，永久气力上限。", "sx": 355, "sy": 185, "chart": "ch3-map-leiyin", "sleft": true},
+    {"id": "c3-i-jiuzhuan", "type": "item", "x": 382, "y": 86, "left": 1, "n": "九转金丹", "a": "小雷音寺西面楼上", "d": "楼上马哥左手边的院子（地图坐标待校准）。", "sx": 355, "sy": 185, "chart": "ch3-map-leiyin", "sleft": true},
     {"id": "c3-i-tianxue", "type": "item", "x": 532, "y": 188, "n": "泡酒物 · 甜雪", "a": "小雷音寺寺门右廊", "d": "右廊香炉跳亭拾取。", "sx": 575, "sy": 285, "chart": "ch3-map-leiyin", "sleft": false},
     {"id": "c3-sp-xunshan", "type": "spirit", "x": 84, "y": 612, "n": "精魄 · 巡山鬼", "a": "雪山径披霜道", "d": "披霜道左梯蓝光精英，击败收精魄。", "sx": 385, "sy": 695, "chart": "ch3-map-xueshan", "sleft": true},
     {"id": "c3-npc-taizi", "type": "npc", "x": 96, "y": 408, "left": 1, "n": "小张太子（楮白枪）", "a": "浮屠下层牢房", "d": "接「魔将神归」任务，集齐 4 道神魂换神兵楮白枪头！", "sx": 415, "sy": 620, "chart": "ch3-map-fl1", "sleft": true},

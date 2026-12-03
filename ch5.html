@@ -993,6 +993,28 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .rt-hide-done .rt-task.done{display:none}
 .rt-hide-done .rt-stage.complete .rt-steps,.rt-hide-done .rt-stage.complete .warn-banner{display:none}
 .rt-k{color:var(--gold);font-weight:700}
+.rt-need{margin:4px 0 2px 24px;padding:6px 10px;border-left:3px solid var(--seal);background:var(--seal-soft);border-radius:0 4px 4px 0;font-size:14px;line-height:1.65;color:var(--ink);max-width:40em}
+.rt-go .rt-need{margin-left:0}
+.rt-need b{color:var(--seal);margin-right:8px;font-weight:700}
+.rt-task.done .rt-need{opacity:.55}
+.rt-shots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px 24px}
+.rt-go .rt-shots{margin-left:0}
+.rt-shots .fig.rt-shot{width:200px;aspect-ratio:16/9}
+.rt-shots .fig.rt-shot figcaption{font-size:12px;padding:12px 7px 5px}
+.rt-shots .fig.broken{width:200px;min-height:70px}
+@media (max-width:520px){.rt-shots .fig.rt-shot,.rt-shots .fig.broken{width:calc(50% - 4px)}}
+.rt-miss{margin:12px 0 0;border-top:1px dashed var(--line-strong);padding-top:10px}
+.rt-miss summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:revert}
+.rt-miss summary b{font-family:var(--med);font-weight:400;font-size:16px;color:var(--seal);letter-spacing:.04em}
+.rt-miss-n{font-size:12.5px;color:var(--smoke)}
+.rt-miss-list{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:6px;max-width:58em}
+.rt-miss-list li{font-size:14px;line-height:1.6}
+.rt-miss-list li.done{opacity:.5}
+.rt-miss-list li.done .rt-miss-t{text-decoration:line-through;text-decoration-color:var(--seal)}
+.rt-miss-a{color:var(--ink);text-decoration:none}
+.rt-miss-a:hover .rt-miss-t,.rt-miss-a:focus-visible .rt-miss-t{color:var(--gold)}
+.rt-miss-w{color:var(--smoke);font-size:12.5px;margin-right:8px}
+.rt-miss-need{margin:1px 0 0;color:var(--ink-2);font-size:13.5px}
 .story-intro{color:var(--ink-2);margin:0 0 16px}
 .spoil .btn[aria-expanded="false"]{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
 </style>
@@ -1325,7 +1347,7 @@ var CHAPTER_IDS = {
     "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
     "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
     "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
-    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin","r-mage"
   ],
   ch2: [
     "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
@@ -1337,7 +1359,7 @@ var CHAPTER_IDS = {
     "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
     "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
     "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
-    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2"
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2","c2-r-rat","c2-r-rat2","c2-i-xingjiu","c2-r-pig1","c2-r-gu1","c2-r-gu2","c2-r-gu3"
   ],
   ch3: [
     "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
@@ -1351,7 +1373,7 @@ var CHAPTER_IDS = {
     "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
     "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
     "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
-    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang"
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang","c3-i-xiangyun","c3-i-vine1","c3-i-vine2","c3-i-vine3","c3-i-worm1","c3-i-worm2","c3-i-guilei","c3-i-mage","c3-i-baihu","c3-r-anshenfa","c3-r-douli1","c3-r-douli2","c3-r-baifo","c3-r-fox","c3-r-zhang"
   ],
   ch4: [
     "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
@@ -1364,7 +1386,7 @@ var CHAPTER_IDS = {
     "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
     "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
     "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
-    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi"
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi","c4-i-worm1","c4-i-worm2","c4-i-worm3","c4-i-vine4","c4-i-miaoxian","c4-i-cocoon1","c4-i-cocoon2","c4-i-cocoon3","c4-s-qinlang"
   ],
   ch5: [
     "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
@@ -1377,7 +1399,7 @@ var CHAPTER_IDS = {
     "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
-    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui","c5-i-dingyan","c5-r-haofu2","c5-s-xinghong","c5-i-worm2"
   ],
   ch6: [
     "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
@@ -3239,9 +3261,35 @@ function gsUrl(p){
   var n = String(p).split(",")[0];
   return "https://www.gamersky.com/handbook/202408/1803231" + (n === "1" ? "" : "_" + n) + ".shtml";
 }
+var GS_IMG = {
+  A:"https://img1.gamersky.com/image2024/08/20240822_ax_156_1/",
+  B:"https://img1.gamersky.com/image2024/08/20240823_ax_156_1/",
+  C:"https://img1.gamersky.com/image2024/08/20240823_ax_156_2/",
+  D:"https://img1.gamersky.com/image2024/08/20240823_ax_156_3/",
+  E:"https://img1.gamersky.com/image2024/08/20240831_ax_156_1/",
+  F:"https://img1.gamersky.com/image2024/08/20240824_ax_156_1/",
+  G:"https://img1.gamersky.com/image2024/08/20240824_ax_156_2/",
+  H:"https://img1.gamersky.com/image2024/08/20240825_ax_156_1/",
+  I:"https://img1.gamersky.com/image2024/08/20240825_ax_156_2/",
+  J:"https://img1.gamersky.com/image2024/08/20240826_ax_156_1/",
+  K:"https://img1.gamersky.com/image2024/08/20240819_ax_156_2/",
+  L:"https://img1.gamersky.com/image2024/08/20240831_ax_156_2/",
+  M:"https://img1.gamersky.com/image2024/08/20240821_ax_156_2/",
+  N:"https://img1.gamersky.com/image2024/08/20240828_ax_156_1/",
+  O:"https://img1.gamersky.com/image2024/08/20240827_ax_156_1/",
+  P:"https://img1.gamersky.com/image2024/08/20240831_ax_156_5/",
+  Q:"https://img1.gamersky.com/image2024/08/20240821_ax_156_1/"
+};
+function gsShot(code, cap, page){
+  /* code 形如 "B1663"（前缀字母 = 图床目录，后面是文件号），也可直接给完整 URL */
+  var full, thumb;
+  if (/^https?:/.test(code)) { full = code; thumb = code; }
+  else { var base = GS_IMG[code.charAt(0)], n = code.slice(1); full = base + n + ".jpg"; thumb = base + n + "_S.jpg"; }
+  return pic(thumb, cap, "游民星空", page ? gsUrl(page) : "https://www.gamersky.com/handbook/202408/1803231.shtml", full, "rt-shot", full);
+}
 function renderRouteV14(listId, data, mkPics, chKey){
   var host = document.getElementById(listId); if (!host) return;
-  var tasks = [], stages = [], no = 0, nextTarget = null;
+  var tasks = [], stages = [], conds = [], no = 0, nextTarget = null;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var tools = el("div", { cls:"rt-tools" });
@@ -3292,20 +3340,36 @@ function renderRouteV14(listId, data, mkPics, chKey){
       if (stg.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 注意：</b>" + stg.warn }));
       var steps = el("ol", { cls:"rt-steps" });
       var ids = [];
+      function addShots(row, ims){
+        if (!ims || !ims.length) return;
+        var box = el("div", { cls:"rt-shots" });
+        ims.forEach(function(im){ box.appendChild(gsShot(im[0], im[1] || "", stg.gs)); });
+        row.appendChild(box);
+      }
+      function addNeed(row, need){
+        if (!need) return;
+        row.appendChild(el("div", { cls:"rt-need" }, [ el("b", { text:"条件" }), need ]));
+      }
       stg.s.forEach(function(x){
-        if (typeof x === "string") {
-          steps.appendChild(el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), x ]));
+        if (typeof x === "string" || (x && x.go)) {
+          var gtxt = typeof x === "string" ? x : x.go;
+          var gli = el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), gtxt ]);
+          if (x && x.need) addNeed(gli, x.need);
+          if (x && x.im) addShots(gli, x.im);
+          steps.appendChild(gli);
           return;
         }
-        var r, rIds;
-        if (Object.prototype.toString.call(x) === "[object Array]") {
-          rIds = [x[0]];
-          r = el("li", { cls:"rt-task" });
+        var r, rIds, need = null, ims = null, label = "";
+        if (Object.prototype.toString.call(x) === "[object Array]" || (x && x.id)) {
+          var o = x.id ? x : { id:x[0], t:x[1], tag:x[2], need:x[3] };
+          rIds = [o.id]; need = o.need; ims = o.im; label = o.t;
+          r = el("li", { cls:"rt-task" + (need ? " rt-cond" : "") });
           var lab = el("label");
-          lab.appendChild(check(x[0]));
-          var tx = el("span", { text:x[1] });
-          if (x[2]) tx.appendChild(el("span", { cls:"tag t-" + x[2][0], text:x[2][1] }));
+          lab.appendChild(check(o.id));
+          var tx = el("span", { text:o.t });
+          if (o.tag) tx.appendChild(el("span", { cls:"tag t-" + o.tag[0], text:o.tag[1] }));
           lab.appendChild(tx); r.appendChild(lab);
+          addNeed(r, need); addShots(r, ims);
         } else {
           rIds = x.ids.map(function(p){ return p[0]; });
           r = el("li", { cls:"rt-task rt-multi" });
@@ -3319,9 +3383,13 @@ function renderRouteV14(listId, data, mkPics, chKey){
           });
           r.appendChild(mini);
           if (x.tag) r.appendChild(el("span", { cls:"tag t-" + x.tag[0], text:x.tag[1] }));
+          need = x.need; label = x.t;
+          if (need) r.classList.add("rt-cond");
+          addNeed(r, need); addShots(r, x.im);
         }
         rIds.forEach(function(i){ ids.push(i); });
         tasks.push({ ids:rIds, row:r, stage:li });
+        if (need) conds.push({ row:r, ids:rIds, t:label, need:need, where:rg.r + " · " + stg.n });
         steps.appendChild(r);
       });
       li.appendChild(steps);
@@ -3335,7 +3403,27 @@ function renderRouteV14(listId, data, mkPics, chKey){
     host.appendChild(sec);
   });
 
+  var condItems = [];
+  if (conds.length) {
+    var det = el("details", { cls:"rt-miss", open:"open" });
+    det.appendChild(el("summary", null, [ el("b", { text:"本回有前置条件 / 容易错过的项目" }), el("span", { cls:"rt-miss-n", text:conds.length + " 项" }) ]));
+    var mol = el("ol", { cls:"rt-miss-list" });
+    conds.forEach(function(c){
+      var a = el("a", { href:"#", cls:"rt-miss-a" }, [ el("span", { cls:"rt-miss-w", text:c.where }), el("span", { cls:"rt-miss-t", text:c.t }) ]);
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        c.row.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"center" });
+        c.row.classList.remove("rt-hl"); void c.row.offsetWidth; c.row.classList.add("rt-hl");
+      });
+      var mli = el("li", null, [ a, el("p", { cls:"rt-miss-need", text:c.need }) ]);
+      mol.appendChild(mli); condItems.push({ li:mli, ids:c.ids });
+    });
+    det.appendChild(mol);
+    tools.appendChild(det);
+  }
+
   function upd(){
+    condItems.forEach(function(c){ c.li.classList.toggle("done", c.ids.every(isDone)); });
     nextTarget = null;
     tasks.forEach(function(t){
       var d = t.ids.every(isDone);
@@ -3371,96 +3459,128 @@ function renderRouteV14(listId, data, mkPics, chKey){
 }
 
 var ROUTE_V14 = [
-{ r:"灰烬林", sub:"火燎一关 · 春秋寨 · 灰烬台 · 火燎二关", rk:[["rt-huijin","斧","lava"],["rt-huoliao2","车","ember"]], st:[
+{ r:"灰烬林", sub:"火燎一关 · 春秋寨 · 灰烬台 · 火燎二关", st:[
   { n:"火燎一关", gs:64, s:[
-    ["c5-sh-huoliao1","火燎一关土地庙上香"],
-    ["c5-b-haofu","击败「皓斧力士」，然后和他对话",["boss","支线"]],
-    ["c5-cart-1","击败「褐铁战车」",["boss","战车 1/5"]]
+    { id:"c5-sh-huoliao1", t:"和八戒一起清掉小怪，开门到火燎一关土地庙上香", im:[["G1141","火燎一关土地庙"]] },
+    { go:"（可选）缩地到如意画轴：戌狗处买丹方「龙光倍力丸」，申猴处买落伽香藤和三冬虫" },
+    { id:"c5-i-dingyan", t:"（可选）缩地回第四回黄花观·金光苑，到紫云山壁画墙旁的门后，大树旁墓碑前拿珍玩【定颜珠】", tag:["item","珍玩"], need:"要先打完第四回的百眼魔君。", im:[["https://img1.gamersky.com/upimg/pic/2024/12/25/origin_202412251644492367.jpg","墓碑位置"],["G1284","墓碑前的定颜珠"]] },
+    { go:"回火燎一关土地庙往前：两拨人在打架，还有战车在投火球" },
+    { id:"c5-b-haofu", t:"走到树下击败「皓斧力士」，然后反复和他对话", tag:["boss","支线"], im:[["H156","树下的皓斧力士"],["H182","反复对话"]] },
+    { go:"搜刮附近几口棺材，走阶梯上山", im:[["H1101","上山的阶梯"]] },
+    { id:"c5-cart-1", t:"击败「褐铁战车」——走右边的路绕到它背后打", tag:["boss","战车 1/5"], need:"带上第一回拿到的【辟火罩】，本回很多 Boss 都带火。", im:[["H1159","绕到战车背后"]] }
   ]},
   { n:"春秋寨", gs:65, s:[
-    ["c5-sh-chunqiu","春秋寨土地庙上香"],
-    ["c5-m-chunqiu","过小木桥后，右边山上坐【打坐蒲团】",["med","打坐 1/4"]],
-    ["c5-i-vine1","崖边枯树采【落伽香藤】",["item","香藤"]]
+    { id:"c5-sh-chunqiu", t:"往前到春秋寨土地庙上香，然后过桥", im:[["H1189","春秋寨土地庙"]] },
+    { go:"走过小木桥有口棺材；站在棺材这里能看到两条上山的阶梯", im:[["H1206","小木桥后的棺材"]] },
+    { id:"c5-m-chunqiu", t:"图中右边那条阶梯上去，坐【打坐蒲团】", tag:["med","打坐 1/4"], im:[["H1247","右边的阶梯"],["H1249","打坐蒲团"]] },
+    { go:"再到另一条阶梯：先往左走到头开棺材，再回来走阶梯上去", im:[["H1285","另一条阶梯"]] },
+    { go:"上来后，路边小亭子里拿泡酒物「灵台药苗」", im:[["H1313","路边小亭子"]] }
   ]},
   { n:"灰烬台", gs:66, s:[
-    ["c5-sh-huijin","灰烬台土地庙上香"],
-    ["c5-b-shifu","击败「石父」",["boss","支线"]],
-    ["c5-cart-2","击败「灰铜战车」",["boss","战车 2/5"]],
-    ["c5-b-jiru","击败「快如风」与「急如火」",["boss","主线"]]
+    { id:"c5-sh-huijin", t:"过桥走上阶梯，灰烬台土地庙上香", im:[["H1343","灰烬台土地庙"]] },
+    { id:"c5-b-shifu", t:"往前击败「石父」，得精魄「石父」", tag:["boss","支线"] },
+    { go:"先往前下去搜几条死路，再回来开右边的门；前面有宝箱，然后回来往下走", im:[["H1388","右边的门"],["H1407","往下走"]] },
+    { id:"c5-i-vine1", t:"往下过门后，右边走到头的树上采【落伽香藤】（左边是一波小怪）", tag:["item","香藤"], im:[["H1441","右边走到头的树"]] },
+    { go:"回到打石父的地方开门，能看到悬崖下的灰铜战车——先别管它和喊救命的声音，直接过桥进洞", im:[["H1473","开门看到战车"],["H1495","过桥进洞"]] },
+    { go:"洞不大但柱子多容易转晕：进洞右拐，右边小洞里拿珍玩「琥珀念珠」；洞深处打身上冒蓝火的怪，得精魄「黑脸鬼」", im:[["H1540","右边小洞"],["H1571","冒蓝火的怪"]] },
+    { go:"出洞后先去右边开棺材，再下去打战车", im:[["H1596","出洞后的棺材"]] },
+    { id:"c5-cart-2", t:"击败「灰铜战车」——它喷火时躲进侧边的小洞", tag:["boss","战车 2/5"], im:[["H1616","侧边的小洞"]] },
+    { id:"c5-b-jiru", t:"往前看到喊救命的小狐狸，击败「快如风」与「急如火」", tag:["boss","主线"] }
   ]},
   { n:"火燎二关", gs:67, s:[
-    ["c5-sh-huoliao2","火燎二关土地庙上香"],
-    ["c5-i-bioujd","旁边石阶金盒拿【碧藕金丹】",["item","金丹"]],
-    "回春秋寨找皓斧力士对话（也可以等打完红银战车再去）",
-    "前往丹灶谷"
+    { id:"c5-sh-huoliao2", t:"火燎二关土地庙上香" },
+    { id:"c5-i-bioujd", t:"土地庙旁拿【碧藕金丹】", tag:["item","金丹"], im:[["H1767","土地庙旁"]] },
+    { id:"c5-r-haofu2", t:"（建议）现在缩地回春秋寨，找皓斧力士对话", tag:["side","皓斧力士"], need:"现在去找他，他会来帮你打第 3 辆战车；不去也行，等自己打完第 3 辆再找他，剧情会不一样。" },
+    { go:"跟着小狐狸穿过隧道，会看到一条被火挡住的路（以后火灭了也能通隐藏关卡，但不用走这条）", im:[["H1833","被火挡住的路"]] },
+    { go:"往前跳下山崖，来到丹灶谷", im:[["H1850","跳下山崖"]] }
   ]}
 ]},
-{ r:"丹灶谷", sub:"谷口 · 罗刹宫 · 翠云殿", rk:[["rt-gukou","雷","ember"],["rt-cuiyun","殿","sand"]], st:[
-  { n:"谷口", gs:68, warn:"门右边那辆坏掉的五行战车就是马哥。现在先反复拽鞭子对话，打完火焰山土地后一定要回来再拽一次。", s:[
-    ["c5-sh-gukou","谷口土地庙上香"],
-    ["c5-b-suitongling","门左边击败「燧统领」",["boss","支线"]],
-    ["c5-i-mage1","门右边坏掉的五行战车（马哥）：反复拽鞭子，现在还拔不出来",["warn","马哥"]],
-    ["c5-b-yunliwu","击败「云里雾」与「雾里云」",["boss","主线"]]
+{ r:"丹灶谷", sub:"谷口 · 罗刹宫 · 翠云殿", st:[
+  { n:"谷口", gs:68, warn:"门右边那辆坏掉的五行战车里封着马哥：现在先拽鞭子聊到重复，打完翠云殿的火焰山土地后一定要回来再拽一次。", s:[
+    { id:"c5-sh-gukou", t:"离开水池，谷口土地庙上香；走过山道会看到一道门——先探门左右两边，最后再过门" },
+    { id:"c5-b-suitongling", t:"门左边的路走到头，击败「燧统领」", tag:["boss","支线"], im:[["H1943","门左边走到头"]] },
+    { id:"c5-i-mage1", t:"门右边找到坏掉的五行战车（旁边有宝箱）：马哥被封在里面，反复拽鞭子直到对话重复——现在还拔不出来", tag:["warn","马哥"], need:"前四回每回都要和马哥聊到重复。", im:[["H1974","坏掉的战车"],["H11016","拽鞭子"]] },
+    { go:"沿马哥旁的岩浆河走到头，有宝箱，打怪得精魄「鳖宝」", im:[["H11048","岩浆河尽头"]] },
+    { go:"回来过门，上坡后先左拐：棺材和精魄「地罗刹」", im:[["H11059","那道门"],["H11084","上坡左拐"]] },
+    { id:"c5-b-yunliwu", t:"继续往上击败「云里雾」与「雾里云」", tag:["boss","主线"] },
+    { go:"走上阶梯开门，到罗刹宫土地庙", im:[["H11134","阶梯上的门"]] }
   ]},
   { n:"罗刹宫", gs:69, s:[
-    ["c5-sh-luocha","罗刹宫土地庙上香"],
-    ["c5-i-shangqing","找葫芦仙人：初始葫芦已升到满级的话，去火堆处拿【上清宝葫芦】",["item","葫芦"]],
-    ["c5-i-taiyi","大殿右廊击败持斧守卫，开盒拿【太乙紫金丹】",["item","金丹"]],
-    ["c5-i-worm1","发光的缸里拿【三冬虫】",["item","三冬虫"]]
+    { id:"c5-sh-luocha", t:"罗刹宫土地庙上香" },
+    { id:"c5-i-taiyi", t:"土地庙旁开宝箱，拿【太乙紫金丹】", tag:["item","金丹"], im:[["H11174","土地庙旁"]] },
+    { go:"沿大路往前，左右两边的岩浆可以站人，过去搜宝箱", im:[["H11206","两边的岩浆"]] },
+    { go:"大路上来看到拿盾的巨人怪，先去左边", im:[["H11247","拿盾的巨人怪"]] },
+    { id:"c5-i-worm1", t:"左拐进大洞见葫芦仙人，打碎发光罐子拿【三冬虫】", tag:["item","三冬虫"] },
+    { id:"c5-i-shangqing", t:"在火堆处拿【上清宝葫芦】（能喝 10 口）", tag:["item","葫芦"], need:"先和葫芦仙人对话，再去申猴处把一开始那只初始葫芦升到满级（9 口），回来火堆处才拿得到。", im:[["H11353","葫芦仙人与火堆"]] },
+    { go:"沿大路继续往前，到翠云殿土地庙" }
   ]},
   { n:"翠云殿", gs:70, s:[
-    ["c5-sh-cuiyun","翠云殿土地庙上香"],
-    ["c5-b-tudi","击败「火焰山土地」",["boss","主线"]],
-    ["c5-m-cuiyun","翠云殿里坐【打坐蒲团】",["med","打坐 2/4"]],
-    ["c5-i-longgao","宝座后方拿神酒【龙膏】",["item","神酒"]],
-    ["c5-i-anlei","回谷口找马哥，这次能拽出鞭子，得变身【黯雷】",["warn","黯雷"]],
-    ["c5-cart-4","马哥这辆坏战车计入五行战车 4/5",["side","战车 4/5"]],
-    "缩地回翠云殿土地庙",
-    ["c5-cart-3","击败「红银战车」，和皓斧力士对话",["boss","战车 3/5"]],
-    "前往火光地"
+    { id:"c5-sh-cuiyun", t:"翠云殿土地庙上香，往前触发剧情", im:[["H11398","触发剧情"]] },
+    { id:"c5-b-tudi", t:"击败「火焰山土地」，得衣甲「阴阳法衣」", tag:["boss","主线"] },
+    { id:"c5-m-cuiyun", t:"战后靠悬崖那边坐【打坐蒲团】", tag:["med","打坐 2/4"], im:[["H11532","悬崖边的蒲团"]] },
+    { go:"面向铁扇公主的座位，大殿左边拿泡酒物「瞌睡虫蜕」", im:[["H11561","大殿左边"]] },
+    { id:"c5-i-longgao", t:"座位上拿酒【龙膏】", tag:["item","神酒"], im:[["H11581","座位上的龙膏"]] },
+    { id:"c5-i-anlei", t:"缩地回谷口找马哥，这次能拽出鞭子，得变身【黯雷】", tag:["warn","黯雷"], need:"必须先打完火焰山土地；之前在谷口已经拽过一次并聊到重复。", im:[["H11641","拽出鞭子"]] },
+    { id:"c5-cart-4", t:"马哥那辆坏战车算作五行战车之一，不用打", tag:["side","战车 4/5"] },
+    { go:"回翠云殿，从铁扇公主座位左边的路往上，路边有宝箱" },
+    { id:"c5-cart-3", t:"再往上击败「红银战车」，然后和皓斧力士反复对话", tag:["boss","战车 3/5"], need:"之前在春秋寨找过他的话，他会来帮你打；没找的话，打完先往前点亮火燎三关土地庙，缩地回春秋寨和他对话，再回到这里和他对话。", im:[["H11684","往上的路"],["H11817","和皓斧力士对话"]] },
+    { go:"皓斧力士会说只剩最后一辆战车，并让你去找璧水金睛兽", im:[["H11866","只剩最后一辆"],["H11893","去找璧水金睛兽"]] }
   ]}
 ]},
-{ r:"火光地 · 前段", sub:"火燎三关 · 清凉坡", rk:[["rt-huoliao3","球","lava"],["rt-qingliang","母","lava"]], st:[
-  { n:"火燎三关", gs:71, warn:"点亮陨砖坑土地庙后不要再往前走，掉头去清理之前被火挡住的路。", s:[
-    ["c5-sh-huoliao3","火燎三关土地庙上香"],
-    ["c5-m-huoliao","旁边坐【打坐蒲团】",["med","打坐 3/4"]],
-    ["c5-b-jiuye","附近草地拔起发光的灵芝，击败「九叶灵芝精」",["boss","支线"]],
-    "一边躲滚下来的钉刺球，一边往前走",
-    ["c5-i-jiuzhuan","钉刺球崖道尽头的金盒拿【九转金丹】",["item","金丹"]],
-    ["c5-sh-yunzhuan","点亮陨砖坑土地庙，然后掉头",["warn","先别往前"]],
-    "往回走，去之前被火挡住的路",
-    ["c5-b-suixianfeng","击败「燧先锋」",["boss","支线"]],
-    ["c5-b-huoling","击败「火灵元母」",["boss","支线"]],
-    ["c5-i-vine2","下坡处枯树采【落伽香藤】",["item","香藤"]]
+{ r:"火光地", sub:"火燎三关 · 清凉坡", st:[
+  { n:"火燎三关", gs:71, warn:"点亮陨砖坑土地庙后不要再往前（再往前就是章末）。回头去打清凉坡和隐·璧水洞。", s:[
+    { id:"c5-sh-huoliao3", t:"继续往上，火燎三关土地庙上香；先探右边", im:[["H11956","火燎三关土地庙"]] },
+    { id:"c5-b-jiuye", t:"土地庙右边采蘑菇，击败「九叶灵芝精」：头冠「地灵伞盖」、精魄和种子", tag:["boss","支线"], need:"要去采那里的蘑菇它才会出现。", im:[["H11991","采蘑菇的地方"]] },
+    { id:"c5-m-huoliao", t:"旁边坐【打坐蒲团】", tag:["med","打坐 3/4"], im:[["H12025","旁边的蒲团"]] },
+    { go:"回土地庙往前，会有钉刺球滚下来：躲进路两侧的缝隙，等球滚远立刻往前冲，再躲进下一处缝隙；途中有宝箱", im:[["H12084","路边的缝隙"]] },
+    { go:"再往前，记住路边那团火焰的位置——之后火被扑灭，要从这里去清凉坡", im:[["H12147","路边的火焰"]] },
+    { id:"c5-sh-yunzhuan", t:"跟着小狐狸往前，点亮陨砖坑土地庙，然后停下", tag:["warn","先别往前"], im:[["H12234","陨砖坑土地庙"]] },
+    { id:"c5-s-xinghong", t:"缩地到翠云殿往上走，找到撞在石头上的钉刺球，吸收精魄「兴烘掀·掀烘兴」", tag:["spirit","精魄"], need:"要先在火燎三关看完钉刺球滚下山崖的剧情。", im:[["H12274","撞在石头上的钉刺球"]] }
   ]},
-  { n:"清凉坡", gs:72, s:[
-    ["c5-sh-qingliang","清凉坡土地庙上香"],
-    ["c5-cart-5","击败「赤金战车」",["boss","战车 5/5"]],
-    "和皓斧力士对话，打开封印",
-    ["c5-b-bolang","进洞后左边击败「波浪浪」（也可以探完璧水洞出来再打）",["boss","支线"]]
+  { n:"清凉坡", gs:72, warn:"火灵元母要用 4 个【火灵砂】才能叫出来，不够的话先去土地庙买。", s:[
+    { go:"从陨砖坑土地庙往回走，找到刚才被火挡住的路——火已经被扑灭，走进这条隐藏的路", need:"要先点亮陨砖坑土地庙，火才会灭。", im:[["I162","被火挡住的路"],["I164","火灭之后"]] },
+    { id:"c5-i-vine2", t:"左边树上采【落伽香藤】", tag:["item","香藤"] },
+    { id:"c5-b-suixianfeng", t:"右边靠近碎石块，击败「燧先锋」", tag:["boss","支线"], im:[["I1111","碎石块旁"]] },
+    { go:"往前有口棺材", im:[["I1122","棺材"]] },
+    { id:"c5-b-huoling", t:"再往前和地上的红圈互动，击败「火灵元母」", tag:["boss","支线"], need:"需要 4 个【火灵砂】，缺的话去土地庙买。", im:[["I1177","地上的红圈"]] },
+    { go:"继续往前，路边还有一口棺材", im:[["I1193","路边的棺材"]] },
+    { id:"c5-sh-qingliang", t:"清凉坡土地庙上香", im:[["I1204","清凉坡土地庙"]] },
+    { id:"c5-cart-5", t:"一直走到头，击败「赤金战车」，得珍玩「阳燧珠」", tag:["boss","战车 5/5"], im:[["I1231","赤金战车"]] },
+    { go:"和皓斧力士对话，打开封印", need:"前面每拆一辆战车都要和他对话。", im:[["I1249","打开封印"]] },
+    { id:"c5-b-bolang", t:"进洞后左边击败「波浪浪」（也可以探完璧水洞出来再打）", tag:["boss","支线"] },
+    { go:"靠近洞中央的柱子，进入隐·璧水洞", im:[["I1298","洞里的柱子"]] }
   ]}
 ]},
-{ r:"隐·璧水洞", sub:"隐藏关卡 · 真结局 5/5", hid:1, rk:[["rt-bishui","冰","frost"]], st:[
+{ r:"隐·璧水洞", sub:"隐藏关卡 · 真结局 5/5", hid:1, st:[
   { n:"炼魔坑", gs:73, s:[
-    ["c5-sh-lianmo","炼魔坑土地庙上香"],
-    ["c5-m-bishui","坐【打坐蒲团】",["med","打坐 4/4"]],
-    ["c5-i-dali","沿途宝箱拿【大力铁角】",["item","铁角"]],
-    ["c5-b-xinghong","击败「掀烘兴」与「兴烘掀」",["boss","主线"]]
+    { go:"往里走，路边棺材里拿丹方「七返火丹」", im:[["I1341","路边的棺材"]] },
+    { id:"c5-sh-lianmo", t:"进门，炼魔坑土地庙上香（商店有新货）", im:[["I1363","炼魔坑土地庙"]] },
+    { id:"c5-m-bishui", t:"先右拐走到头，坐【打坐蒲团】", tag:["med","打坐 4/4"], im:[["J142","右拐走到头"]] },
+    { id:"c5-b-xinghong", t:"再去左边，击败「掀烘兴」与「兴烘掀」", tag:["boss","主线"], im:[["J198","掀烘兴与兴烘掀"]] },
+    { id:"c5-i-jiuzhuan", t:"打完走上阶梯往前，路左侧拿【九转金丹】", tag:["item","金丹"], im:[["J1139","路左侧"]] }
   ]},
   { n:"洞天深处", gs:74, s:[
-    ["c5-sh-dongtian","洞天深处土地庙上香"]
+    { id:"c5-sh-dongtian", t:"往前到洞天深处土地庙上香", im:[["J1167","洞天深处土地庙"]] },
+    { go:"走廊左侧有宝箱；前面的头领掉精魄「牯都督」", im:[["J1196","走廊"]] },
+    { go:"岔路口：左边滑冰坡、右边直接走下去、或冰坡中途从断口跳下，三条路都相通，下面有宝箱", im:[["J1273","岔路口"]] },
+    { go:"往前路边有棺材，滑下冰坡到水火道土地庙", im:[["J1301","冰坡"]] }
   ]},
-  { n:"水火道", gs:75, warn:"璧水金睛兽可以引它烧开冰墙逃走，往前再引它灭火，一直走到尽头再打会轻松很多。", s:[
-    ["c5-sh-shuihuo","水火道土地庙上香"],
-    ["end-bishui","击败「璧水金睛兽」",["boss","真结局 5/5"]]
+  { n:"水火道", gs:75, warn:"璧水金睛兽别一上来就打死：要利用它开路，一路走到最后的场地再击败它。", s:[
+    { id:"c5-sh-shuihuo", t:"水火道土地庙上香" },
+    { go:"引璧水金睛兽朝被冰堵住的门喷火，门就会打开", im:[["J1379","被冰堵住的门"]] },
+    { id:"c5-i-worm2", t:"进门往前，路左边拿【三冬虫】", tag:["item","三冬虫"], im:[["J1400","路左边"]] },
+    { go:"第二处：引它朝火墙喷冰，火墙就会打开", im:[["J1429","火墙"]] },
+    { id:"end-bishui", t:"滑下冰坡，在最后的场地击败「璧水金睛兽」，得珍玩「水火篮」", tag:["boss","真结局 5/5"], im:[["J1463","最后的场地"]] },
+    { go:"剧情后回到入口；来的时候没打波浪浪的话，现在去打", im:[["J1494","回到入口"]] }
   ]}
 ]},
-{ r:"火光地 · 终战", sub:"陨砖坑", rk:[["rt-yunzhuan","扇","ember"]], st:[
+{ r:"火光地 · 终战", sub:"陨砖坑", st:[
   { n:"陨砖坑", gs:76, s:[
-    "缩地到陨砖坑土地庙，带好辟火罩",
-    ["c5-b-honghaier","击败「红孩儿」",["boss","章末"]],
-    ["c5-b-yechawang","击败它的第二形态；打到只剩一丝血时停手等一会儿，会多一段处决动画（不影响剧情）",["boss","章末"]],
-    ["c5-i-bajiao","拿到法宝【芭蕉扇】",["item","法宝"]]
+    { go:"缩地回陨砖坑土地庙（解锁大力套装），带好辟火罩" },
+    { id:"c5-b-honghaier", t:"击败「红孩儿」", tag:["boss","章末"], im:[["J1598","陨砖坑"]] },
+    { id:"c5-b-yechawang", t:"击败它的第二形态；打到只剩一丝血时停手等一会儿，会多一段处决动画（不影响剧情）", tag:["boss","章末"] },
+    { id:"c5-i-bajiao", t:"拿到法宝【芭蕉扇】", tag:["item","法宝"] },
+    { go:"最后看壁画时可以放大细看人物，能触发很多对话；前几回的壁画也能往前翻页再看", im:[["J1674","壁画"]] }
   ]}
 ]}
 ];
@@ -3471,12 +3591,12 @@ var c5Bosses = [
   { id:"c5-b-jiru", wiki:"急如火", cat:"main", spirit:1, glyph:"火", tone:"lava", name:"急如火 & 快如风", tier:"头目 · 主线", area:"灰烬林·火燎二关", quest:"二关拦路", reward:"急如火 / 快如风精魄", diff:2, tips:["先集火飞在半空爱喷火的「急如火」，再收割滚地「快如风」。"], build:[["法术","定身法 + 身外身法"],["法宝","绣花针压制空中"]] },
   { id:"c5-b-shifu", wiki:"石父", cat:"side", spirit:1, glyph:"石", tone:"gold", name:"石父", tier:"头目 · 支线", area:"灰烬林·春秋寨旁", quest:"山崖石魔", reward:"顶配暴击精魄【石父】", diff:2, tips:["动作笨重前摇极长，聚形散气绕背三段蓄力重棍两三棒带走。"], build:[["法术","定身法 + 聚形散气"]] },
   { id:"c5-b-yunliwu", wiki:"云里雾", cat:"main", spirit:1, glyph:"雾", tone:"wisp", name:"云里雾 & 雾里云", tier:"头目 · 主线", area:"丹灶谷·谷口", quest:"谷口双妖", reward:"云里雾 / 雾里云精魄", diff:3, tips:["一法一近战，开场直接用猴毛+定身秒掉远程法系那只即可大幅降难。"], build:[["法术","身外身法 + 定身法"]] },
-  { id:"c5-b-suixianfeng", wiki:"燧先锋", cat:"side", spirit:1, glyph:"燧", tone:"lava", name:"燧先锋", tier:"头目 · 支线", area:"火光地·火燎三关回头的岔路", quest:"火灵砂前置", reward:"燧先锋精魄、火灵砂", diff:2, tips:["身形巨大易打硬直，喝一口湘妃葫芦防烫伤贴身猛敲。"], build:[["葫芦","湘妃葫芦（免疫岩浆）"],["法术","定身法"]] },
+  { id:"c5-b-suixianfeng", wiki:"燧先锋", cat:"side", spirit:1, glyph:"燧", tone:"lava", name:"燧先锋", tier:"头目 · 支线", area:"火光地·清凉坡隐藏路", quest:"火灵砂前置", reward:"燧先锋精魄、火灵砂", diff:2, tips:["身形巨大易打硬直，喝一口湘妃葫芦防烫伤贴身猛敲。"], build:[["葫芦","湘妃葫芦（免疫岩浆）"],["法术","定身法"]] },
   { id:"c5-cart-3", wiki:"红银战车", cat:"main", glyph:"车", tone:"seal", name:"五行战车（前四车）", tier:"头目 · 隐藏前置", area:"灰烬台 / 二关 / 翠云殿 / 谷口", quest:"皓斧力士支线", reward:"清障 + 推进璧水洞（谷口坏车给黯雷！）", diff:2, note:"褐铁①、灰铜②、红银③均为正面喷火砸地；第 4 辆坏车在谷口岩浆左岔路，杀火焰山土地前必拉鞭！", tips:["贴车轮两侧疯狂输出即可躲开绝大部分正面喷火，红银战车打完记得和旁边的皓斧力士再对话。"], build:[["法宝","辟火罩（无视喷火）"],["法术","定身法 + 聚形散气"]] },
   { id:"c5-b-tudi", wiki:"火焰山土地", cat:"main", glyph:"炉", tone:"gold", name:"火焰山土地 & 阴阳鱼", tier:"妖王 · 主线", king:1, area:"丹灶谷·翠云殿", quest:"翠云殿对决", reward:"推进主线、后殿仙品【龙膏】、谷口领【黯雷】", diff:4, note:"【开战前最后确认】已去谷口坏战车拉完马哥鞭子！二阶段召唤黑白「阴阳鱼」会飞扑砸地与全屏黑白弹幕。", tips:["一阶段土地召小兵优先清掉，见土地现身立刻定身爆发。","二阶段阴阳鱼冲撞前摇极明显，善用聚形散气与立棍避开俯冲，落水硬直猛敲。"], build:[["法术","定身法 + 聚形散气 + 身外身法"],["法宝","绣花针（白嫖空中阴阳鱼）"]] },
   { id:"c5-b-jiuye", wiki:"九叶灵芝精", cat:"side", spirit:1, glyph:"芝", tone:"patina", name:"九叶灵芝精", tier:"头目 · 支线", area:"火光地·火燎三关旁", quest:"拔发光巨参", reward:"九叶灵芝精魄、紫纹缃核", diff:2, tips:["极度弱火，定身+变身赤潮或猴毛轻松带走。"], build:[["法术","定身法 + 赤潮"]] },
   { id:"c5-b-suitongling", wiki:"燧统领", cat:"side", glyph:"统", tone:"lava", name:"燧统领", tier:"头目 · 支线", area:"丹灶谷·谷口门左侧", quest:"岩浆巨像", reward:"珍玩 / 材料", diff:3, tips:["攻击范围大但出招慢，喝湘妃葫芦免疫脚下岩浆贴身绕后修脚。"], build:[["葫芦","湘妃葫芦"],["法术","定身法 + 聚形散气"]] },
-  { id:"c5-b-huoling", wiki:"火灵元母", cat:"side", spirit:1, glyph:"母", tone:"lava", name:"火灵元母", tier:"头目 · 支线召唤", area:"火光地·清凉坡右坑", quest:"交付 4 枚火灵砂", reward:"火灵元母精魄", diff:3, tips:["需先在火焰山刷满 4 枚火灵砂提交召唤；她本体不动会不断刷小火灵，绕侧身开猴毛定身速秒本体即可。"], build:[["法宝","辟火罩"],["法术","身外身法 + 定身法"]] },
+  { id:"c5-b-huoling", wiki:"火灵元母", cat:"side", spirit:1, glyph:"母", tone:"lava", name:"火灵元母", tier:"头目 · 支线召唤", area:"火光地·清凉坡隐藏路", quest:"交付 4 枚火灵砂", reward:"火灵元母精魄", diff:3, tips:["需先在火焰山刷满 4 枚火灵砂提交召唤；她本体不动会不断刷小火灵，绕侧身开猴毛定身速秒本体即可。"], build:[["法宝","辟火罩"],["法术","身外身法 + 定身法"]] },
   { id:"c5-b-bolang", wiki:"波浪浪", cat:"side", glyph:"蛙", tone:"lava", name:"波浪浪", tier:"头目 · 蛙声收官", area:"清凉坡大门内右侧", quest:"蛙声一片·终章", reward:"最后一枚【小活师】（满阶蛙精魄！）", diff:3, tips:["石皮形态防御极高容易弹刀，等他变回软皮或直接用三段蓄力重棍/绣花针破防。"], build:[["法宝","绣花针"],["法术","定身法 + 聚形散气"]] },
   { id:"c5-cart-5", wiki:"赤金战车", cat:"side", glyph:"金", tone:"seal", name:"赤金战车（第 5 战车）", tier:"妖王 · 隐藏大门", king:1, area:"火光地·清凉坡冰火门前", quest:"五行战车终战", reward:"开启【隐·璧水洞】！", diff:3, tips:["皓斧力士会亲自助战吸仇恨！开辟火罩绕到车后猛砸，拆完务必再与皓斧力士对话开门。"], build:[["法宝","辟火罩"],["法术","身外身法 + 定身法"]] },
   { id:"c5-b-xinghong", wiki:"兴烘掀", cat:"side", glyph:"双", tone:"ink", name:"兴烘掀 & 掀烘兴", tier:"妖王 · 隐·璧水洞", king:1, area:"隐·璧水洞·洞天深处", quest:"璧水洞守将", reward:"推进至水火道", diff:3, tips:["两兄弟轮番变铁球冲撞，贴场边躲开翻滚后趁人形态落地定身集火秒掉一个。"], build:[["法术","定身法 + 聚形散气 + 金岚"]] },
@@ -3539,11 +3659,11 @@ renderTables("c5LootTables", [
     ["c5-i-bajiao","神级法宝 · 芭蕉扇","陨砖坑击败夜叉王","飓风无限打断破盾，二郎神第一克星！"],
     ["c5-i-dali","大力铁角（限量 4 枚）","隐·璧水洞宝箱×1 + 金睛兽×3","铸造毕业神棍「混铁棍」与大力王霸体套装"],
     ["c5-i-bioujd","碧藕金丹","灰烬林·火燎二关旁石阶金盒","永久生命上限"],
-    ["c5-i-taiyi","太乙紫金丹","丹灶谷·罗刹宫右廊守卫后","永久法力上限"],
-    ["c5-i-jiuzhuan","九转金丹","火光地·火燎三关铁球崖尽头","永久气力上限"],
-    ["c5-i-vine1","落伽香藤 ①","灰烬林·春秋寨崖边枯树","葫芦升阶"],
-    ["c5-i-vine2","落伽香藤 ②","火光地·火燎三关下坡枯树","葫芦升阶"],
-    ["c5-i-worm1","三冬虫 ×1","丹灶谷·罗刹宫发光绿缸","酒品升阶"]
+    ["c5-i-taiyi","太乙紫金丹","丹灶谷·罗刹宫土地庙旁","永久法力上限"],
+    ["c5-i-jiuzhuan","九转金丹","隐·璧水洞·炼魔坑打完 Boss 后路左侧","永久气力上限"],
+    ["c5-i-vine1","落伽香藤 ①","灰烬林·灰烬台往下过门后右边树上","葫芦升阶"],
+    ["c5-i-vine2","落伽香藤 ②","火光地·清凉坡隐藏路左边树上","葫芦升阶"],
+    ["c5-i-worm1","三冬虫 ×1","丹灶谷·罗刹宫葫芦仙人洞里的罐子","酒品升阶"]
   ]}
 ]);
 
@@ -3598,10 +3718,10 @@ var gw5 = document.getElementById("c5GourdWine");
 
 var c5ml = document.getElementById("c5MedList");
 [
-  ["c5-m-chunqiu","寨","① 灰烬林·春秋寨崖前","春秋寨土地庙前行过桥后右侧俯瞰熔岩峡谷崖边。"],
+  ["c5-m-chunqiu","寨","① 灰烬林·春秋寨右侧阶梯","过小木桥、棺材处看到两条阶梯，右边那条上去。"],
   ["c5-m-cuiyun","殿","② 丹灶谷·翠云殿内","击败火焰山土地后，大殿内部正前方佛像/宝座下。"],
   ["c5-m-huoliao","关","③ 火光地·火燎三关","火燎三关土地庙旁边。"],
-  ["c5-m-bishui","洞","④ 隐·璧水洞·炼魔坑底","进入隐·璧水洞后炼魔坑崖底空地（全篇第 24 处打坐收官！）。"]
+  ["c5-m-bishui","洞","④ 隐·璧水洞·炼魔坑底","炼魔坑土地庙右拐走到头（全篇最后一处打坐）。"]
 ].forEach(function(m){
   var d = el("div");
   d.appendChild(el("div", { cls:"glyph", text:m[1] }));
@@ -3672,30 +3792,30 @@ initMap({
     {"id": "c5-b-shifu", "type": "boss", "x": 164, "y": 538, "left": 1, "n": "石父", "a": "春秋寨高台", "d": "掉顶配暴击精魄【石父】。", "card": 1, "spirit": 1, "sx": 375, "sy": 655, "chart": "ch5-map-huoyan", "sleft": true},
     {"id": "c5-b-jiru", "type": "boss", "x": 338, "y": 518, "n": "急如火 & 灰铜车②", "a": "火燎二关", "d": "双子精魄 + 拆毁第 2 辆灰铜战车。", "card": 1, "spirit": 1, "sx": 545, "sy": 515, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-b-yunliwu", "type": "boss", "x": 298, "y": 416, "left": 1, "n": "云里雾 & 雾里云", "a": "丹灶谷谷口", "d": "双妖精魄。", "card": 1, "spirit": 1, "sx": 435, "sy": 675, "chart": "ch5-map-danzao", "sleft": true},
-    {"id": "c5-b-suixianfeng", "type": "boss", "x": 394, "y": 428, "n": "燧先锋", "a": "火光地（火燎三关回头被火挡住的路）", "d": "点亮陨砖坑后掉头去打；掉精魄与火灵砂。", "card": 1, "spirit": 1, "sx": 565, "sy": 695, "chart": "ch5-map-danzao", "sleft": false},
+    {"id": "c5-b-suixianfeng", "type": "boss", "x": 394, "y": 428, "n": "燧先锋", "a": "清凉坡隐藏路", "d": "点亮陨砖坑后火被扑灭，回头走隐藏路，右边碎石块旁（地图坐标待校准）。", "card": 1, "spirit": 1, "sx": 565, "sy": 695, "chart": "ch5-map-danzao", "sleft": false},
     {"id": "c5-cart-3", "type": "boss", "x": 468, "y": 368, "left": 1, "n": "红银战车 ③", "a": "翠云殿前阶", "d": "五行战车 3/5，拆完务必再找旁皓斧力士对话！", "card": 1, "sx": 495, "sy": 375, "chart": "ch5-map-danzao", "sleft": true},
     {"id": "c5-b-tudi", "type": "boss", "x": 566, "y": 372, "n": "火焰山土地", "a": "翠云殿", "d": "【战前确认已拉马哥鞭！】战后拿龙膏、打坐②、回谷口领黯雷！", "card": 1, "major": 1, "sx": 515, "sy": 255, "chart": "ch5-map-danzao", "sleft": false},
     {"id": "c5-b-jiuye", "type": "boss", "x": 634, "y": 292, "n": "九叶灵芝精", "a": "火燎三关旁", "d": "拔发光巨参触发，弱火，掉精魄。", "card": 1, "spirit": 1, "sx": 575, "sy": 445, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-b-yechawang", "type": "boss", "x": 532, "y": 86, "n": "红孩儿 / 夜叉王", "a": "火光地陨砖坑", "d": "章末双连战，夺「身本忧」与第一神法宝【芭蕉扇】！", "card": 1, "major": 1, "sx": 545, "sy": 175, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-b-suitongling", "type": "boss", "x": 846, "y": 642, "n": "燧统领", "a": "丹灶谷谷口门左侧", "d": "谷口土地庙前大门左边；喝湘妃葫芦可免疫岩浆。", "card": 1, "hidden": 1, "sx": 295, "sy": 355, "chart": "ch5-map-huoyan", "sleft": true},
-    {"id": "c5-b-huoling", "type": "boss", "x": 948, "y": 642, "left": 1, "n": "火灵元母", "a": "清凉坡右岩浆坑", "d": "交付 4 枚火灵砂召唤，掉精魄。", "card": 1, "spirit": 1, "hidden": 1, "sx": 275, "sy": 295, "chart": "ch5-map-huoyan", "sleft": true},
+    {"id": "c5-b-huoling", "type": "boss", "x": 948, "y": 642, "left": 1, "n": "火灵元母", "a": "清凉坡隐藏路", "d": "地上红圈互动，需要 4 个火灵砂（缺的去土地庙买）。", "card": 1, "spirit": 1, "hidden": 1, "sx": 275, "sy": 295, "chart": "ch5-map-huoyan", "sleft": true},
     {"id": "c5-b-bolang", "type": "boss", "x": 958, "y": 564, "left": 1, "n": "波浪浪（收官蛙）", "a": "清凉坡大门内右", "d": "最后一只青蛙，掉最后一枚小活师升满蛙精魄！", "card": 1, "hidden": 1, "sx": 415, "sy": 235, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-b-xinghong", "type": "boss", "x": 948, "y": 282, "left": 1, "n": "兴烘掀 & 掀烘兴", "a": "隐·璧水洞洞天深处", "d": "双铁球妖王。", "card": 1, "hidden": 1, "sx": 545, "sy": 465, "chart": "ch5-map-bishui", "sleft": false},
     {"id": "end-bishui", "type": "boss", "x": 948, "y": 148, "left": 1, "n": "璧水金睛兽（5/5）", "a": "隐·璧水洞水火道", "d": "引破冰墙转冰态逃课！掉大力铁角×3 + 真结局 5/5 圆满！", "card": 1, "hidden": 1, "major": 1, "sx": 535, "sy": 235, "chart": "ch5-map-bishui", "sleft": false},
     {"id": "c5-i-mage1", "type": "warn", "x": 372, "y": 478, "n": "坏战车④（杀土地前拉鞭！）", "a": "谷口岩浆左岔路", "d": "【最高危！】击败火焰山土地前必拉鞭聊马哥；战后再拉得【黯雷】！", "major": 1, "sx": 365, "sy": 615, "chart": "ch5-map-danzao", "sleft": true},
     {"id": "c5-cart-5", "type": "warn", "x": 916, "y": 598, "n": "赤金战车 ⑤（开门）", "a": "清凉坡冰火门前", "d": "联手皓斧力士拆毁并对话，开启【隐·璧水洞】！", "card": 1, "hidden": 1, "major": 1, "sx": 355, "sy": 245, "chart": "ch5-map-huoyan", "sleft": true},
-    {"id": "c5-m-chunqiu", "type": "med", "x": 228, "y": 598, "n": "打坐① 春秋寨崖前", "a": "灰烬林春秋寨", "d": "过桥右侧俯瞰熔岩峡谷崖边，+1 灵光点。", "sx": 515, "sy": 665, "chart": "ch5-map-huoyan", "sleft": false},
+    {"id": "c5-m-chunqiu", "type": "med", "x": 228, "y": 598, "n": "打坐① 春秋寨", "a": "灰烬林春秋寨", "d": "过小木桥后两条阶梯中右边那条上去，+1 灵光点。", "sx": 515, "sy": 665, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-m-cuiyun", "type": "med", "x": 544, "y": 425, "n": "打坐② 翠云殿内", "a": "丹灶谷翠云殿", "d": "击败火焰山土地后大殿正前方，+1 灵光点。", "sx": 455, "sy": 265, "chart": "ch5-map-danzao", "sleft": true},
     {"id": "c5-m-huoliao", "type": "med", "x": 642, "y": 240, "n": "打坐③ 火燎三关", "a": "火光地火燎三关", "d": "火燎三关土地庙旁边，+1 灵光点。", "sx": 435, "sy": 395, "chart": "ch5-map-huoyan", "sleft": true},
-    {"id": "c5-m-bishui", "type": "med", "x": 948, "y": 425, "left": 1, "n": "打坐④ 炼魔坑（24/24！）", "a": "隐·璧水洞炼魔坑", "d": "悬崖底空地，全篇最后一处打坐大圆满！", "hidden": 1, "sx": 565, "sy": 725, "chart": "ch5-map-bishui", "sleft": false},
-    {"id": "c5-i-vine1", "type": "item", "x": 188, "y": 587, "left": 1, "n": "落伽香藤 ①", "a": "春秋寨崖边", "d": "枯树采集，升葫芦。", "sx": 485, "sy": 635, "chart": "ch5-map-huoyan", "sleft": false},
+    {"id": "c5-m-bishui", "type": "med", "x": 948, "y": 425, "left": 1, "n": "打坐④ 炼魔坑（24/24！）", "a": "隐·璧水洞炼魔坑", "d": "炼魔坑土地庙右拐走到头，全篇最后一处打坐！", "hidden": 1, "sx": 565, "sy": 725, "chart": "ch5-map-bishui", "sleft": false},
+    {"id": "c5-i-vine1", "type": "item", "x": 188, "y": 587, "left": 1, "n": "落伽香藤 ①", "a": "灰烬台", "d": "灰烬台往下过门后右边走到头的树上（地图坐标待校准）。", "sx": 485, "sy": 635, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-i-bioujd", "type": "item", "x": 318, "y": 556, "n": "碧藕金丹", "a": "火燎二关旁石阶", "d": "金盒拾取，永久生命上限。", "sx": 555, "sy": 555, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-i-shangqing", "type": "item", "x": 444, "y": 262, "n": "神珍 · 上清宝葫芦（10口）", "a": "罗刹宫袁守诚火盆", "d": "携 9 口药师佛葫芦于火盆点化，全作唯一 10 口神珍葫芦！", "major": 1, "sx": 535, "sy": 455, "chart": "ch5-map-danzao", "sleft": false},
-    {"id": "c5-i-taiyi", "type": "item", "x": 368, "y": 302, "left": 1, "n": "太乙紫金丹 & 三冬虫", "a": "罗刹宫右廊", "d": "右廊巨斧守卫后金盒永久法力上限 + 旁绿缸三冬虫。", "sx": 585, "sy": 515, "chart": "ch5-map-danzao", "sleft": false},
+    {"id": "c5-i-taiyi", "type": "item", "x": 368, "y": 302, "left": 1, "n": "太乙紫金丹", "a": "罗刹宫土地庙旁", "d": "罗刹宫土地庙旁的宝箱附近（地图坐标待校准）。", "sx": 585, "sy": 515, "chart": "ch5-map-danzao", "sleft": false},
     {"id": "c5-i-longgao", "type": "item", "x": 592, "y": 416, "n": "仙品神酒 · 龙膏（3槽）", "a": "翠云殿宝座后", "d": "回血 + 大幅加攻 + 3 泡酒槽，顶配爆发佳酿！", "sx": 565, "sy": 215, "chart": "ch5-map-danzao", "sleft": false},
     {"id": "c5-i-anlei", "type": "item", "x": 426, "y": 488, "n": "变身 · 黯雷（马哥终章）", "a": "谷口坏战车", "d": "杀完火焰山土地立刻回坏战车再拉一次鞭绳必得！", "sx": 365, "sy": 565, "chart": "ch5-map-danzao", "sleft": true},
-    {"id": "c5-i-vine2", "type": "item", "x": 596, "y": 216, "n": "落伽香藤 ②", "a": "火燎三关下坡", "d": "下坡枯树采集，升葫芦。", "sx": 455, "sy": 365, "chart": "ch5-map-huoyan", "sleft": true},
-    {"id": "c5-i-jiuzhuan", "type": "item", "x": 566, "y": 172, "n": "九转金丹", "a": "滚铁球崖尽头", "d": "剧情停铁球后回头捡尽头金盒，永久气力上限。", "sx": 585, "sy": 325, "chart": "ch5-map-huoyan", "sleft": false},
+    {"id": "c5-i-vine2", "type": "item", "x": 596, "y": 216, "n": "落伽香藤 ②", "a": "清凉坡隐藏路", "d": "陨砖坑往回、火被扑灭后的隐藏路左边树上（地图坐标待校准）。", "sx": 455, "sy": 365, "chart": "ch5-map-huoyan", "sleft": true},
+    {"id": "c5-i-jiuzhuan", "type": "item", "x": 566, "y": 172, "n": "九转金丹", "a": "隐·璧水洞炼魔坑", "d": "打完掀烘兴与兴烘掀后走上阶梯，路左侧（地图坐标待校准）。", "sx": 585, "sy": 325, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-i-dali", "type": "item", "x": 902, "y": 356, "n": "大力铁角 ×1（宝箱）", "a": "隐·璧水洞沿途", "d": "一周目共限 4 枚（此箱 1 + 金睛兽 3），优先铸混铁棍/霸体！", "hidden": 1, "sx": 525, "sy": 605, "chart": "ch5-map-bishui", "sleft": false},
     {"id": "c5-i-bajiao", "type": "item", "x": 594, "y": 86, "n": "法宝 · 芭蕉扇", "a": "火光地陨砖坑", "d": "击败夜叉王必得，飓风无限破盾，二郎神第一克星！", "sx": 615, "sy": 175, "chart": "ch5-map-huoyan", "sleft": false},
     {"id": "c5-sp-xinghong", "type": "spirit", "x": 528, "y": 214, "left": 1, "n": "精魄 · 兴烘掀（铁球）", "a": "滚铁球崖道尽头", "d": "铁球停转后回头至崖底尽头直接收服。", "sx": 555, "sy": 355, "chart": "ch5-map-huoyan", "sleft": false},

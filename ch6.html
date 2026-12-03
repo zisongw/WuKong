@@ -1005,6 +1005,28 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .rt-hide-done .rt-task.done{display:none}
 .rt-hide-done .rt-stage.complete .rt-steps,.rt-hide-done .rt-stage.complete .warn-banner{display:none}
 .rt-k{color:var(--gold);font-weight:700}
+.rt-need{margin:4px 0 2px 24px;padding:6px 10px;border-left:3px solid var(--seal);background:var(--seal-soft);border-radius:0 4px 4px 0;font-size:14px;line-height:1.65;color:var(--ink);max-width:40em}
+.rt-go .rt-need{margin-left:0}
+.rt-need b{color:var(--seal);margin-right:8px;font-weight:700}
+.rt-task.done .rt-need{opacity:.55}
+.rt-shots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px 24px}
+.rt-go .rt-shots{margin-left:0}
+.rt-shots .fig.rt-shot{width:200px;aspect-ratio:16/9}
+.rt-shots .fig.rt-shot figcaption{font-size:12px;padding:12px 7px 5px}
+.rt-shots .fig.broken{width:200px;min-height:70px}
+@media (max-width:520px){.rt-shots .fig.rt-shot,.rt-shots .fig.broken{width:calc(50% - 4px)}}
+.rt-miss{margin:12px 0 0;border-top:1px dashed var(--line-strong);padding-top:10px}
+.rt-miss summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:revert}
+.rt-miss summary b{font-family:var(--med);font-weight:400;font-size:16px;color:var(--seal);letter-spacing:.04em}
+.rt-miss-n{font-size:12.5px;color:var(--smoke)}
+.rt-miss-list{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:6px;max-width:58em}
+.rt-miss-list li{font-size:14px;line-height:1.6}
+.rt-miss-list li.done{opacity:.5}
+.rt-miss-list li.done .rt-miss-t{text-decoration:line-through;text-decoration-color:var(--seal)}
+.rt-miss-a{color:var(--ink);text-decoration:none}
+.rt-miss-a:hover .rt-miss-t,.rt-miss-a:focus-visible .rt-miss-t{color:var(--gold)}
+.rt-miss-w{color:var(--smoke);font-size:12.5px;margin-right:8px}
+.rt-miss-need{margin:1px 0 0;color:var(--ink-2);font-size:13.5px}
 .story-intro{color:var(--ink-2);margin:0 0 16px}
 .spoil .btn[aria-expanded="false"]{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
 </style>
@@ -1341,7 +1363,7 @@ var CHAPTER_IDS = {
     "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
     "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
     "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
-    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin","r-mage"
   ],
   ch2: [
     "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
@@ -1353,7 +1375,7 @@ var CHAPTER_IDS = {
     "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
     "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
     "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
-    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2"
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2","c2-r-rat","c2-r-rat2","c2-i-xingjiu","c2-r-pig1","c2-r-gu1","c2-r-gu2","c2-r-gu3"
   ],
   ch3: [
     "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
@@ -1367,7 +1389,7 @@ var CHAPTER_IDS = {
     "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
     "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
     "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
-    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang"
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang","c3-i-xiangyun","c3-i-vine1","c3-i-vine2","c3-i-vine3","c3-i-worm1","c3-i-worm2","c3-i-guilei","c3-i-mage","c3-i-baihu","c3-r-anshenfa","c3-r-douli1","c3-r-douli2","c3-r-baifo","c3-r-fox","c3-r-zhang"
   ],
   ch4: [
     "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
@@ -1380,7 +1402,7 @@ var CHAPTER_IDS = {
     "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
     "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
     "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
-    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi"
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi","c4-i-worm1","c4-i-worm2","c4-i-worm3","c4-i-vine4","c4-i-miaoxian","c4-i-cocoon1","c4-i-cocoon2","c4-i-cocoon3","c4-s-qinlang"
   ],
   ch5: [
     "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
@@ -1393,7 +1415,7 @@ var CHAPTER_IDS = {
     "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
-    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui","c5-i-dingyan","c5-r-haofu2","c5-s-xinghong","c5-i-worm2"
   ],
   ch6: [
     "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
@@ -3266,9 +3288,35 @@ function gsUrl(p){
   var n = String(p).split(",")[0];
   return "https://www.gamersky.com/handbook/202408/1803231" + (n === "1" ? "" : "_" + n) + ".shtml";
 }
+var GS_IMG = {
+  A:"https://img1.gamersky.com/image2024/08/20240822_ax_156_1/",
+  B:"https://img1.gamersky.com/image2024/08/20240823_ax_156_1/",
+  C:"https://img1.gamersky.com/image2024/08/20240823_ax_156_2/",
+  D:"https://img1.gamersky.com/image2024/08/20240823_ax_156_3/",
+  E:"https://img1.gamersky.com/image2024/08/20240831_ax_156_1/",
+  F:"https://img1.gamersky.com/image2024/08/20240824_ax_156_1/",
+  G:"https://img1.gamersky.com/image2024/08/20240824_ax_156_2/",
+  H:"https://img1.gamersky.com/image2024/08/20240825_ax_156_1/",
+  I:"https://img1.gamersky.com/image2024/08/20240825_ax_156_2/",
+  J:"https://img1.gamersky.com/image2024/08/20240826_ax_156_1/",
+  K:"https://img1.gamersky.com/image2024/08/20240819_ax_156_2/",
+  L:"https://img1.gamersky.com/image2024/08/20240831_ax_156_2/",
+  M:"https://img1.gamersky.com/image2024/08/20240821_ax_156_2/",
+  N:"https://img1.gamersky.com/image2024/08/20240828_ax_156_1/",
+  O:"https://img1.gamersky.com/image2024/08/20240827_ax_156_1/",
+  P:"https://img1.gamersky.com/image2024/08/20240831_ax_156_5/",
+  Q:"https://img1.gamersky.com/image2024/08/20240821_ax_156_1/"
+};
+function gsShot(code, cap, page){
+  /* code 形如 "B1663"（前缀字母 = 图床目录，后面是文件号），也可直接给完整 URL */
+  var full, thumb;
+  if (/^https?:/.test(code)) { full = code; thumb = code; }
+  else { var base = GS_IMG[code.charAt(0)], n = code.slice(1); full = base + n + ".jpg"; thumb = base + n + "_S.jpg"; }
+  return pic(thumb, cap, "游民星空", page ? gsUrl(page) : "https://www.gamersky.com/handbook/202408/1803231.shtml", full, "rt-shot", full);
+}
 function renderRouteV14(listId, data, mkPics, chKey){
   var host = document.getElementById(listId); if (!host) return;
-  var tasks = [], stages = [], no = 0, nextTarget = null;
+  var tasks = [], stages = [], conds = [], no = 0, nextTarget = null;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var tools = el("div", { cls:"rt-tools" });
@@ -3319,20 +3367,36 @@ function renderRouteV14(listId, data, mkPics, chKey){
       if (stg.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 注意：</b>" + stg.warn }));
       var steps = el("ol", { cls:"rt-steps" });
       var ids = [];
+      function addShots(row, ims){
+        if (!ims || !ims.length) return;
+        var box = el("div", { cls:"rt-shots" });
+        ims.forEach(function(im){ box.appendChild(gsShot(im[0], im[1] || "", stg.gs)); });
+        row.appendChild(box);
+      }
+      function addNeed(row, need){
+        if (!need) return;
+        row.appendChild(el("div", { cls:"rt-need" }, [ el("b", { text:"条件" }), need ]));
+      }
       stg.s.forEach(function(x){
-        if (typeof x === "string") {
-          steps.appendChild(el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), x ]));
+        if (typeof x === "string" || (x && x.go)) {
+          var gtxt = typeof x === "string" ? x : x.go;
+          var gli = el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), gtxt ]);
+          if (x && x.need) addNeed(gli, x.need);
+          if (x && x.im) addShots(gli, x.im);
+          steps.appendChild(gli);
           return;
         }
-        var r, rIds;
-        if (Object.prototype.toString.call(x) === "[object Array]") {
-          rIds = [x[0]];
-          r = el("li", { cls:"rt-task" });
+        var r, rIds, need = null, ims = null, label = "";
+        if (Object.prototype.toString.call(x) === "[object Array]" || (x && x.id)) {
+          var o = x.id ? x : { id:x[0], t:x[1], tag:x[2], need:x[3] };
+          rIds = [o.id]; need = o.need; ims = o.im; label = o.t;
+          r = el("li", { cls:"rt-task" + (need ? " rt-cond" : "") });
           var lab = el("label");
-          lab.appendChild(check(x[0]));
-          var tx = el("span", { text:x[1] });
-          if (x[2]) tx.appendChild(el("span", { cls:"tag t-" + x[2][0], text:x[2][1] }));
+          lab.appendChild(check(o.id));
+          var tx = el("span", { text:o.t });
+          if (o.tag) tx.appendChild(el("span", { cls:"tag t-" + o.tag[0], text:o.tag[1] }));
           lab.appendChild(tx); r.appendChild(lab);
+          addNeed(r, need); addShots(r, ims);
         } else {
           rIds = x.ids.map(function(p){ return p[0]; });
           r = el("li", { cls:"rt-task rt-multi" });
@@ -3346,9 +3410,13 @@ function renderRouteV14(listId, data, mkPics, chKey){
           });
           r.appendChild(mini);
           if (x.tag) r.appendChild(el("span", { cls:"tag t-" + x.tag[0], text:x.tag[1] }));
+          need = x.need; label = x.t;
+          if (need) r.classList.add("rt-cond");
+          addNeed(r, need); addShots(r, x.im);
         }
         rIds.forEach(function(i){ ids.push(i); });
         tasks.push({ ids:rIds, row:r, stage:li });
+        if (need) conds.push({ row:r, ids:rIds, t:label, need:need, where:rg.r + " · " + stg.n });
         steps.appendChild(r);
       });
       li.appendChild(steps);
@@ -3362,7 +3430,27 @@ function renderRouteV14(listId, data, mkPics, chKey){
     host.appendChild(sec);
   });
 
+  var condItems = [];
+  if (conds.length) {
+    var det = el("details", { cls:"rt-miss", open:"open" });
+    det.appendChild(el("summary", null, [ el("b", { text:"本回有前置条件 / 容易错过的项目" }), el("span", { cls:"rt-miss-n", text:conds.length + " 项" }) ]));
+    var mol = el("ol", { cls:"rt-miss-list" });
+    conds.forEach(function(c){
+      var a = el("a", { href:"#", cls:"rt-miss-a" }, [ el("span", { cls:"rt-miss-w", text:c.where }), el("span", { cls:"rt-miss-t", text:c.t }) ]);
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        c.row.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"center" });
+        c.row.classList.remove("rt-hl"); void c.row.offsetWidth; c.row.classList.add("rt-hl");
+      });
+      var mli = el("li", null, [ a, el("p", { cls:"rt-miss-need", text:c.need }) ]);
+      mol.appendChild(mli); condItems.push({ li:mli, ids:c.ids });
+    });
+    det.appendChild(mol);
+    tools.appendChild(det);
+  }
+
   function upd(){
+    condItems.forEach(function(c){ c.li.classList.toggle("done", c.ids.every(isDone)); });
     nextTarget = null;
     tasks.forEach(function(t){
       var d = t.ids.every(isDone);
@@ -3398,65 +3486,71 @@ function renderRouteV14(listId, data, mkPics, chKey){
 }
 
 var ROUTE_V14 = [
-{ r:"山脚", sub:"青嶂道 · 望犀坡 · 见鹿林 · 捕螂汀", rk:[["rt-qingzhang","云","crown"],["rt-sideboss","蛙","jade"]], st:[
-  { n:"青嶂道", gs:77, s:[
-    ["c6-i-qiankun","（可选）先回六六村找申猴，买第六回新上架的葫芦与酒",["item","补给"]],
-    ["c6-i-baihua","（可选）同时在申猴处买泡酒物【百花蕤】",["item","泡酒物"]],
-    ["c6-sh-qingzhang","青嶂道土地庙上香"],
-    ["c6-b-wanglingguan","击败「王灵官」，得【筋斗云】",["boss","主线"]],
-    ["c6-i-oldset","驾云飞回本回起点，高处树下开宝箱，拿【凡品大圣套】",["item","隐藏套装"]],
-    "飞回拿到筋斗云的地方",
-    ["c6-b-tiaolang","飞到面前悬崖下的水池，击败「跳浪蛟」",["boss","支线"]],
-    ["c6-i-bishuizhu","拿到珍玩【辟水珠】",["item","珍玩"]]
+{ r:"山脚", sub:"青嶂道 · 望犀坡 · 见鹿林 · 捕螂汀", st:[
+  { n:"青嶂道", gs:77, warn:"这时就能去最后一个隐藏关卡（隐·梅山），但先别去：先打梅山的话只能看到隐藏结局，看不到普通结局。想一周目两个结局都看，按本页顺序走。", s:[
+    { id:"c6-sh-qingzhang", t:"一路打天兵天将，青嶂道土地庙上香（解锁厌火套装）" },
+    { id:"c6-i-qiankun", t:"（可选）缩地到如意画轴，申猴处买葫芦「乾坤彩葫芦」和酒「千日醉」", tag:["item","补给"], im:[["J1823","申猴的新货"]] },
+    { id:"c6-i-baihua", t:"（可选）同时买泡酒物「百花蕤」", tag:["item","泡酒物"] },
+    { id:"c6-b-wanglingguan", t:"回土地庙往前，击败「王灵官」（最后的火圈可以用芭蕉扇破掉），得【筋斗云】和丹方「登仙散」", tag:["boss","主线"], im:[["O150","王灵官"]] },
+    { go:"一定要记住拿到筋斗云的这个位置：面前悬崖下是一条河，八戒往右边两处有闪电的地方飞走了。后面都以这里为起点", need:"本回大部分路线都以这个起点为参照，不记住很容易迷路。", im:[["O1203","筋斗云起点"],["https://img1.gamersky.com/upimg/pic/2024/12/25/origin_202412251719164337.jpg","花果山标注地图"],["O1212","花果山简图"]] },
+    { go:"转身往回走（建议步行），穿过满是铁链的山谷回到青嶂道土地庙，再走回本回一开始的起点", im:[["O1253","铁链山谷"]] },
+    { id:"c6-i-oldset", t:"在本回起点召唤筋斗云飞起来，左边大树下开宝箱，得【凡品大圣套装】", tag:["item","隐藏套装"], need:"要先拿到筋斗云才飞得上去。", im:[["P1335","起点左边的大树"],["O1337","宝箱"]] }
   ]},
-  { n:"望犀坡", gs:78, s:[
-    ["c6-sh-wangxi","望犀坡土地庙上香"],
-    ["c6-b-jinjiuxi","击败「金甲犀」",["boss","主线"]],
-    ["c6-set-armor","拿到【锁子黄金甲】",["item","大圣套 1/5"]],
-    ["c6-b-langbobo","附近河边空地击败「浪波波」",["boss","支线"]],
-    ["c6-i-xianbao","拿到珍玩【仙胞石片】",["item","珍玩"]]
+  { n:"望犀坡", gs:78, warn:"本回很多妖怪要你从筋斗云上下来、落到地面才会出现或进入战斗。", s:[
+    { go:"回到筋斗云起点，乘云向前，看正下方的水池", im:[["O1358","起点与水池"]] },
+    { id:"c6-b-tiaolang", t:"落进面前下方的水池，击败「跳浪蛟」", tag:["boss","支线"], need:"要从筋斗云上下来落进水池，它才会出现。", im:[["O1446","面前下方的水池"],["O1507","跳浪蛟"]] },
+    { id:"c6-i-bishuizhu", t:"拿到珍玩【避水珠】", tag:["item","珍玩"] },
+    { id:"c6-sh-wangxi", t:"从起点往右，飞到河边高地上有大闪电的地方，望犀坡土地庙上香", im:[["O1584","望犀坡"]] },
+    { id:"c6-b-jinjiuxi", t:"到空地上击败「金甲犀」（打断犀角后它会虚弱一阵，角过一会儿还会长出来）", tag:["boss","主线"] },
+    { id:"c6-set-armor", t:"拿到衣甲【锁子黄金甲】", tag:["item","大圣套 1/5"], im:[["O1642","金甲犀"]] },
+    { id:"c6-b-langbobo", t:"望犀坡附近的河边空地，击败最后一只大青蛙「浪波波」", tag:["boss","支线"], im:[["O1699","河边空地"]] },
+    { id:"c6-i-xianbao", t:"拿到珍玩【仙胞石片】（青蛙精魄可以升满级了）", tag:["item","珍玩"], im:[["O1701","浪波波"]] }
   ]},
   { n:"见鹿林", gs:79, s:[
-    ["c6-sh-jianlu","见鹿林土地庙上香"],
-    ["c6-b-buyunlu","击败「步云鹿」",["boss","主线"]],
-    ["c6-set-boots","拿到【藕丝步云履】",["item","大圣套 2/5"]]
+    { id:"c6-sh-jianlu", t:"去河对岸有很多红色树和大闪电的见鹿林（筋斗云起点就能看到），入口处土地庙上香", im:[["O1722","花果山简图"],["O1777","见鹿林的闪电"]] },
+    { id:"c6-b-buyunlu", t:"进去击败「步云鹿」——龙卷风太多时用定风珠", tag:["boss","主线"], im:[["O1810","步云鹿"],["O1832","定风珠"]] },
+    { id:"c6-set-boots", t:"拿到腿甲【藕丝步云履】", tag:["item","大圣套 2/5"] }
   ]},
   { n:"捕螂汀", gs:80, s:[
-    ["c6-sh-bulang","捕螂汀土地庙上香"],
-    ["c6-b-fengchi","驾云追上大蚂蚱「凤翅将军」，把它抓住",["boss","主线"]],
-    ["c6-set-crown","拿到【凤翅紫金冠】",["item","大圣套 3/5"]],
-    "回捕螂汀土地庙触发剧情",
-    ["c6-b-bibilang","击败「碧臂螂」",["boss","主线"]],
-    ["c6-set-bracers","拿到【点翠飞龙釬】",["item","大圣套 4/5"]],
-    ["c6-b-dutongling","（可选）山脚林间空地击败「毒统领」",["boss","可选"]],
-    ["c6-b-shuimu","（可选）捕螂汀上方左侧水池击败「水木兽」",["boss","可选"]]
+    { go:"回到筋斗云起点，这次往左（河流的另一头）。河对岸悬崖边坐着一个发蓝光的「石子」，远处就能看到，可以当标志", im:[["O1853","花果山简图"],["O1883","往左"]] },
+    { id:"c6-sh-bulang", t:"河的另一头有棵很显眼的橙黄色大树，捕螂汀土地庙就在树下", im:[["O1969","橙黄色大树"]] },
+    { go:"以橙黄色大树为参照，左手边有两块像停机坪的空地：这是大蚂蚱「凤翅将军」的两个落点", im:[["O11061","两个落点"]] },
+    { id:"c6-b-shuimu", t:"凤翅将军起点旁的水池里，击败带名字血条的大号「水木兽」", tag:["boss","成就"], need:"水里到处趴着的普通水木兽只能解锁图鉴；要做成就，必须打这只带血条的。", im:[["O11089","水里的水木兽"],["O11157","带血条的大号水木兽"]] },
+    { id:"c6-b-dutongling", t:"凤翅将军第二个落点旁的河边高地上，有块石头就是「毒统领」，落地后它才会动；击败它", tag:["boss","图鉴"], need:"要落到地面上它才会动。全图大约有 4 只，打一只就解锁图鉴。", im:[["O11239","河边高地上的石头"]] },
+    { id:"c6-b-fengchi", t:"抓住「凤翅将军」：在落点等它落地，飞过去落在背上，爬到头部抓住触须", tag:["boss","主线"], need:"它起跳时会提示长按，跳跃途中要一直按住，否则会被甩下来（还需要足够的体力）。跳几次后它会停下喷火，迅速开辟火罩再抓触须，扛过火烧就成功。", im:[["O11274","落在背上"],["O11287","抓住触须"],["O11327","长按不放"],["O11386","开辟火罩"]] },
+    { id:"c6-set-crown", t:"拿到头冠【凤翅紫金冠】", tag:["item","大圣套 3/5"], im:[["O11417","凤翅紫金冠"]] },
+    { id:"c6-b-bibilang", t:"回到橙黄色大树（捕螂汀土地庙）触发剧情，然后击败「碧臂螂」", tag:["boss","主线"], need:"要先拿到前面三件大圣装备，回到这棵树下才会触发剧情。", im:[["O11460","触发剧情"],["O11490","碧臂螂"]] },
+    { id:"c6-set-bracers", t:"拿到臂甲【点翠飞龙釬】", tag:["item","大圣套 4/5"] }
   ]}
 ]},
-{ r:"水帘洞", sub:"峰回路 · 天真顶", rk:[["rt-wuyun","蕴","sand"],["rt-shuilian","棒","ember"]], st:[
+{ r:"水帘洞", sub:"峰回路 · 天真顶 · 普通结局", st:[
   { n:"峰回路", gs:81, s:[
-    ["c6-b-shizi","河对岸悬崖边击败「石子」",["boss","支线"]],
-    ["c6-b-dashigandang","击败「大石敢当」，它会化作一块岩石",["boss","支线"]],
-    ["c6-i-shiyun","爬到岩石上拿最后一蕴【识蕴】",["side","五蕴"]],
-    ["c6-i-wuyundan","进如意画轴找戌狗，炼制【五蕴丹】",["item","五蕴丹"]],
-    ["c6-set-staff","进入水帘洞，拿到【如意金箍棒】",["item","大圣套 5/5"]],
-    ["c6-sh-fenghui","峰回路土地庙上香"]
+    { id:"c6-b-shizi", t:"到河对岸悬崖边，击败发蓝光的「石子」；往里走是岔路口：右边是大石敢当，左边是水帘洞", tag:["boss","支线"], im:[["O11512","花果山简图"],["O11624","岔路口"]] },
+    { id:"c6-b-dashigandang", t:"往右击败「大石敢当」（打不过可以先去左边拿金箍棒、点亮土地庙，再回来打）", tag:["boss","支线"], need:"前四回的色蕴、受蕴、想蕴、行蕴必须都拿到，才能打它。靠近时筋斗云要降低高度，否则会被它震下来摔死。", im:[["O11689","大石敢当"]] },
+    { id:"c6-i-shiyun", t:"跳上它变成的那座山，拿到最后一蕴【识蕴】", tag:["side","五蕴"], need:"要先击败大石敢当。", im:[["O11737","它变成的山"],["O11739","识蕴"]] },
+    { id:"c6-i-wuyundan", t:"缩地到如意画轴，找戌狗炼制【五蕴丹】", tag:["item","五蕴丹"], need:"色、受、想、行、识五蕴要全部集齐。", im:[["O11786","戌狗炼丹"]] },
+    { go:"往左走：水帘洞在瀑布后面，走上坡直接跳进瀑布", im:[["O11798","瀑布"],["O11811","跳进瀑布"]] },
+    { id:"c6-set-staff", t:"进洞拿到武器【如意金箍棒】（五件大圣装备穿齐，重击能蓄四颗棍势）", tag:["item","大圣套 5/5"], im:[["O11924","如意金箍棒"]] },
+    { id:"c6-sh-fenghui", t:"上山经过峰回路土地庙上香，继续上山", im:[["O11947","峰回路土地庙"]] }
   ]},
-  { n:"天真顶", gs:82, warn:"游民的顺序是：先打出普通结局，再选「继续游戏」去做隐·梅山，回来再打一遍就是隐藏结局。", s:[
-    ["c6-sh-tianzhen","天真顶土地庙上香"],
-    ["c6-b-shiyuan","进入石卵，最终 Boss 战前半",["boss","终章"]],
-    ["c6-b-dasheng","最终 Boss 战后半 → 普通结局",["boss","终章"]]
+  { n:"天真顶 · 普通结局", gs:82, warn:"一周目想看两个结局：此时还不要去隐·梅山。没打梅山直接打最终 Boss 是普通结局；打完梅山再打，就只剩隐藏结局。", s:[
+    { id:"c6-sh-tianzhen", t:"一路杀上山，钻过狭缝，天真顶土地庙上香", im:[["O11988","天真顶土地庙"]] },
+    { go:"山顶和八戒说完话，进入石卵", im:[["O12010","山顶"]] },
+    { id:"c6-b-shiyuan", t:"最终 Boss 战前半（两个阶段）", tag:["boss","终章"] },
+    { id:"c6-b-dasheng", t:"最终 Boss 战后半（两个阶段）→ 普通结局", tag:["boss","终章"], need:"要看普通结局，这一战必须在去隐·梅山之前打。", im:[["O12060","石卵"]] }
   ]}
 ]},
-{ r:"隐藏结局", sub:"隐·梅山", hid:1, rk:[["rt-meishan","君","frost"]], st:[
-  { n:"隐·梅山", gs:83, warn:"前提：前五回的隐藏关卡（旧观音禅院、斯哈哩国、瓜田、紫云山、璧水洞）都已完成。", s:[
-    "普通结局后选「继续游戏」，回到天真顶土地庙",
-    "缩地到小西天·浮屠界·浮屠塔",
-    ["c6-sh-meijian","在正中间的壁画处见到弥勒，进入隐·梅山",["side","入口"]],
-    ["c6-b-erlang","击败「二郎显圣真君」",["boss","隐藏"]],
-    ["c6-i-sanjian","拿到【三尖两刃枪】",["item","神兵"]],
-    ["c6-i-qingqiong","拿到变身【青穹】",["item","变身"]],
-    "缩地回花果山·水帘洞·天真顶，再次进入石卵",
-    ["c6-end-true","再次通过最终 Boss 战 → 隐藏结局",["boss","隐藏结局"]]
+{ r:"隐藏结局", sub:"隐·梅山", hid:1, st:[
+  { n:"隐·梅山", gs:83, s:[
+    { go:"普通结局的字幕放完后选「继续游戏」（不要选「再入轮回」，那是二周目），回到最终 Boss 之前的天真顶土地庙", im:[["O12149","继续游戏"]] },
+    { go:"缩地到小西天·浮屠界·浮屠塔：七幅壁画已经有六幅，走向正中间那幅" },
+    { id:"c6-sh-meijian", t:"在正中间的壁画前见到弥勒，触发剧情，进入隐·梅山并点亮土地庙", tag:["side","入口"], need:"前五回的隐藏关卡都要完成：旧观音禅院、斯哈哩国、瓜田（翠笠武师）、紫云山、璧水洞。", im:[["O12238","正中间的壁画"]] },
+    { id:"c6-b-erlang", t:"击败「二郎显圣真君」（你变身，他也会跟着变身克制你）", tag:["boss","隐藏"], im:[["O12331","隐·梅山"]] },
+    { id:"c6-i-sanjian", t:"拿到武器【三尖两刃枪】", tag:["item","神兵"] },
+    { id:"c6-i-qingqiong", t:"拿到变身【青穹】", tag:["item","变身"], im:[["O12383","战后奖励"]] },
+    { go:"缩地回花果山·水帘洞·天真顶，再次进入石卵", im:[["O12431","回到石卵"]] },
+    { id:"c6-end-true", t:"再次通过最终 Boss 战 → 隐藏结局", tag:["boss","隐藏结局"], need:"必须先在隐·梅山击败二郎显圣真君。" },
+    { go:"之后选「继续游戏」还能回到最终 Boss 之前刷东西；选「再入轮回」进入二周目" }
   ]}
 ]}
 ];

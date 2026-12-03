@@ -959,6 +959,28 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .rt-hide-done .rt-task.done{display:none}
 .rt-hide-done .rt-stage.complete .rt-steps,.rt-hide-done .rt-stage.complete .warn-banner{display:none}
 .rt-k{color:var(--gold);font-weight:700}
+.rt-need{margin:4px 0 2px 24px;padding:6px 10px;border-left:3px solid var(--seal);background:var(--seal-soft);border-radius:0 4px 4px 0;font-size:14px;line-height:1.65;color:var(--ink);max-width:40em}
+.rt-go .rt-need{margin-left:0}
+.rt-need b{color:var(--seal);margin-right:8px;font-weight:700}
+.rt-task.done .rt-need{opacity:.55}
+.rt-shots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px 24px}
+.rt-go .rt-shots{margin-left:0}
+.rt-shots .fig.rt-shot{width:200px;aspect-ratio:16/9}
+.rt-shots .fig.rt-shot figcaption{font-size:12px;padding:12px 7px 5px}
+.rt-shots .fig.broken{width:200px;min-height:70px}
+@media (max-width:520px){.rt-shots .fig.rt-shot,.rt-shots .fig.broken{width:calc(50% - 4px)}}
+.rt-miss{margin:12px 0 0;border-top:1px dashed var(--line-strong);padding-top:10px}
+.rt-miss summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:revert}
+.rt-miss summary b{font-family:var(--med);font-weight:400;font-size:16px;color:var(--seal);letter-spacing:.04em}
+.rt-miss-n{font-size:12.5px;color:var(--smoke)}
+.rt-miss-list{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:6px;max-width:58em}
+.rt-miss-list li{font-size:14px;line-height:1.6}
+.rt-miss-list li.done{opacity:.5}
+.rt-miss-list li.done .rt-miss-t{text-decoration:line-through;text-decoration-color:var(--seal)}
+.rt-miss-a{color:var(--ink);text-decoration:none}
+.rt-miss-a:hover .rt-miss-t,.rt-miss-a:focus-visible .rt-miss-t{color:var(--gold)}
+.rt-miss-w{color:var(--smoke);font-size:12.5px;margin-right:8px}
+.rt-miss-need{margin:1px 0 0;color:var(--ink-2);font-size:13.5px}
 .story-intro{color:var(--ink-2);margin:0 0 16px}
 .spoil .btn[aria-expanded="false"]{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
 </style>
@@ -1303,7 +1325,7 @@ var CHAPTER_IDS = {
     "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
     "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
     "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
-    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin","r-mage"
   ],
   ch2: [
     "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
@@ -1315,7 +1337,7 @@ var CHAPTER_IDS = {
     "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
     "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
     "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
-    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2"
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2","c2-r-rat","c2-r-rat2","c2-i-xingjiu","c2-r-pig1","c2-r-gu1","c2-r-gu2","c2-r-gu3"
   ],
   ch3: [
     "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
@@ -1329,7 +1351,7 @@ var CHAPTER_IDS = {
     "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
     "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
     "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
-    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang"
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang","c3-i-xiangyun","c3-i-vine1","c3-i-vine2","c3-i-vine3","c3-i-worm1","c3-i-worm2","c3-i-guilei","c3-i-mage","c3-i-baihu","c3-r-anshenfa","c3-r-douli1","c3-r-douli2","c3-r-baifo","c3-r-fox","c3-r-zhang"
   ],
   ch4: [
     "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
@@ -1342,7 +1364,7 @@ var CHAPTER_IDS = {
     "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
     "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
     "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
-    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi"
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi","c4-i-worm1","c4-i-worm2","c4-i-worm3","c4-i-vine4","c4-i-miaoxian","c4-i-cocoon1","c4-i-cocoon2","c4-i-cocoon3","c4-s-qinlang"
   ],
   ch5: [
     "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
@@ -1355,7 +1377,7 @@ var CHAPTER_IDS = {
     "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
-    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui","c5-i-dingyan","c5-r-haofu2","c5-s-xinghong","c5-i-worm2"
   ],
   ch6: [
     "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
@@ -2389,9 +2411,35 @@ function gsUrl(p){
   var n = String(p).split(",")[0];
   return "https://www.gamersky.com/handbook/202408/1803231" + (n === "1" ? "" : "_" + n) + ".shtml";
 }
+var GS_IMG = {
+  A:"https://img1.gamersky.com/image2024/08/20240822_ax_156_1/",
+  B:"https://img1.gamersky.com/image2024/08/20240823_ax_156_1/",
+  C:"https://img1.gamersky.com/image2024/08/20240823_ax_156_2/",
+  D:"https://img1.gamersky.com/image2024/08/20240823_ax_156_3/",
+  E:"https://img1.gamersky.com/image2024/08/20240831_ax_156_1/",
+  F:"https://img1.gamersky.com/image2024/08/20240824_ax_156_1/",
+  G:"https://img1.gamersky.com/image2024/08/20240824_ax_156_2/",
+  H:"https://img1.gamersky.com/image2024/08/20240825_ax_156_1/",
+  I:"https://img1.gamersky.com/image2024/08/20240825_ax_156_2/",
+  J:"https://img1.gamersky.com/image2024/08/20240826_ax_156_1/",
+  K:"https://img1.gamersky.com/image2024/08/20240819_ax_156_2/",
+  L:"https://img1.gamersky.com/image2024/08/20240831_ax_156_2/",
+  M:"https://img1.gamersky.com/image2024/08/20240821_ax_156_2/",
+  N:"https://img1.gamersky.com/image2024/08/20240828_ax_156_1/",
+  O:"https://img1.gamersky.com/image2024/08/20240827_ax_156_1/",
+  P:"https://img1.gamersky.com/image2024/08/20240831_ax_156_5/",
+  Q:"https://img1.gamersky.com/image2024/08/20240821_ax_156_1/"
+};
+function gsShot(code, cap, page){
+  /* code 形如 "B1663"（前缀字母 = 图床目录，后面是文件号），也可直接给完整 URL */
+  var full, thumb;
+  if (/^https?:/.test(code)) { full = code; thumb = code; }
+  else { var base = GS_IMG[code.charAt(0)], n = code.slice(1); full = base + n + ".jpg"; thumb = base + n + "_S.jpg"; }
+  return pic(thumb, cap, "游民星空", page ? gsUrl(page) : "https://www.gamersky.com/handbook/202408/1803231.shtml", full, "rt-shot", full);
+}
 function renderRouteV14(listId, data, mkPics, chKey){
   var host = document.getElementById(listId); if (!host) return;
-  var tasks = [], stages = [], no = 0, nextTarget = null;
+  var tasks = [], stages = [], conds = [], no = 0, nextTarget = null;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var tools = el("div", { cls:"rt-tools" });
@@ -2442,20 +2490,36 @@ function renderRouteV14(listId, data, mkPics, chKey){
       if (stg.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 注意：</b>" + stg.warn }));
       var steps = el("ol", { cls:"rt-steps" });
       var ids = [];
+      function addShots(row, ims){
+        if (!ims || !ims.length) return;
+        var box = el("div", { cls:"rt-shots" });
+        ims.forEach(function(im){ box.appendChild(gsShot(im[0], im[1] || "", stg.gs)); });
+        row.appendChild(box);
+      }
+      function addNeed(row, need){
+        if (!need) return;
+        row.appendChild(el("div", { cls:"rt-need" }, [ el("b", { text:"条件" }), need ]));
+      }
       stg.s.forEach(function(x){
-        if (typeof x === "string") {
-          steps.appendChild(el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), x ]));
+        if (typeof x === "string" || (x && x.go)) {
+          var gtxt = typeof x === "string" ? x : x.go;
+          var gli = el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), gtxt ]);
+          if (x && x.need) addNeed(gli, x.need);
+          if (x && x.im) addShots(gli, x.im);
+          steps.appendChild(gli);
           return;
         }
-        var r, rIds;
-        if (Object.prototype.toString.call(x) === "[object Array]") {
-          rIds = [x[0]];
-          r = el("li", { cls:"rt-task" });
+        var r, rIds, need = null, ims = null, label = "";
+        if (Object.prototype.toString.call(x) === "[object Array]" || (x && x.id)) {
+          var o = x.id ? x : { id:x[0], t:x[1], tag:x[2], need:x[3] };
+          rIds = [o.id]; need = o.need; ims = o.im; label = o.t;
+          r = el("li", { cls:"rt-task" + (need ? " rt-cond" : "") });
           var lab = el("label");
-          lab.appendChild(check(x[0]));
-          var tx = el("span", { text:x[1] });
-          if (x[2]) tx.appendChild(el("span", { cls:"tag t-" + x[2][0], text:x[2][1] }));
+          lab.appendChild(check(o.id));
+          var tx = el("span", { text:o.t });
+          if (o.tag) tx.appendChild(el("span", { cls:"tag t-" + o.tag[0], text:o.tag[1] }));
           lab.appendChild(tx); r.appendChild(lab);
+          addNeed(r, need); addShots(r, ims);
         } else {
           rIds = x.ids.map(function(p){ return p[0]; });
           r = el("li", { cls:"rt-task rt-multi" });
@@ -2469,9 +2533,13 @@ function renderRouteV14(listId, data, mkPics, chKey){
           });
           r.appendChild(mini);
           if (x.tag) r.appendChild(el("span", { cls:"tag t-" + x.tag[0], text:x.tag[1] }));
+          need = x.need; label = x.t;
+          if (need) r.classList.add("rt-cond");
+          addNeed(r, need); addShots(r, x.im);
         }
         rIds.forEach(function(i){ ids.push(i); });
         tasks.push({ ids:rIds, row:r, stage:li });
+        if (need) conds.push({ row:r, ids:rIds, t:label, need:need, where:rg.r + " · " + stg.n });
         steps.appendChild(r);
       });
       li.appendChild(steps);
@@ -2485,7 +2553,27 @@ function renderRouteV14(listId, data, mkPics, chKey){
     host.appendChild(sec);
   });
 
+  var condItems = [];
+  if (conds.length) {
+    var det = el("details", { cls:"rt-miss", open:"open" });
+    det.appendChild(el("summary", null, [ el("b", { text:"本回有前置条件 / 容易错过的项目" }), el("span", { cls:"rt-miss-n", text:conds.length + " 项" }) ]));
+    var mol = el("ol", { cls:"rt-miss-list" });
+    conds.forEach(function(c){
+      var a = el("a", { href:"#", cls:"rt-miss-a" }, [ el("span", { cls:"rt-miss-w", text:c.where }), el("span", { cls:"rt-miss-t", text:c.t }) ]);
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        c.row.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"center" });
+        c.row.classList.remove("rt-hl"); void c.row.offsetWidth; c.row.classList.add("rt-hl");
+      });
+      var mli = el("li", null, [ a, el("p", { cls:"rt-miss-need", text:c.need }) ]);
+      mol.appendChild(mli); condItems.push({ li:mli, ids:c.ids });
+    });
+    det.appendChild(mol);
+    tools.appendChild(det);
+  }
+
   function upd(){
+    condItems.forEach(function(c){ c.li.classList.toggle("done", c.ids.every(isDone)); });
     nextTarget = null;
     tasks.forEach(function(t){
       var d = t.ids.every(isDone);
@@ -2521,97 +2609,105 @@ function renderRouteV14(listId, data, mkPics, chKey){
 }
 
 var ROUTE_V14 = [
-{ r:"苍狼林", sub:"前山 · 林外 · 观音禅院", imgs:[["yx","2024082092621692.jpg","开局：苍狼林",srcYX1],["wk",area.qianshan,"前山",srcWK],["yx","2024082092624695.jpg","林外：广智",srcYX1],["wk",area.guanyin,"观音禅院",srcWK]], st:[
+{ r:"苍狼林", sub:"前山 · 林外 · 观音禅院", st:[
   { n:"前山", gs:1, s:[
-    "序章结束后击败两只小狼妖，沿路采「老山参」等药材（见草就拔，后面炼丹要用）",
-    "走石阶上山开宝箱，跟着地上的金色光线就能找到土地庙",
-    ["r-shrine1","前山土地庙上香，领行旅图与「缩地青符」（死亡后会在最后拜过的土地庙复活）"],
-    ["x-caijin","（可选）在土地庙「谢礼」领取预购 / 豪华版 / 新春彩金等奖励",["side","谢礼"]],
-    "往前到桥边：向左跳下顺河走与直接过桥是相通的，先向右跳下桥，到河流源头采灵蕴",
-    "从桥洞出发顺着河往下走；小青蛙妖死后会爆毒，打完立刻躲远",
-    ["r-seyun","河流尽头等鬼鬼祟祟的身影离开，再调查佛头，得五蕴之一【色蕴】",["side","五蕴"]],
-    ["b-guhuyuan","河流右侧击败头目「牯护院」，打到一半土地现身传授【定身法】",["boss","主线"]],
-    "过门继续走：先搜刮山坡右侧的小水池，再走上山坡",
-    ["m-cangl","坡顶右拐进亭子，坐【打坐蒲团】（+1 灵光点）",["med","打坐 1/3"]],
-    "打坐完回头，钻进山洞就是「林外」土地庙"
+    { go:"序幕过后击败两只小狼妖，路上捡到药材「老山参」——地上的药材见到就采，后面炼丹要用", im:[["K1263","第一棵老山参"]] },
+    { go:"走石阶上山开宝箱", im:[["K1277","石阶上的宝箱"]] },
+    { id:"r-shrine1", t:"跟着地上的金色光线找到前山土地庙，上香；土地给你行旅图和「缩地青符」（死亡后会在最后拜过的土地庙复活）", im:[["K1303","金色光线"],["K1375","前山土地庙"]] },
+    { id:"x-caijin", t:"（可选）土地庙「谢礼」领取预购 / 豪华版奖励和新春彩金套装", tag:["side","谢礼"], im:[["K1505","谢礼"]] },
+    { go:"往前到桥边：向左跳下顺河走和直接过桥是相通的，等下再去。先向右跳下桥，到河流源头采灵蕴", im:[["K1682","向右跳下桥"],["K1684","河流源头"]] },
+    { go:"从桥洞出发顺着河往下走；小青蛙妖死后会爆毒，打完立刻躲远", im:[["K1838","顺河往下"],["K1887","小青蛙妖"]] },
+    { id:"r-seyun", t:"河流尽头有个鬼鬼祟祟的家伙，等它走后调查佛头，得五蕴之一【色蕴】", tag:["side","五蕴"], im:[["K1944","河流尽头的佛头"]] },
+    { id:"b-guhuyuan", t:"河流右侧击败头目「牯护院」（打到一半土地会现身教你【定身法】）", tag:["boss","主线"], im:[["K1946","牯护院"],["K1993","过门往前"]] },
+    { go:"过门后先搜山坡右边的小水池，再走上山坡", im:[["K11017","山坡右边的小水池"]] },
+    { id:"m-cangl", t:"坡顶右拐进亭子，坐【打坐蒲团】（+1 灵光点）", tag:["med","打坐 1/3"], im:[["K11080","亭子里的蒲团"]] },
+    { go:"打完坐回头，进山洞就是林外土地庙", im:[["K11104","回头进山洞"]] }
   ]},
-  { n:"林外", gs:2, warn:"幽魂必须在敲响第三口洪钟之前击败，否则会永久消失。", s:[
-    ["x-linwai","林外土地庙上香：解锁法术整备、天赋重修与货殖商店"],
-    "出庙就是岔路：直走是右侧的桥（通往幽魂和出口，留到最后），左拐上高处是左侧的桥",
-    ["r-axe","左桥桥头开宝箱；用棍花挡开桥上弓箭手的箭，一步步靠近击杀"],
-    ["b-guangzhi","过左桥后左拐进门，击败「广智」，拾起他的兵器得变身【赤潮】",["boss","支线"]],
-    ["bell-1","敲响广智身后的第一口洪钟",["side","三钟 1/3"]],
-    "把左桥、瀑布、河流这一片搜刮干净（有妖怪伪装成药材躲在地下）",
-    ["b-youhun","最后到右侧的桥击败「幽魂」（可变身赤潮、可把它引进树林卡位）",["warn","三钟前必杀"]],
-    ["i-maojing","拾取珍玩【猫睛宝串】；紫色精魄暂时捡不了，到蛇径再领",["item","珍玩"]],
-    ["r-path-gy","从幽魂所在空地的出口钻过山洞、走木栈道，前往观音禅院"]
+  { n:"林外", gs:2, warn:"幽魂必须在敲响第三口钟之前打掉，否则它会消失。本回一共三口钟，三口都敲响才会开启隐藏关卡。", s:[
+    { id:"x-linwai", t:"林外土地庙上香（解锁法术整备、天赋重修、货殖商店）", im:[["K11258","林外土地庙"]] },
+    { go:"认准河流和两座桥就不会迷路：出庙的岔路口直走是右边的桥（通往幽魂和出口，最后去），左拐上高处是左边的桥", im:[["https://img1.gamersky.com/upimg/pic/2024/12/24/origin_202412241655545093.jpg","林外标注地图"],["K11418","林外简图"],["K11462","出庙的岔路口"]] },
+    { id:"r-axe", t:"左桥桥头开宝箱；桥上有弓箭手，用棍花挡开箭，一步步靠近击杀", im:[["K11565","左桥桥头"],["K11567","桥上的弓箭手"]] },
+    { id:"b-guangzhi", t:"过左桥后左拐沿路进门，击败「广智」（定身打一套，站远等定身冷却再来），拾起他的兵器得变身【赤潮】", tag:["boss","支线"], im:[["K11595","广智和大钟"]] },
+    { id:"bell-1", t:"敲响广智身后的大钟", tag:["side","三钟 1/3"], need:"本回三口钟都敲响才会开启隐藏关卡「旧观音禅院」。", im:[["K11697","第一口钟"]] },
+    { go:"把左桥、瀑布、河流一带搜刮干净（有妖怪伪装成药材躲在地下）", im:[["K11735","伪装成药材的妖怪"]] },
+    { id:"b-youhun", t:"最后到右桥击败「幽魂」：它捶地连击伤害很高，可以躲远恢复，或把它引进树林卡住打", tag:["warn","三钟前必杀"], need:"要在敲第三口钟之前打掉。", im:[["K11836","幽魂"]] },
+    { id:"i-maojing", t:"拾取珍玩【猫睛宝串】；掉落的紫色精魄提示「未经点化」暂时捡不了，到蛇径再领", tag:["item","珍玩"], im:[["K11882","捡不了的精魄"]] },
+    { id:"r-path-gy", t:"从幽魂所在空地的出口钻过山洞、走木栈道，前往观音禅院", im:[["K11914","木栈道"]] }
   ]},
   { n:"观音禅院", gs:3, s:[
-    ["r-shrine-gy","观音禅院土地庙上香，解锁披挂铸造"],
-    ["b-lingxuzi","击败妖王「灵虚子」，得头冠「白脸子」（它怕火，开赤潮打）",["boss","主线"]],
-    ["i-bioujd","内殿佛牌前互动，得【碧藕金丹】（永久提升生命上限）",["item","金丹"]],
-    "穿过禅院继续前进，进入翠竹林"
+    { id:"r-shrine-gy", t:"观音禅院土地庙上香（解锁披挂铸造）" },
+    { go:"先搜院子，左前方角落有宝箱，然后往前" },
+    { id:"b-lingxuzi", t:"击败「灵虚子」，得头冠「白脸子」和玲珑内丹（法术、变身有就放）", tag:["boss","主线"], im:[["K11992","灵虚子"]] },
+    { go:"战斗的院子右边亭子里有宝箱" },
+    { id:"i-bioujd", t:"进正前方的房子，左边开盒子得【碧藕金丹】", tag:["item","金丹"], im:[["K12102","正前方的房子"],["K12104","碧藕金丹"]] }
   ]}
 ]},
-{ r:"翠竹林", sub:"后山 · 蛇径 · 白雾泽", imgs:[["wk",area.houshan,"后山",srcWK],["yx","2024082092625310.jpg","蛇径：葫芦仙人",srcYX2],["yx","2024082092625680.jpg","蛇径：左侧巨石小道",srcYX2],["yx","2024082092626212.jpg","白雾泽：悬崖栈道",srcYX2]], st:[
+{ r:"翠竹林", sub:"后山 · 蛇径 · 白雾泽", st:[
   { n:"后山", gs:4, s:[
-    "后山土地庙上香",
-    ["m-cuizhu","下石阶后贴左进山洞：初遇马哥（聊到台词重复），洞里坐【打坐蒲团】",["med","打坐 2/3"]]
+    { go:"走出房子，后山土地庙上香", im:[["K12129","后山土地庙"]] },
+    { id:"m-cuizhu", t:"下坡看到水池先别往前：走水池左边的小路进洞，坐【打坐蒲团】", tag:["med","打坐 2/3"], im:[["K12175","水池左边的小路"]] },
+    { id:"r-mage", t:"同一个洞里遇到马哥，反复对话直到台词重复", tag:["side","马哥"], need:"每个 NPC 都要聊到台词重复，不然他不会去下一个地方。马哥五回都要这样，第五回才能拿到变身「黯雷」。", im:[["K12177","马哥"],["K12197","聊到重复"]] },
+    { go:"回水池往前，主路右侧有棺材；右边水池搜一下，再走左边阶梯上去过桥（阶梯左边小路有灵蕴）", im:[["K12226","主路右侧的棺材"],["K12266","左边阶梯"]] },
+    { go:"过桥后的岔路口：右边亭子里开盒子拿丹药，然后走左边到蛇径土地庙", im:[["K12305","岔路口"],["K12307","往左"]] }
   ]},
   { n:"蛇径", gs:5, s:[
-    "蛇径土地庙上香",
-    ["r-yuan","沿石阶遇到葫芦仙人，点化葫芦后才能吸收精魄",["side","关键"]],
-    ["s-youhun","回土地庙「拾遗」领回幽魂精魄并装备",["spirit","精魄"]],
-    ["b-bolige","跳下溪谷逆流而上，山洞拐角击败「波里个浪」",["boss","支线"]],
-    ["s-bolige","吸收波里个浪精魄（另得小活师）",["spirit","精魄"]],
-    "穿过竹林，从山谷左侧的巨石小道往里走",
-    ["b-guangmou","击败「广谋」",["boss","主线"]],
-    ["s-guangmou","吸收广谋精魄",["spirit","精魄"]],
-    ["bell-2","沿广谋身后的山坡走到尽头，敲响第二口洪钟",["side","三钟 2/3"]]
+    { go:"蛇径土地庙上香，走阶梯上山", im:[["K12335","阶梯"]] },
+    { id:"r-yuan", t:"先往右遇到葫芦仙人，他会点化你的葫芦（之后才能吸收精魄），反复对话到重复", tag:["side","关键"], im:[["K12360","先往右"],["K12405","葫芦仙人"]] },
+    { go:"回来走左边过桥，一直走到河边：左拐是竹林（先不去），先右拐沿河走", im:[["K12479","河边"]] },
+    { id:"b-bolige", t:"击败「波里个浪」", tag:["boss","支线"], im:[["K12505","波里个浪"]] },
+    { id:"s-bolige", t:"吸收紫色精魄「波里个浪」（装备后右下角出现化身技）", tag:["spirit","精魄"], im:[["K12507","吸收精魄"],["K12533","化身技"]] },
+    { id:"s-youhun", t:"回土地庙点「拾遗」取回幽魂精魄（「修行-炼精」可以升级精魄）", tag:["spirit","精魄"], need:"要先让葫芦仙人点化葫芦。", im:[["K12585","拾遗"]] },
+    { go:"打完波里个浪往前也能到竹林：搜刮竹林，沿石头小路往前" },
+    { id:"b-guangmou", t:"击败「广谋」", tag:["boss","主线"], im:[["K12643","广谋"]] },
+    { id:"s-guangmou", t:"吸收精魄「广谋」", tag:["spirit","精魄"], im:[["K12645","广谋精魄"]] },
+    { id:"bell-2", t:"击败广谋后继续上山，敲响第二口钟；再回来走另一条路去下一个土地庙", tag:["side","三钟 2/3"], im:[["K12683","继续上山"],["K12685","第二口钟"],["K12687","回来走另一条路"]] }
   ]},
-  { n:"白雾泽", gs:6, warn:"击败白衣秀士后先别进他身后的山洞，先去敲第三口钟。", s:[
-    "白雾泽土地庙上香",
-    ["r-shenhou","悬崖栈道旁击败蛇巡司，救下申猴：解锁葫芦与酒的升阶、泡制",["side","申猴"]],
-    ["i-luojia","土地庙对面小道的枯树上采【落伽香藤】，回申猴处升葫芦",["item","香藤"]],
-    ["b-baiyi","湖边击败「白衣秀士」（有两个形态）",["boss","主线"]],
-    ["bell-3","走战场左侧小道，在亭中敲响第三口洪钟 → 自动进入隐藏关卡",["warn","三钟 3/3"]]
+  { n:"白雾泽", gs:6, warn:"打完白衣秀士先别往前走：往左去敲第三口钟进隐藏关卡，打完再回来进黑风洞。", s:[
+    { go:"白雾泽土地庙上香" },
+    { id:"i-luojia", t:"土地庙旁往里走，树干上采【落伽香藤】", tag:["item","香藤"], im:[["K12724","树干上的香藤"]] },
+    { go:"走木栈道，先探左右两边，最后再往下（左边有宝箱）" },
+    { id:"r-shenhou", t:"击败面前的蛇妖，救下树上的申猴（得泡酒物「胆中珠」），进右边的洞和他对话；以后用落伽香藤升葫芦、三冬虫升酒都找他", tag:["side","申猴"], im:[["K12789","树上的申猴"],["K12803","右边的洞"],["K12885","申猴的功能"]] },
+    { id:"b-baiyi", t:"往下到大水池，击败「白衣秀士」（有两个阶段）", tag:["boss","主线"], im:[["K12925","白衣秀士"],["K12927","二阶段"]] },
+    { id:"bell-3", t:"打完先走左边，敲响第三口钟，自动进入隐藏关卡", tag:["warn","三钟 3/3"], need:"敲之前确认幽魂已经打掉；前两口钟也要已经敲响。", im:[["K12987","往左走"],["K12989","第三口钟"]] }
   ]}
 ]},
-{ r:"隐·旧观音禅院", sub:"隐藏关卡 · 真结局 1/5", hid:1, imgs:[["wk",area.zhengdian,"旧观音禅院正殿",srcWK]], st:[
+{ r:"隐·旧观音禅院", sub:"隐藏关卡 · 真结局 1/5", hid:1, st:[
   { n:"正殿", gs:7, s:[
-    ["x-zhengdian","进门先点亮「正殿」土地庙"],
-    ["i-nanhai","门口棺材宝箱拾取臂甲「南海念珠」",["item","披挂"]],
-    ["b-jinchi","击败隐藏妖王「金池长老」（先清掉给他回血的小怪）",["boss","真结局 1/5"]],
-    ["i-bihuo","战后与悬梁的老狼互动，得法宝【辟火罩】（打黑熊精的关键）",["item","法宝"]],
-    "离开后回到白雾泽，进入白衣秀士身后的山洞"
+    { id:"x-zhengdian", t:"院子左边的土地庙上香（解锁兵器铸造和锦鳞套装）", im:[["K13038","院子"],["K13084","土地庙"]] },
+    { id:"i-nanhai", t:"院子右边棺材里拿臂甲【南海念珠】", tag:["item","披挂"], im:[["K13040","右边的棺材"]] },
+    { id:"b-jinchi", t:"开门击败「金池长老」：他升到空中时四周会有僵尸走向他，赶紧清掉，不然他会回血", tag:["boss","真结局 1/5"], im:[["K13144","金池长老"]] },
+    { id:"i-bihuo", t:"战后查看吊着的狼妖，得法宝【辟火罩】（打黑熊精用）", tag:["item","法宝"], im:[["K13182","吊着的狼妖"]] }
   ]}
 ]},
-{ r:"黑风洞", sub:"洞内 · 洞外 · 见谛峰", imgs:[["wk",medImg["m-heifeng"][0],"洞内打坐处",srcMed],["wk",area.dongwai,"洞外",srcWK],["wk",area.jiandi,"见谛峰",srcWK]], st:[
+{ r:"黑风洞", sub:"洞内 · 洞外 · 见谛峰", st:[
   { n:"洞内", gs:8, s:[
-    ["r-cave","由白衣秀士身后的山洞进入黑风洞"],
-    ["m-heifeng","洞内左侧栈道观景台坐【打坐蒲团】，旁边供桌上有「太乙紫金丹」",["med","打坐 3/3"]],
-    ["i-taiyi","拾取太乙紫金丹（永久提升法力上限）",["item","金丹"]],
-    "洞内土地庙上香",
-    ["s-langcike","击败蓝光精英「狼刺客」吸收精魄，附近拾取「九转金丹」",["spirit","精魄"]],
-    ["i-jiuzhuan","拾取九转金丹（永久提升气力上限）",["item","金丹"]],
-    ["b-heifeng","击败「黑风大王」，习得【聚形散气】",["boss","主线"]],
-    ["i-sandong","战后打破洞内发光大缸得「三冬虫」",["item","三冬虫"]],
-    ["i-manao","附近拾取珍玩「玛瑙罐」",["item","珍玩"]]
+    { id:"r-cave", t:"回到打白衣秀士的地方往前，进入黑风洞", im:[["K13221","进黑风洞"]] },
+    { id:"m-heifeng", t:"穿过山洞先去左边，坐【打坐蒲团】", tag:["med","打坐 3/3"], im:[["K13252","先去左边"]] },
+    { id:"i-taiyi", t:"打坐蒲团旁拿【太乙紫金丹】", tag:["item","金丹"], im:[["K13278","蒲团旁"]] },
+    { go:"再回来走右边，洞内土地庙上香（解锁青铜套装）" },
+    { id:"b-heifeng", t:"开门击败「黑风大王」，学会【聚形散气】", tag:["boss","主线"], im:[["K13308","黑风大王"],["K13330","聚形散气"]] },
+    { id:"i-sandong", t:"搜院子两侧：左侧靠里打碎发光罐子，得【三冬虫】", tag:["item","三冬虫"], im:[["K13373","发光的罐子"]] },
+    { id:"i-manao", t:"主干道左侧一口钟旁边，开小盒子得珍玩【玛瑙罐】", tag:["item","珍玩"], im:[["K13401","钟旁的小盒子"]] },
+    { go:"钻过帘子往前，到洞外土地庙", im:[["K13422","钻过帘子"]] }
   ]},
   { n:"洞外", gs:9, s:[
-    "洞外土地庙上香，沿山路继续上行",
-    ["i-buqiuren","（可选）第一回土地庙「货殖」可买到珍玩【不求人】",["item","珍玩"]]
+    { go:"洞外土地庙上香，往前走" },
+    { id:"s-langcike", t:"木栈道左边可以跳过去开宝箱，击败宝箱附近的狼妖，吸收精魄「狼刺客」", tag:["spirit","精魄"], im:[["K13516","木栈道左边"]] },
+    { go:"回来继续往前：很多弓箭手，避开箭尽快上房顶干掉他们", im:[["K13518","房顶的弓箭手"]] },
+    { id:"i-jiuzhuan", t:"一路走木栈道上山，小亭子佛像前桌上拿【九转金丹】", tag:["item","金丹"], im:[["K13555","小亭子"]] },
+    { id:"i-buqiuren", t:"（可选）第一回任意土地庙的货殖商店可以买珍玩【不求人】", tag:["item","珍玩"] }
   ]},
   { n:"见谛峰", gs:10, s:[
-    "见谛峰土地庙上香，装备辟火罩，补好酒和丹药",
-    ["b-heixiong","击败章末妖王「黑熊精」",["boss","章末"]]
+    { go:"走长长的阶梯上山，见谛峰土地庙上香", im:[["K13599","见谛峰土地庙"]] },
+    { id:"b-heixiong", t:"往上击败章末妖王「黑熊精」", tag:["boss","章末"], need:"记得使用隐藏关卡拿到的法宝【辟火罩】。", im:[["K13627","黑熊精"]] },
+    { go:"拿到根器（效果三选一，土地庙可以换）；关底壁画可以放大看人物对话，错过了下一回还能往前翻", im:[["K13666","根器"]] }
   ]}
 ]},
-{ r:"回访", sub:"第二回拿到飞龙鳞片之后", hid:1, imgs:[["wk",area.chimu,"尺木间",srcWK]], st:[
+{ r:"回访", sub:"第二回拿到飞龙鳞片之后", hid:1, st:[
   { n:"林外 · 瀑布", gs:21, k:"rev", s:[
-    "第二回在黄风阵·镇风门拿到【飞龙鳞片】后，缩地回第一回「林外」土地庙",
-    ["b-chiran","走进独木桥边的瀑布，击败四渎龙「赤髯龙」",["boss","回访"]],
-    ["i-boshan","拾取珍玩「博山炉」",["item","珍玩"]]
+    { go:"第二回在镇风门拿到【飞龙鳞片】后，缩地回第一回林外土地庙：瀑布在最左边，一直往左走", im:[["https://img1.gamersky.com/upimg/pic/2024/12/24/origin_202412241714582416.jpg","林外标注地图"],["K17468","瀑布位置"],["K17504","一直往左"]] },
+    { id:"b-chiran", t:"走进瀑布击败四渎龙「赤髯龙」（背部是弱点）", tag:["boss","四渎龙"], need:"需要第二回拿到的【飞龙鳞片】。" },
+    { id:"i-boshan", t:"开宝箱拿珍玩【博山炉】", tag:["item","珍玩"], im:[["K17532","赤髯龙战后"]] }
   ]}
 ]}
 ];
@@ -2705,7 +2801,7 @@ renderTables("lootTables", [
   { g:"金丹（3 · 永久上限）", cols:["道具","位置","效果"], rows:[
     ["i-bioujd","碧藕金丹","观音禅院内殿，佛牌前互动","生命上限"],
     ["i-taiyi","太乙紫金丹","黑风洞左侧栈道观景台，供桌金皿","法力上限"],
-    ["i-jiuzhuan","九转金丹","黑风洞，狼刺客附近","气力上限"]
+    ["i-jiuzhuan","九转金丹","黑风洞·洞外木栈道上山小亭子佛像前","气力上限"]
   ]},
   { g:"珍玩（4）与精魄（4）", cols:["名称","获取","备注"], rows:[
     ["i-maojing","珍玩 · 猫睛宝串","苍狼林击败幽魂","三钟前完成"],

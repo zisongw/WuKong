@@ -989,6 +989,28 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .rt-hide-done .rt-task.done{display:none}
 .rt-hide-done .rt-stage.complete .rt-steps,.rt-hide-done .rt-stage.complete .warn-banner{display:none}
 .rt-k{color:var(--gold);font-weight:700}
+.rt-need{margin:4px 0 2px 24px;padding:6px 10px;border-left:3px solid var(--seal);background:var(--seal-soft);border-radius:0 4px 4px 0;font-size:14px;line-height:1.65;color:var(--ink);max-width:40em}
+.rt-go .rt-need{margin-left:0}
+.rt-need b{color:var(--seal);margin-right:8px;font-weight:700}
+.rt-task.done .rt-need{opacity:.55}
+.rt-shots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px 24px}
+.rt-go .rt-shots{margin-left:0}
+.rt-shots .fig.rt-shot{width:200px;aspect-ratio:16/9}
+.rt-shots .fig.rt-shot figcaption{font-size:12px;padding:12px 7px 5px}
+.rt-shots .fig.broken{width:200px;min-height:70px}
+@media (max-width:520px){.rt-shots .fig.rt-shot,.rt-shots .fig.broken{width:calc(50% - 4px)}}
+.rt-miss{margin:12px 0 0;border-top:1px dashed var(--line-strong);padding-top:10px}
+.rt-miss summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:revert}
+.rt-miss summary b{font-family:var(--med);font-weight:400;font-size:16px;color:var(--seal);letter-spacing:.04em}
+.rt-miss-n{font-size:12.5px;color:var(--smoke)}
+.rt-miss-list{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:6px;max-width:58em}
+.rt-miss-list li{font-size:14px;line-height:1.6}
+.rt-miss-list li.done{opacity:.5}
+.rt-miss-list li.done .rt-miss-t{text-decoration:line-through;text-decoration-color:var(--seal)}
+.rt-miss-a{color:var(--ink);text-decoration:none}
+.rt-miss-a:hover .rt-miss-t,.rt-miss-a:focus-visible .rt-miss-t{color:var(--gold)}
+.rt-miss-w{color:var(--smoke);font-size:12.5px;margin-right:8px}
+.rt-miss-need{margin:1px 0 0;color:var(--ink-2);font-size:13.5px}
 .story-intro{color:var(--ink-2);margin:0 0 16px}
 .spoil .btn[aria-expanded="false"]{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
 </style>
@@ -1208,7 +1230,7 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
   <section class="blk" id="c2-boss">
     <div class="wrap">
       <h3><span class="idx">肆</span>人物与Boss · 影神图与实战配置（16 位）</h3>
-      <p class="lede">重点涵盖先杀沙国王、沙大郎撞墙取鳞片、石敢当单挑石先锋、锦鳞血池战虎先锋、小骊龙站石逃课与定风珠破黄风大圣。</p>
+      <p class="lede">重点涵盖沙国王与沙二郎二选一、沙大郎撞墙取鳞片、石敢当单挑石先锋、锦鳞血池战虎先锋、小骊龙站石逃课与定风珠破黄风大圣。</p>
       <div class="boss-bar">
         <button class="pill" type="button" data-c2bfilter="all" aria-pressed="true">全部 (16)</button>
         <button class="pill" type="button" data-c2bfilter="main" aria-pressed="false">主线必经</button>
@@ -1331,7 +1353,7 @@ var CHAPTER_IDS = {
     "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
     "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
     "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
-    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin","r-mage"
   ],
   ch2: [
     "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
@@ -1343,7 +1365,7 @@ var CHAPTER_IDS = {
     "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
     "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
     "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
-    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2"
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2","c2-r-rat","c2-r-rat2","c2-i-xingjiu","c2-r-pig1","c2-r-gu1","c2-r-gu2","c2-r-gu3"
   ],
   ch3: [
     "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
@@ -1357,7 +1379,7 @@ var CHAPTER_IDS = {
     "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
     "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
     "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
-    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang"
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang","c3-i-xiangyun","c3-i-vine1","c3-i-vine2","c3-i-vine3","c3-i-worm1","c3-i-worm2","c3-i-guilei","c3-i-mage","c3-i-baihu","c3-r-anshenfa","c3-r-douli1","c3-r-douli2","c3-r-baifo","c3-r-fox","c3-r-zhang"
   ],
   ch4: [
     "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
@@ -1370,7 +1392,7 @@ var CHAPTER_IDS = {
     "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
     "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
     "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
-    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi"
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi","c4-i-worm1","c4-i-worm2","c4-i-worm3","c4-i-vine4","c4-i-miaoxian","c4-i-cocoon1","c4-i-cocoon2","c4-i-cocoon3","c4-s-qinlang"
   ],
   ch5: [
     "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
@@ -1383,7 +1405,7 @@ var CHAPTER_IDS = {
     "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
-    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui","c5-i-dingyan","c5-r-haofu2","c5-s-xinghong","c5-i-worm2"
   ],
   ch6: [
     "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
@@ -3192,9 +3214,35 @@ function gsUrl(p){
   var n = String(p).split(",")[0];
   return "https://www.gamersky.com/handbook/202408/1803231" + (n === "1" ? "" : "_" + n) + ".shtml";
 }
+var GS_IMG = {
+  A:"https://img1.gamersky.com/image2024/08/20240822_ax_156_1/",
+  B:"https://img1.gamersky.com/image2024/08/20240823_ax_156_1/",
+  C:"https://img1.gamersky.com/image2024/08/20240823_ax_156_2/",
+  D:"https://img1.gamersky.com/image2024/08/20240823_ax_156_3/",
+  E:"https://img1.gamersky.com/image2024/08/20240831_ax_156_1/",
+  F:"https://img1.gamersky.com/image2024/08/20240824_ax_156_1/",
+  G:"https://img1.gamersky.com/image2024/08/20240824_ax_156_2/",
+  H:"https://img1.gamersky.com/image2024/08/20240825_ax_156_1/",
+  I:"https://img1.gamersky.com/image2024/08/20240825_ax_156_2/",
+  J:"https://img1.gamersky.com/image2024/08/20240826_ax_156_1/",
+  K:"https://img1.gamersky.com/image2024/08/20240819_ax_156_2/",
+  L:"https://img1.gamersky.com/image2024/08/20240831_ax_156_2/",
+  M:"https://img1.gamersky.com/image2024/08/20240821_ax_156_2/",
+  N:"https://img1.gamersky.com/image2024/08/20240828_ax_156_1/",
+  O:"https://img1.gamersky.com/image2024/08/20240827_ax_156_1/",
+  P:"https://img1.gamersky.com/image2024/08/20240831_ax_156_5/",
+  Q:"https://img1.gamersky.com/image2024/08/20240821_ax_156_1/"
+};
+function gsShot(code, cap, page){
+  /* code 形如 "B1663"（前缀字母 = 图床目录，后面是文件号），也可直接给完整 URL */
+  var full, thumb;
+  if (/^https?:/.test(code)) { full = code; thumb = code; }
+  else { var base = GS_IMG[code.charAt(0)], n = code.slice(1); full = base + n + ".jpg"; thumb = base + n + "_S.jpg"; }
+  return pic(thumb, cap, "游民星空", page ? gsUrl(page) : "https://www.gamersky.com/handbook/202408/1803231.shtml", full, "rt-shot", full);
+}
 function renderRouteV14(listId, data, mkPics, chKey){
   var host = document.getElementById(listId); if (!host) return;
-  var tasks = [], stages = [], no = 0, nextTarget = null;
+  var tasks = [], stages = [], conds = [], no = 0, nextTarget = null;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var tools = el("div", { cls:"rt-tools" });
@@ -3245,20 +3293,36 @@ function renderRouteV14(listId, data, mkPics, chKey){
       if (stg.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 注意：</b>" + stg.warn }));
       var steps = el("ol", { cls:"rt-steps" });
       var ids = [];
+      function addShots(row, ims){
+        if (!ims || !ims.length) return;
+        var box = el("div", { cls:"rt-shots" });
+        ims.forEach(function(im){ box.appendChild(gsShot(im[0], im[1] || "", stg.gs)); });
+        row.appendChild(box);
+      }
+      function addNeed(row, need){
+        if (!need) return;
+        row.appendChild(el("div", { cls:"rt-need" }, [ el("b", { text:"条件" }), need ]));
+      }
       stg.s.forEach(function(x){
-        if (typeof x === "string") {
-          steps.appendChild(el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), x ]));
+        if (typeof x === "string" || (x && x.go)) {
+          var gtxt = typeof x === "string" ? x : x.go;
+          var gli = el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), gtxt ]);
+          if (x && x.need) addNeed(gli, x.need);
+          if (x && x.im) addShots(gli, x.im);
+          steps.appendChild(gli);
           return;
         }
-        var r, rIds;
-        if (Object.prototype.toString.call(x) === "[object Array]") {
-          rIds = [x[0]];
-          r = el("li", { cls:"rt-task" });
+        var r, rIds, need = null, ims = null, label = "";
+        if (Object.prototype.toString.call(x) === "[object Array]" || (x && x.id)) {
+          var o = x.id ? x : { id:x[0], t:x[1], tag:x[2], need:x[3] };
+          rIds = [o.id]; need = o.need; ims = o.im; label = o.t;
+          r = el("li", { cls:"rt-task" + (need ? " rt-cond" : "") });
           var lab = el("label");
-          lab.appendChild(check(x[0]));
-          var tx = el("span", { text:x[1] });
-          if (x[2]) tx.appendChild(el("span", { cls:"tag t-" + x[2][0], text:x[2][1] }));
+          lab.appendChild(check(o.id));
+          var tx = el("span", { text:o.t });
+          if (o.tag) tx.appendChild(el("span", { cls:"tag t-" + o.tag[0], text:o.tag[1] }));
           lab.appendChild(tx); r.appendChild(lab);
+          addNeed(r, need); addShots(r, ims);
         } else {
           rIds = x.ids.map(function(p){ return p[0]; });
           r = el("li", { cls:"rt-task rt-multi" });
@@ -3272,9 +3336,13 @@ function renderRouteV14(listId, data, mkPics, chKey){
           });
           r.appendChild(mini);
           if (x.tag) r.appendChild(el("span", { cls:"tag t-" + x.tag[0], text:x.tag[1] }));
+          need = x.need; label = x.t;
+          if (need) r.classList.add("rt-cond");
+          addNeed(r, need); addShots(r, x.im);
         }
         rIds.forEach(function(i){ ids.push(i); });
         tasks.push({ ids:rIds, row:r, stage:li });
+        if (need) conds.push({ row:r, ids:rIds, t:label, need:need, where:rg.r + " · " + stg.n });
         steps.appendChild(r);
       });
       li.appendChild(steps);
@@ -3288,7 +3356,27 @@ function renderRouteV14(listId, data, mkPics, chKey){
     host.appendChild(sec);
   });
 
+  var condItems = [];
+  if (conds.length) {
+    var det = el("details", { cls:"rt-miss", open:"open" });
+    det.appendChild(el("summary", null, [ el("b", { text:"本回有前置条件 / 容易错过的项目" }), el("span", { cls:"rt-miss-n", text:conds.length + " 项" }) ]));
+    var mol = el("ol", { cls:"rt-miss-list" });
+    conds.forEach(function(c){
+      var a = el("a", { href:"#", cls:"rt-miss-a" }, [ el("span", { cls:"rt-miss-w", text:c.where }), el("span", { cls:"rt-miss-t", text:c.t }) ]);
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        c.row.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"center" });
+        c.row.classList.remove("rt-hl"); void c.row.offsetWidth; c.row.classList.add("rt-hl");
+      });
+      var mli = el("li", null, [ a, el("p", { cls:"rt-miss-need", text:c.need }) ]);
+      mol.appendChild(mli); condItems.push({ li:mli, ids:c.ids });
+    });
+    det.appendChild(mol);
+    tools.appendChild(det);
+  }
+
   function upd(){
+    condItems.forEach(function(c){ c.li.classList.toggle("done", c.ids.every(isDone)); });
     nextTarget = null;
     tasks.forEach(function(t){
       var d = t.ids.every(isDone);
@@ -3324,122 +3412,148 @@ function renderRouteV14(listId, data, mkPics, chKey){
 }
 
 var ROUTE_V14 = [
-{ r:"沙门村", sub:"村口 · 村内 · 不济谷", rk:[["rt-shamen","沙","sand"]], st:[
+{ r:"沙门村", sub:"村口 · 村内 · 不济谷", st:[
   { n:"村口", gs:11, s:[
-    ["c2-sh-cunkou","村口土地庙上香"],
-    ["c2-i-gaoer","出发点身后的陡坡石桌上拿神酒【羔儿酿】",["item","神酒"]],
-    "走村口小桥下面的路，遇到戌狗",
-    ["c2-b-langbo","旁边大坑击败「浪里个波」，拿到丹方",["boss","支线"]],
-    ["c2-i-xugou","把丹方交给戌狗",["side","戌狗"]],
-    ["c2-m-cunkou","戌狗附近的亭子里坐【打坐蒲团】",["med","打坐 1/6"]],
-    ["c2-i-vine1","亭子附近枯树采【落伽香藤】",["item","香藤"]]
+    { go:"无头人走后沿着水往前，看到一座小木桥" },
+    { id:"c2-i-gaoer", t:"先往右上山走到头，石碑前拿酒【羔儿酿】，再回小木桥", tag:["item","神酒"], im:[["K13737","往右上山"],["K13739","石碑"],["K13741","羔儿酿"]] },
+    { go:"小木桥沿水走到头的大坑里有只大青蛙（先不管，等下从另一边过去）；走陆地左拐上山，过木栈道" },
+    { id:"c2-sh-cunkou", t:"村口土地庙上香（记得买本回地图，以后每回都要在土地庙买）", im:[["K13808","村口土地庙"]] },
+    { go:"往前过桥就是沙门村（等下去）。先在图中位置左拐绕一圈，走到桥下方的路", im:[["K13925","左拐绕到桥下"]] },
+    { go:"顺着桥下的路遇到戌狗：他的丹方被大青蛙吞了" },
+    { id:"c2-b-langbo", t:"右边下大坑，击败大青蛙「浪里个波」，拿到丹方「避凶药」", tag:["boss","支线"], im:[["K14035","下大坑"],["K14037","浪里个波"]] },
+    { id:"c2-i-xugou", t:"回来把丹方交给戌狗，土地庙解锁炼丹", tag:["side","戌狗"], im:[["K14039","交给戌狗"]] },
+    { id:"c2-m-cunkou", t:"戌狗旁边的小路走过去，小亭子旁坐【打坐蒲团】", tag:["med","打坐 1/6"], im:[["K14081","戌狗旁的小路"],["K14083","小亭子旁的蒲团"]] }
   ]},
-  { n:"村内", gs:12, warn:"沙国王和沙二郎一起出现时，先打死沙国王，再打沙二郎，才拿得到沙二郎的精魄。", s:[
-    "进入沙门村",
-    ["c2-b-dilang","大院子里击败「地狼」",["spirit","精魄"]],
-    ["c2-i-mage","找到被绑在亭子里的马哥，聊到台词重复",["side","马哥"]],
-    "躲在房子里的鼠妖会提到三王子的去向，可以聊一聊",
-    ["c2-b-shaguo","击败「沙国王」与「沙二郎」（先国王，后二郎）",["warn","先杀国王"]]
+  { n:"村内", gs:12, warn:"进村后右边那扇门是出口门，一开就会触发 Boss 战——先把村子探完再开。", s:[
+    { go:"从村口土地庙旁的小桥进村：大门锁着，门上房顶一堆弓箭手（先不管）；门左边高处有宝箱", im:[["K14145","锁着的大门"],["K14196","门左边高处"]] },
+    { go:"往右走，小亭子里有宝箱，从右边的路进村", im:[["K14223","右边的路"],["https://img1.gamersky.com/upimg/pic/2024/12/24/origin_202412241806426474.jpg","沙门村标注地图"],["K14232","沙门村简图"]] },
+    { id:"c2-r-rat", t:"佛像前桌上拿泡酒物「梭罗琼芽」，并把这里的双头鼠打死", tag:["warn","别漏"], need:"打死它，后面房子里躲着的鼠妖才肯把话说完；那段对话关系到第三回能不能拿到变身「灰蛰」。", im:[["K14312","佛像和双头鼠"]] },
+    { go:"往高处上山，小房子里有宝箱；下山后一边上房顶打弓箭手，一边往左走到底", im:[["K14331","山上的小房子"]] },
+    { id:"c2-b-dilang", t:"大院子里击败「地狼」，吸收精魄", tag:["spirit","精魄"], im:[["K14436","大院子"]] },
+    { id:"c2-i-mage", t:"院子亭子里马哥被绑着，反复对话到台词重复", tag:["side","马哥"], need:"马哥每一回都要聊到重复，第五回才能拿到变身「黯雷」。", im:[["K14481","被绑的马哥"]] },
+    { go:"从这一侧打开村口大门，干掉门外的弓箭手，得精魄「鼠弩手」", im:[["K14523","门外的弓箭手"]] },
+    { id:"c2-r-rat2", t:"来大院子的路上往高处走，房子里有鼠妖躲着说话：反复对话到最后（会提到三王子的去向）", tag:["side","灰蛰前置"], need:"要先打死佛像旁那只双头鼠，才能聊到最后。这一步不做，第三回小张太子旁就不会有鼠妖尸体，拿不到变身「灰蛰」。", im:[["K14576","躲在房子里的鼠妖"],["K14578","聊到最后"]] },
+    { id:"c2-b-shaguo", t:"村子探完后开出口门，击败「沙国王」与「沙二郎」", tag:["boss","二选一"], need:"先打死沙二郎：战斗更简单，沙国王会逃跑，后面有沙国王的剧情，但拿不到沙二郎精魄。先打死沙国王：沙二郎会发飙更难打，打完得精魄「沙二郎」，但后面没有沙国王的剧情。", im:[["K14603","沙国王与沙二郎"]] }
   ]},
   { n:"不济谷", gs:13, s:[
-    ["c2-sh-buji","不济谷土地庙上香（旁边的石门暂时打不开，之后从地窖回来就能开）"],
-    "从右边过桥，前往挟魂崖"
+    { id:"c2-sh-buji", t:"不济谷土地庙上香；面前石门暂时打不开（门旁小雕像提示缺「石之厉」「虎之锋」）", im:[["K14791","不济谷土地庙"],["K14793","石门旁的雕像"]] },
+    { go:"左边路通往沙大郎（更早打到沙大郎和虎先锋），右边路去挟魂崖，绕一圈也能到。按游民的顺序先走右边" }
   ]}
 ]},
-{ r:"挟魂崖", sub:"藏风山凹 · 枕石坪 · 碎石台", rk:[["rt-xiehun","石","sand"]], st:[
-  { n:"藏风山凹", gs:"14,15", s:[
-    ["c2-sh-zangfeng","藏风山凹土地庙上香"],
-    { t:"沿途收集前 4 颗【佛目珠】", ids:[["c2-eye-1","①"],["c2-eye-2","②"],["c2-eye-3","③"],["c2-eye-4","④"]], tag:["item","佛目珠"] },
-    "顺山沟走到尽头，遇到「石中人」，先听他说完",
-    ["c2-b-shimu","附近洞里击败「石母」",["boss","支线"]],
-    ["c2-eye-5","石母附近拾取第 5 颗佛目珠",["item","佛目珠"]],
-    ["c2-b-shizhongren","回到山沟尽头找石中人，把他打一顿",["boss","支线"]],
-    "回土地庙坐一下刷新，石中人的商店就开了：买【醒酒石】（叫醒醉猪要用）"
+{ r:"挟魂崖", sub:"藏风山凹 · 枕石坪 · 碎石台", st:[
+  { n:"藏风山凹", gs:"14,15", warn:"6 颗佛目珠要全部拿到，才能在枕石坪唤醒石敢当（石先锋、受蕴都靠它）。", s:[
+    { go:"走右边的路过桥到挟魂崖，穿过峡谷的门", im:[["K14827","过桥"],["K14829","峡谷的门"]] },
+    { id:"c2-eye-1", t:"快到土地庙的路上，调查眼睛发光的佛头，得第 1 颗【佛目珠】", tag:["item","佛目珠 1/6"], im:[["K14874","发光的佛头"]] },
+    { id:"c2-sh-zangfeng", t:"藏风山凹土地庙上香；左边阴暗的路等下去，先探右边阳光下的区域", im:[["K14910","左暗右亮"]] },
+    { go:"右边一直走到头，树下棺材里有玲珑内丹", im:[["K14934","树下的棺材"]] },
+    { id:"c2-eye-2", t:"往回走一点，上阶梯开宝箱，再走到阶梯顶部拿第 2 颗佛目珠", tag:["item","佛目珠 2/6"], im:[["K14983","阶梯"],["K14985","阶梯顶部"]] },
+    { id:"c2-eye-3", t:"下来后附近有条山沟，山沟左侧拿第 3 颗佛目珠", tag:["item","佛目珠 3/6"] },
+    { go:"下到山沟走到头，遇到石中人：他说附近山洞里有个石精。认准小石桥，桥下就是这条山沟", im:[["K15043","山沟"],["K15122","小石桥"],["K15161","石中人"]] },
+    { go:"回藏风山凹土地庙，这次走左边阴暗的路；进门前右边木架子下的洞里有灵蕴", im:[["K15264","左边阴暗的路"],["K15290","木架子下的洞"]] },
+    { id:"c2-eye-4", t:"进门后三条路：左拐到高处拿第 4 颗佛目珠；右拐有宝箱和棺材", tag:["item","佛目珠 4/6"], im:[["K15372","三条路"],["K15374","左拐高处"]] },
+    { go:"再往前深入山洞：穿过去后右边阳光下是下一个土地庙（等下去），先走左边的路上去，路上打冒蓝火的石头怪得精魄「石双双」", im:[["K15447","左边的路"],["K15482","冒蓝火的石头怪"]] },
+    { id:"c2-b-shimu", t:"击败山洞里的石精「石母」（她不会动，但打她会冒出一堆石头怪），得【石之精魄】", tag:["boss","支线"], im:[["K15531","石母"]] },
+    { id:"c2-eye-5", t:"打完先别走，从旁边出去到外面拿第 5 颗佛目珠", tag:["item","佛目珠 5/6"], im:[["K15561","旁边出去"]] },
+    { id:"c2-b-shizhongren", t:"回山沟把石之精魄交给石中人，他叫你滚——揍他一顿，得变身【碧尘】", tag:["boss","支线"], need:"要先打败石母拿到【石之精魄】。" },
+    { id:"c2-i-xingjiu", t:"去土地庙坐一下刷新，再回来找石中人买【醒酒石】（任务道具，必买）；铁弹、金花玉萼也在这里买，金稳兽别买", tag:["item","任务道具"], need:"醒酒石是叫醒枕石坪那只醉猪（黄袍员外）的道具，没有它隐藏关卡斯哈哩国就进不去。", im:[["K15713","石中人的商店"]] }
   ]},
   { n:"枕石坪", gs:16, s:[
-    ["c2-sh-zhenshi","枕石坪土地庙上香"],
-    ["c2-eye-6","拾取第 6 颗佛目珠",["item","佛目珠"]],
-    "用醒酒石叫醒醉倒的猪（黄袍员外），聊到重复",
-    ["c2-m-zhenshi","猪附近的树下坐【打坐蒲团】",["med","打坐 2/6"]],
-    ["c2-b-shixianfeng","交出 6 颗佛目珠唤醒「石敢当」，它会替你干掉「石先锋」",["boss","主线"]],
-    ["c2-b-shigandang","再击败石敢当，得五蕴之一【受蕴】",["boss","受蕴"]]
+    { id:"c2-sh-zhenshi", t:"往前到枕石坪土地庙上香" },
+    { id:"c2-eye-6", t:"土地庙左边拿第 6 颗佛目珠", tag:["item","佛目珠 6/6"], im:[["K15784","枕石坪土地庙"],["K15786","庙左边"]] },
+    { go:"这里三条路，按右、前、左的顺序探。右边打盾牌怪得精魄「骨悚然」，再上去是一道流沙瀑布（暂时进不去）", im:[["K15825","右边"]] },
+    { id:"c2-r-pig1", t:"前方大空地上有只喝醉的猪：给他醒酒石叫醒，反复对话（他说要去卧虎寺找吃的）", tag:["side","黄袍员外 1/3"], need:"需要在石中人那里买的【醒酒石】。", im:[["K15901","醉猪和大树"]] },
+    { id:"c2-m-zhenshi", t:"悬崖边大树前坐【打坐蒲团】", tag:["med","打坐 2/6"] },
+    { id:"c2-b-shixianfeng", t:"左边有块大石头：触摸叫醒石敢当，它会和「石先锋」对打并很快干掉对方，得【石之厉】", tag:["boss","主线"], need:"要集齐 6 颗佛目珠。", im:[["K15983","大石头"]] },
+    { id:"c2-b-shigandang", t:"再击败「石敢当」，得五蕴之一【受蕴】", tag:["boss","受蕴"] },
+    { go:"走过塌掉的门，到碎石台土地庙", im:[["K16012","塌掉的门"]] }
   ]},
   { n:"碎石台", gs:17, s:[
-    ["c2-sh-suishi","碎石台土地庙上香"],
-    ["c2-m-suishi","沿街道走到头，坐【打坐蒲团】",["med","打坐 3/6"]],
-    "从滑坡滑下去，来到黄风阵·镇风门"
+    { id:"c2-sh-suishi", t:"碎石台土地庙上香" },
+    { go:"来到街道：左边院子搜一下，前面打妖怪得精魄「鼠司空」" },
+    { id:"c2-m-suishi", t:"街道往前走到头，坐【打坐蒲团】", tag:["med","打坐 3/6"], im:[["K16105","街道尽头"]] },
+    { id:"c2-i-taiyi", t:"然后走右边的路，岔路口开盒子拿【太乙紫金丹】", tag:["item","金丹"], im:[["K16132","右边岔路口"]] }
   ]}
 ]},
-{ r:"黄风阵 · 镇风门（初到）", sub:"飞龙鳞片", rk:[["rt-huangfeng","鼓","sand"]], st:[
-  { n:"镇风门", gs:18, warn:"沙大郎战场的佛像墙有裂缝，引沙大郎撞开（或自己砸开）后开箱拿【飞龙鳞片】——前两回的隐藏龙都要靠它。", s:[
-    ["c2-sh-zhenfengmen","镇风门土地庙上香（旁边的石门暂时打不开）"],
-    ["c2-b-baimu","击败「百目真人」",["boss","头目"]],
-    ["c2-b-shadalar","击败「沙大郎」",["boss","主线"]],
-    ["c2-i-scale","撞开佛像墙裂缝，开箱拿【飞龙鳞片】",["warn","四渎龙钥匙"]],
-    ["c2-i-worm1","战场旁打破发光的缸拿【三冬虫】",["item","三冬虫"]],
-    "继续往前，前往卧虎寺"
+{ r:"黄风阵 · 镇风门", sub:"初到 · 飞龙鳞片", st:[
+  { n:"镇风门", gs:18, s:[
+    { go:"从滑坡滑下去，途中有个宝箱要跳起来才拿得到" },
+    { id:"c2-sh-zhenfengmen", t:"滑到底，镇风门土地庙上香；无头人教你【身外身法】。右边石门要虎之锋才开，先直走", im:[["K16214","镇风门土地庙"]] },
+    { id:"c2-b-baimu", t:"往前击败「百目真人」，吸收精魄", tag:["boss","头目"] },
+    { id:"c2-i-vine1", t:"百目真人旁的树上采【落伽香藤】", tag:["item","香藤"], im:[["K16263","百目真人旁的树"]] },
+    { go:"过桥先探左边（有棺材），再回来走上阶梯：一直往上的石门就是不济谷那道（打完虎先锋才开），右拐开门", im:[["K16292","过桥后"],["K16411","两道门"]] },
+    { id:"c2-i-worm1", t:"开门触发沙大郎剧情后先往右拐：墙里有个发光罐子，绕路进去打碎，得【三冬虫】", tag:["item","三冬虫"], im:[["K16457","墙里的罐子"]] },
+    { id:"c2-b-shadalar", t:"击败「沙大郎」，得【阿罗金片】", tag:["boss","主线"], need:"阿罗金片要留在身上，之后黄袍员外才会动手、带你进隐藏关卡。", im:[["K16569","沙大郎"]] },
+    { id:"c2-i-scale", t:"打的时候引他撞向满是小佛像的那堵墙，撞出裂缝；打完钻进裂缝开宝箱，得【飞龙鳞片】", tag:["warn","四渎龙钥匙"], need:"没撞开也不要紧，之后用「大头幽魂」精魄也能砸开。前两回的隐藏龙都要靠飞龙鳞片。", im:[["K16571","撞开的裂缝"]] },
+    { go:"搜完附近过小桥钻狭缝；打蝙蝠得精魄「疾蝠」", im:[["K16597","小桥和狭缝"]] },
+    { id:"c2-i-jiuzhuan", t:"先往前打碎障碍物进门，最里面拿【九转金丹】", tag:["item","金丹"], im:[["K16665","打碎障碍物"]] },
+    { go:"回来走右边，前往卧虎寺", im:[["K16667","往右去卧虎寺"]] }
   ]}
 ]},
-{ r:"卧虎寺", sub:"寺门", rk:[["rt-wohu","虎","ember"]], st:[
+{ r:"卧虎寺", sub:"寺门", st:[
   { n:"寺门", gs:19, s:[
-    ["c2-sh-simen","卧虎寺寺门土地庙上香，从正门走上台阶"],
-    "先探索两侧，最后再上楼梯顶部：右边有个宝箱",
-    ["c2-m-wohu","左前方坐【打坐蒲团】",["med","打坐 4/6"]],
-    ["c2-r-pig2","右前方再遇那只猪，给他【碧藕】并反复对话，他会说要回「老地方」",["side","黄袍员外"]],
-    ["c2-b-huxianfeng","楼梯顶部击败「虎先锋」，得法术【铜头铁臂】与「虎之锋」",["boss","主线"]],
-    "触摸佛像，血池里会出现地窖入口——先别下去，先去做隐藏"
+    { id:"c2-sh-simen", t:"卧虎寺寺门土地庙上香，从正门走上台阶", im:[["K16705","卧虎寺正门"]] },
+    { go:"先探两侧，最后再上楼梯顶部：右边有宝箱", im:[["K16764","寺内两侧"]] },
+    { id:"c2-m-wohu", t:"左前方坐【打坐蒲团】", tag:["med","打坐 4/6"] },
+    { id:"c2-r-pig2", t:"右前方又遇到那只猪：给他【碧藕】并反复对话，他会说要回「老地方」（第一次见他的地方）", tag:["side","黄袍员外 2/3"], need:"之前要先在枕石坪用醒酒石叫醒他。身上没有碧藕就去有水池的地方采。", im:[["K16830","那只猪"]] },
+    { id:"c2-b-huxianfeng", t:"楼梯顶部击败「虎先锋」，得【铜头铁臂】和【虎之锋】", tag:["boss","主线"] },
+    { go:"触摸佛像，血池里出现地窖入口——先别下去，先做隐藏", im:[["K16873","佛像和血池"]] }
   ]}
 ]},
-{ r:"隐·斯哈哩国", sub:"隐藏关卡 · 真结局 2/5", hid:1, rk:[["rt-sihali","珠","sand"]], st:[
-  { n:"沙门界", gs:20, s:[
-    ["c2-b-huangpao","缩地回枕石坪，在第一次遇见猪的「老地方」找到黄袍员外，随他进入隐·斯哈哩国",["side","入口"]],
-    ["c2-sh-shamenjie","沙门界土地庙上香"],
-    ["c2-b-laohu","击败当年的「虎先锋」",["boss","支线"]],
-    ["c2-m-shamenjie","沙漠边坐【打坐蒲团】",["med","打坐 5/6"]],
-    "和敲鼓的老鼠对话",
-    ["b-fuban","击败「蝜蝂」",["boss","真结局 2/5"]],
-    ["c2-i-dingfeng","拿到法宝【定风珠】（章末风阵的克星）",["item","法宝"]]
+{ r:"隐·斯哈哩国", sub:"隐藏关卡 · 真结局 2/5", hid:1, st:[
+  { n:"沙门关 · 沙门界", gs:20, s:[
+    { id:"c2-b-huangpao", t:"缩地回枕石坪，在第一次遇到猪的地方看右边：击败「黄袍员外」（得头冠「长嘴脸」），随他进入后面的门", tag:["boss","黄袍员外 3/3"], need:"他看到你身上有沙大郎掉的【阿罗金片】才会动手。之前醒酒石、碧藕两步也要做完。", im:[["K17014","枕石坪的老地方"],["K17016","黄袍员外"]] },
+    { go:"点亮沙门关土地庙" },
+    { id:"c2-b-laohu", t:"往前击败当年的「虎先锋」，得珍玩「虎头牌」", tag:["boss","支线"] },
+    { id:"c2-sh-shamenjie", t:"出门点亮沙门界土地庙，探左右两边", im:[["K17068","沙门界"]] },
+    { go:"左边房子里开宝箱拿虚空结", im:[["K17088","左边的房子"]] },
+    { id:"c2-m-shamenjie", t:"左边走到头坐【打坐蒲团】", tag:["med","打坐 5/6"], im:[["K17106","左边尽头"]] },
+    { go:"右边有口棺材", im:[["K17124","右边的棺材"]] },
+    { id:"b-fuban", t:"到中间土地庙旁的高地上和老鼠对话，他会擂鼓帮你打「蝜蝂」：老鼠把它擂倒后爬上去取下佛眼，再一起击败它", tag:["boss","真结局 2/5"], need:"要先和高地上的老鼠对话。", im:[["K17161","高地上的老鼠"],["K17205","取下佛眼"],["K17207","一起击败"]] },
+    { id:"c2-i-dingfeng", t:"拿到法宝【定风珠】（章末打黄风大圣用）", tag:["item","法宝"] }
   ]}
 ]},
-{ r:"四渎龙 · 回访", sub:"需要飞龙鳞片", hid:1, rk:[["rt-xiaolilong","骊","frost"]], st:[
+{ r:"四渎龙 · 回访", sub:"需要飞龙鳞片", hid:1, st:[
   { n:"流沙瀑布", gs:21, k:"rev", s:[
-    "缩地回枕石坪，走进流沙瀑布",
-    ["c2-b-xiaolilong","击败四渎龙「小骊龙」",["boss","四渎龙"]],
-    ["b-chiran","顺路缩地回第一回「苍狼林·林外」，走进瀑布击败「赤髯龙」",["boss","第一回回访"]]
+    { id:"c2-b-xiaolilong", t:"缩地回枕石坪，右拐走上楼梯听到念经声，互动进入流沙瀑布，击败「小骊龙」", tag:["boss","四渎龙"], need:"需要【飞龙鳞片】。它捶地的冲击波不好躲：立棍消耗体力扛过去，或站到石头上。", im:[["K17372","流沙瀑布"],["K17405","冲击波"]] },
+    { go:"走上阶梯开宝箱，得珍玩「砗磲佩」", im:[["K17437","阶梯上的宝箱"]] },
+    { id:"b-chiran", t:"顺路缩地回第一回林外：瀑布在最左边，进去击败「赤髯龙」", tag:["boss","第一回回访"], need:"需要【飞龙鳞片】。", im:[["K17504","林外的瀑布"]] }
   ]}
 ]},
-{ r:"卧虎寺 · 地窖", sub:"碧藕金丹 · 虎舍利 · 炼丹", st:[
+{ r:"卧虎寺 · 地窖", sub:"碧藕金丹 · 虎舍利 · 戌狗", st:[
   { n:"地窖", gs:22, s:[
-    "回卧虎寺，从血池的虎口进入地窖",
-    ["c2-i-biou","隧道左侧开盒子拿【碧藕金丹】",["item","金丹"]],
-    "洞里的小怪可收得精魄「狸侍长」；穿过山洞，出口处有口棺材",
-    ["c2-i-sheli","滑坡上方有东西：下滑时起跳接重击跳上去，拿泡酒物【虎舍利】",["item","虎舍利"]],
-    ["c2-sh-dijiao","滑到底点亮地窖土地庙，戌狗送【玲珑内丹】（可炼仙丹），还能买丹方「延寿膏」",["side","炼丹"]],
-    "别继续往下滑（直通黄风大圣）；缩地到不济谷，之前的石门现在能打开，通往镇风门"
+    { go:"回卧虎寺，从血池的虎口进入地窖", im:[["K17578","血池的虎口"]] },
+    { id:"c2-i-biou", t:"隧道左侧开盒子拿【碧藕金丹】", tag:["item","金丹"], im:[["K17603","隧道左侧"]] },
+    { go:"洞里的小怪掉精魄「狸侍长」；穿过山洞，出口处有棺材", im:[["K17623","狸侍长"],["K17639","出口的棺材"]] },
+    { id:"c2-i-sheli", t:"滑坡上方有东西：滑下去时起跳接重击就能跳上去，拿泡酒物【虎舍利】", tag:["item","虎舍利"], need:"要在下滑途中起跳并按重击才跳得上去。", im:[["Q152","滑坡上方"]] },
+    { id:"c2-sh-dijiao", t:"滑到底，地窖土地庙上香；戌狗送你玲珑内丹，还能买丹方「延寿膏」（以后炼仙丹找他）", tag:["side","戌狗"], im:[["K17663","地窖土地庙"],["K17734","戌狗"]] },
+    { go:"别继续往下滑（直通章末 Boss）。现在不济谷和镇风门的石门都能打开了", im:[["K17911","不济谷的石门"],["K17960","镇风门的石门"]] }
   ]}
 ]},
-{ r:"黄风阵", sub:"定风桥 · 定风庄 · 枯井", rk:[["rt-fenghu","井","jade"]], st:[
+{ r:"黄风阵", sub:"定风桥 · 定风庄 · 疯虎", st:[
   { n:"定风桥", gs:23, s:[
-    ["c2-sh-dingfengqiao","定风桥土地庙上香"]
+    { go:"回卧虎寺，从佛像后面的路往前；上坡路边拿泡酒物「铜丸」", im:[["K17996","佛像后面的路"]] },
+    { id:"c2-sh-dingfengqiao", t:"定风桥土地庙上香", im:[["K18027","定风桥土地庙"]] },
+    { go:"过桥后前路被堵，先搜两侧：右前方院子有棺材，左边门帘里有宝箱，最左边院子打碎发光罐子拿「登仙散」", im:[["K18056","过桥后"],["K18124","最左边的院子"]] },
+    { go:"被堵的主干道稍靠左有路可以绕过去；沿主干道打房上飞下来的红袍怪，得精魄「鼠禁卫」", im:[["K18178","绕过去的路"],["K18212","红袍怪"]] },
+    { id:"c2-i-vine2", t:"搜完开门出去右拐，树上采【落伽香藤】，再往前上山", tag:["item","香藤"], im:[["K18232","开门"],["K18264","右拐的树"]] }
   ]},
-  { n:"定风庄", gs:24, warn:"拨浪鼓要在三个地方各摇一次，第三次在沙门村大院子里的井边，摇完跳井。", s:[
-    ["c2-sh-dingfengzhuang","定风庄土地庙上香"],
-    ["c2-i-vine2","定风庄大门旁枯树采【落伽香藤】",["item","香藤"]],
-    ["c2-b-huchang","击败「虎伥」，得【旧拨浪鼓】",["boss","支线"]],
-    "第一次：回到定风庄土地庙之前经过的村子，摇拨浪鼓",
-    "第二次：不济谷与镇风门之间的桥附近，摇拨浪鼓",
-    "第三次：沙门村大院子里的井边，摇拨浪鼓后跳下去",
-    ["c2-b-fenghu","井底击败「疯虎」",["boss","隐藏"]],
-    ["c2-i-wugui","井底宝箱拿【五鬼葫芦】",["item","葫芦"]],
-    "点亮井底土地庙；回藏风山凹找石中人，会有新对话"
+  { n:"定风庄", gs:24, warn:"拨浪鼓要在三个地方各摇一次：定风庄村里的院子 → 不济谷石门外的桥头 → 沙门村的井，摇完第三次跳井。", s:[
+    { id:"c2-sh-dingfengzhuang", t:"定风庄土地庙上香，往前过桥（桥后有棺材）", im:[["K18293","过桥"],["K18305","桥后的棺材"]] },
+    { id:"c2-b-huchang", t:"在拱桥上击败「虎伥」，得【旧拨浪鼓】和精魄", tag:["boss","支线"], im:[["K18332","拱桥上的虎伥"]] },
+    { go:"过桥进山洞，开小盒子拿珍玩「琉璃舍利瓶」；穿过山洞跳下去会回到石敢当那里", im:[["K18358","山洞"],["K18392","跳下去"]] },
+    { id:"c2-r-gu1", t:"第一次：回定风庄土地庙，往回走进村子，进门左拐到院子（画面会变暗、听到小孩说话），在三个僵尸朝门跪拜的地方摇拨浪鼓；旁边房子有宝箱", tag:["side","拨浪鼓 1/3"], need:"需要虎伥掉的【旧拨浪鼓】。", im:[["K18442","进门左拐的院子"],["K18483","跪拜的僵尸"],["https://img1.gamersky.com/upimg/pic/2024/12/24/origin_202412241955408251.jpg","第一处标注图"]] },
+    { id:"c2-r-gu2", t:"第二次：缩地到不济谷，出石门走下阶梯，有座桥——不过桥，在桥头右拐进去（画面变暗）摇拨浪鼓", tag:["side","拨浪鼓 2/3"], im:[["K18517","出石门下阶梯"],["K18563","桥头右拐"],["https://img1.gamersky.com/upimg/pic/2024/12/24/origin_202412241956151292.jpg","第二处标注图"]] },
+    { id:"c2-r-gu3", t:"第三次：回沙门村，马哥被绑的那个亭子附近的角落里有口井，在井边摇拨浪鼓", tag:["side","拨浪鼓 3/3"], im:[["https://img1.gamersky.com/upimg/pic/2024/12/24/origin_202412241820258089.jpg","井的位置"],["K18610","井"],["K18636","沙门村简图"]] },
+    { id:"c2-b-fenghu", t:"跳进井底，击败「疯虎」", tag:["boss","隐藏"], need:"三个地方都要按顺序摇过拨浪鼓。", im:[["K18736","疯虎"]] },
+    { id:"c2-i-wugui", t:"洞里棺材中拿【五鬼葫芦】", tag:["item","葫芦"], im:[["K18768","洞里的棺材"]] },
+    { go:"出洞有土地庙，传送出去；回藏风山凹找石中人，他会有新对话", im:[["K18787","出洞"]] }
   ]}
 ]},
-{ r:"黄风阵 · 终战", sub:"镇风门石门后", rk:[["rt-zhenfeng","圣","ember"]], st:[
-  { n:"镇风门 · 石门后", gs:25, s:[
-    "缩地回镇风门土地庙，打开旁边的石门",
-    ["c2-m-dingfeng","左边坐【打坐蒲团】，葫芦仙人也在这里",["med","打坐 6/6"]],
-    "装备【定风珠】",
-    ["c2-b-huangfeng","右边击败章末妖王「黄风大圣」（刮起神风时用定风珠）",["boss","章末"]]
+{ r:"黄风阵 · 终战", sub:"镇风门石门后", st:[
+  { n:"黄风大圣", gs:25, s:[
+    { go:"缩地到镇风门土地庙，打开旁边的石门", im:[["K18827","镇风门旁的石门"]] },
+    { id:"c2-m-dingfeng", t:"进去先左拐走到头，坐【打坐蒲团】，葫芦仙人也在这里", tag:["med","打坐 6/6"], im:[["K18873","左拐走到头"],["K18924","葫芦仙人"]] },
+    { id:"c2-b-huangfeng", t:"再去右边击败章末妖王「黄风大圣」", tag:["boss","章末"], need:"难度较高，记得装备并使用斯哈哩国拿到的法宝【定风珠】。", im:[["K18960","黄风大圣"]] }
   ]}
 ]}
 ];
@@ -3525,8 +3639,8 @@ renderTables("c2LootTables", [
     ["c2-sh-shamenjie","沙门界","隐·斯哈哩国","打坐⑤、当年的虎先锋"],
     ["c2-sh-zhenshigu","枕石坪古阵","隐·斯哈哩国","蝜蝂定风珠"],
     ["c2-i-biou","碧藕金丹","卧虎寺地窖隧道左侧","永久生命上限"],
-    ["c2-i-taiyi","太乙紫金丹","卧虎寺地窖佛龛","永久法力上限"],
-    ["c2-i-jiuzhuan","九转金丹","黄风阵探索金盒","永久气力上限"],
+    ["c2-i-taiyi","太乙紫金丹","挟魂崖·碎石台右边岔路口","永久法力上限"],
+    ["c2-i-jiuzhuan","九转金丹","黄风阵·镇风门钻狭缝后打碎障碍物最里面","永久气力上限"],
     ["c2-i-scale","飞龙鳞片","沙大郎佛像墙暗室","开启前两回双龙"],
     ["c2-i-gaoer","神酒 · 羔儿酿","沙门村起点后陡坡石桌","2槽持续回血神酒"],
     ["c2-i-wugui","五鬼葫芦","沙门村枯井底宝箱","饮酒大幅加攻"],
@@ -3674,7 +3788,7 @@ initMap({
     {"id": "c2-sh-zhenshigu", "type": "shrine", "x": 835, "y": 198, "n": "枕石坪古阵", "a": "隐·斯哈哩国", "d": "蝜蝂沙海战场。", "hidden": 1, "sx": 565, "sy": 435, "sleft": false, "chart": "ch2-map-sihali"},
     {"id": "c2-b-langbo", "type": "boss", "x": 148, "y": 655, "n": "浪里个波", "a": "沙门村河沟", "d": "雷蛙，击败救下戌狗得避凶药丹方。", "card": 1, "sx": 765, "sy": 430, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-b-dilang", "type": "boss", "x": 198, "y": 545, "n": "地狼", "a": "沙门村大院", "d": "击败得高棍势精魄并开正门。", "card": 1, "spirit": 1, "sx": 680, "sy": 370, "sleft": true, "chart": "ch2-map-scroll"},
-    {"id": "c2-b-shaguo", "type": "warn", "x": 248, "y": 578, "n": "沙国王父子（先杀国王）", "a": "沙门村大院", "d": "【防遗漏】先杀沙国王再杀暴走沙二郎必得精魄！", "card": 1, "spirit": 1, "major": 1, "sx": 665, "sy": 330, "sleft": true, "chart": "ch2-map-scroll"},
+    {"id": "c2-b-shaguo", "type": "warn", "x": 248, "y": 578, "n": "沙国王父子（先杀国王）", "a": "沙门村大院", "d": "二选一：先杀沙二郎有沙国王后续剧情；沙国王与沙二郎二选一得沙二郎精魄。", "card": 1, "spirit": 1, "major": 1, "sx": 665, "sy": 330, "sleft": true, "chart": "ch2-map-scroll"},
     {"id": "c2-b-shadalar", "type": "boss", "x": 368, "y": 592, "n": "沙大郎", "a": "黄风阵镇风门", "d": "镇风门土地庙前方；引它撞开佛像墙裂缝拿飞龙鳞片！", "card": 1, "major": 1, "sx": 610, "sy": 275, "sleft": true, "chart": "ch2-map-scroll"},
     {"id": "c2-b-shimu", "type": "boss", "x": 195, "y": 438, "left": 1, "n": "石母", "a": "藏风山凹洞窟", "d": "得石之精魄回报石中人。", "card": 1, "sx": 520, "sy": 415, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-b-shizhongren", "type": "npc", "x": 192, "y": 382, "left": 1, "n": "石中人（商店/碧尘）", "a": "藏风山凹河沟", "d": "交石之精魄打服得变身「碧尘」，刷醒酒石商店。", "card": 1, "sx": 462, "sy": 470, "sleft": true, "chart": "ch2-map-scroll"},
@@ -3682,7 +3796,7 @@ initMap({
     {"id": "c2-b-shigandang", "type": "boss", "x": 362, "y": 238, "left": 1, "n": "石敢当", "a": "碎石台广场", "d": "6 佛目珠唤醒，得五蕴之一「受蕴」。", "card": 1, "major": 1, "sx": 495, "sy": 585, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-b-huxianfeng", "type": "boss", "x": 615, "y": 466, "n": "虎先锋", "a": "卧虎寺血池", "d": "穿锦鳞套血池自动回血！得「铜头铁臂」。", "card": 1, "major": 1, "sx": 635, "sy": 725, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-b-huchang", "type": "boss", "x": 646, "y": 188, "n": "虎伥", "a": "定风庄独木桥", "d": "掉虎伥精魄与关键道具【旧拨浪鼓】！", "card": 1, "spirit": 1, "major": 1, "sx": 448, "sy": 758, "sleft": true, "chart": "ch2-map-scroll"},
-    {"id": "c2-b-huangpao", "type": "npc", "x": 248, "y": 275, "left": 1, "n": "黄袍员外（醒酒石）", "a": "枕石坪右空地", "d": "喂醒酒石→卧虎寺给碧藕→回此击败撞门入斯哈哩国！", "card": 1, "sx": 375, "sy": 530, "sleft": true, "chart": "ch2-map-scroll"},
+    {"id": "c2-b-huangpao", "type": "npc", "x": 248, "y": 275, "left": 1, "n": "黄袍员外（醒酒石）", "a": "枕石坪右空地", "d": "身上带着沙大郎的阿罗金片，回枕石坪老地方右边触发战斗。", "card": 1, "sx": 375, "sy": 530, "sleft": true, "chart": "ch2-map-scroll"},
     {"id": "c2-b-laohu", "type": "boss", "x": 922, "y": 125, "n": "老虎先锋", "a": "隐·斯哈哩国", "d": "百年前虎将，战前先拿沙门界打坐⑥。", "card": 1, "hidden": 1, "sx": 495, "sy": 505, "sleft": false, "chart": "ch2-map-sihali"},
     {"id": "b-fuban", "type": "boss", "x": 922, "y": 198, "n": "蝜蝂（定风珠）", "a": "隐·斯哈哩国", "d": "拔背佛头联手黄风大圣击败，得「定风珠」与真结局 2/5！", "card": 1, "hidden": 1, "major": 1, "sx": 620, "sy": 375, "sleft": false, "chart": "ch2-map-sihali"},
     {"id": "c2-b-xiaolilong", "type": "boss", "x": 875, "y": 365, "n": "小骊龙", "a": "枕石坪流沙瀑布", "d": "需飞龙鳞片震开沙瀑，放雷环时跳大石块逃课！", "card": 1, "major": 1, "sx": 375, "sy": 225, "sleft": false, "chart": "ch2-map-scroll"},
@@ -3695,16 +3809,16 @@ initMap({
     {"id": "c2-m-dingfeng", "type": "med", "x": 471, "y": 146, "n": "打坐⑥ 镇风门石门后", "a": "黄风阵镇风门", "d": "镇风门土地庙旁石门打开后左侧，葫芦仙人旁，+1 灵光点。", "sx": 586, "sy": 836, "sleft": true, "chart": "ch2-map-scroll"},
     {"id": "c2-m-shamenjie", "type": "med", "x": 878, "y": 160, "n": "打坐⑤ 斯哈哩国", "a": "隐·斯哈哩国", "d": "沙门界沙漠边，击败当年的虎先锋后，+1 灵光点。", "hidden": 1, "sx": 445, "sy": 550, "sleft": false, "chart": "ch2-map-sihali"},
     {"id": "c2-i-gaoer", "type": "item", "x": 76, "y": 655, "n": "神酒 · 羔儿酿", "a": "沙门村起点后陡坡", "d": "开局后转身走陡坡石桌拾取，2槽持续回血神酒！", "sx": 795, "sy": 390, "sleft": false, "chart": "ch2-map-scroll"},
-    {"id": "c2-i-vine1", "type": "item", "x": 122, "y": 552, "left": 1, "n": "落伽香藤 ①", "a": "沙门村佛亭旁", "d": "村口佛亭附近枯树采集，升葫芦。", "sx": 735, "sy": 310, "sleft": false, "chart": "ch2-map-scroll"},
+    {"id": "c2-i-vine1", "type": "item", "x": 122, "y": 552, "left": 1, "n": "落伽香藤 ①", "a": "镇风门", "d": "百目真人旁的树上（地图坐标待校准）。", "sx": 735, "sy": 310, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-i-scale", "type": "warn", "x": 420, "y": 602, "n": "飞龙鳞片（砸暗墙）", "a": "镇风门沙大郎战场", "d": "引沙大郎撞或幽魂头槌砸开小佛像墙裂缝开箱必拿！", "major": 1, "sx": 590, "sy": 248, "sleft": true, "chart": "ch2-map-scroll"},
     {"id": "c2-i-worm1", "type": "item", "x": 402, "y": 548, "n": "三冬虫 ×1", "a": "黄风阵镇风门", "d": "沙大郎战场旁发光的缸，打破拾取，升酒品。", "sx": 645, "sy": 290, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-eye-1", "type": "item", "x": 278, "y": 448, "n": "佛目珠 ①~③", "a": "挟魂崖藏风山凹", "d": "土地庙前大路、右洞高台、石母洞口三尊发光佛头。", "sx": 505, "sy": 468, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-eye-4", "type": "item", "x": 334, "y": 285, "n": "佛目珠 ④~⑥", "a": "枕石坪 / 碎石台", "d": "枕石坪大树/石阶崖边及碎石台木桥尽头，集齐唤石敢当！", "sx": 448, "sy": 540, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-i-sheli", "type": "item", "x": 568, "y": 382, "left": 1, "n": "泡酒物 · 虎舍利", "a": "卧虎寺滑沙悬空台", "d": "挟魂崖滑沙至地窖途中起跳重击踏悬空石台拾取，大幅加暴击！", "sx": 565, "sy": 715, "sleft": true, "chart": "ch2-map-scroll"},
-    {"id": "c2-i-taiyi", "type": "item", "x": 675, "y": 435, "n": "太乙紫金丹", "a": "卧虎寺地窖佛龛", "d": "永久法力上限。", "sx": 625, "sy": 790, "sleft": false, "chart": "ch2-map-scroll"},
+    {"id": "c2-i-taiyi", "type": "item", "x": 675, "y": 435, "n": "太乙紫金丹", "a": "碎石台", "d": "碎石台街道走右边，岔路口的盒子（地图坐标待校准）。", "sx": 625, "sy": 790, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-i-biou", "type": "item", "x": 466, "y": 292, "n": "碧藕金丹", "a": "卧虎寺地窖", "d": "地窖隧道左侧的盒子，永久生命上限。", "sx": 492, "sy": 712, "sleft": true, "chart": "ch2-map-scroll"},
-    {"id": "c2-i-vine2", "type": "item", "x": 528, "y": 176, "left": 1, "n": "落伽香藤 ②", "a": "黄风阵定风庄", "d": "定风庄大门旁枯树采集，升葫芦。", "sx": 482, "sy": 780, "sleft": true, "chart": "ch2-map-scroll"},
-    {"id": "c2-i-jiuzhuan", "type": "item", "x": 554, "y": 96, "n": "九转金丹", "a": "黄风阵金盒", "d": "永久气力上限。", "sx": 540, "sy": 825, "sleft": false, "chart": "ch2-map-scroll"},
+    {"id": "c2-i-vine2", "type": "item", "x": 528, "y": 176, "left": 1, "n": "落伽香藤 ②", "a": "定风桥", "d": "搜完开门出去右拐的树上（地图坐标待校准）。", "sx": 482, "sy": 780, "sleft": true, "chart": "ch2-map-scroll"},
+    {"id": "c2-i-jiuzhuan", "type": "item", "x": 554, "y": 96, "n": "九转金丹", "a": "镇风门", "d": "打完沙大郎钻过狭缝，往前打碎障碍物进门最里面（地图坐标待校准）。", "sx": 540, "sy": 825, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-i-wugui", "type": "item", "x": 948, "y": 565, "n": "五鬼葫芦（枯井箱）", "a": "沙门村枯井底", "d": "击败疯虎后开井底洞窟宝箱，饮酒大幅加攻！", "sx": 735, "sy": 425, "sleft": false, "chart": "ch2-map-scroll"},
     {"id": "c2-sp-shusikong", "type": "spirit", "x": 298, "y": 524, "n": "精魄 · 鼠司空/沙门精英", "a": "沙门村大院", "d": "沙门村双头鼠/鼠司空蓝光精英精魄。", "sx": 650, "sy": 385, "sleft": true, "chart": "ch2-map-scroll"},
     {"id": "c2-i-mage", "type": "npc", "x": 162, "y": 528, "left": 1, "n": "马天霸（马哥②）", "a": "沙门村村内亭子", "d": "被绑在村内亭子里，务必聊至台词重复！", "sx": 710, "sy": 325, "sleft": true, "chart": "ch2-map-scroll"},

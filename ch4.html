@@ -991,6 +991,28 @@ body,p,li,table,td,th,dl,dt,dd,figcaption,input,textarea,button,
 .rt-hide-done .rt-task.done{display:none}
 .rt-hide-done .rt-stage.complete .rt-steps,.rt-hide-done .rt-stage.complete .warn-banner{display:none}
 .rt-k{color:var(--gold);font-weight:700}
+.rt-need{margin:4px 0 2px 24px;padding:6px 10px;border-left:3px solid var(--seal);background:var(--seal-soft);border-radius:0 4px 4px 0;font-size:14px;line-height:1.65;color:var(--ink);max-width:40em}
+.rt-go .rt-need{margin-left:0}
+.rt-need b{color:var(--seal);margin-right:8px;font-weight:700}
+.rt-task.done .rt-need{opacity:.55}
+.rt-shots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px 24px}
+.rt-go .rt-shots{margin-left:0}
+.rt-shots .fig.rt-shot{width:200px;aspect-ratio:16/9}
+.rt-shots .fig.rt-shot figcaption{font-size:12px;padding:12px 7px 5px}
+.rt-shots .fig.broken{width:200px;min-height:70px}
+@media (max-width:520px){.rt-shots .fig.rt-shot,.rt-shots .fig.broken{width:calc(50% - 4px)}}
+.rt-miss{margin:12px 0 0;border-top:1px dashed var(--line-strong);padding-top:10px}
+.rt-miss summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:revert}
+.rt-miss summary b{font-family:var(--med);font-weight:400;font-size:16px;color:var(--seal);letter-spacing:.04em}
+.rt-miss-n{font-size:12.5px;color:var(--smoke)}
+.rt-miss-list{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:6px;max-width:58em}
+.rt-miss-list li{font-size:14px;line-height:1.6}
+.rt-miss-list li.done{opacity:.5}
+.rt-miss-list li.done .rt-miss-t{text-decoration:line-through;text-decoration-color:var(--seal)}
+.rt-miss-a{color:var(--ink);text-decoration:none}
+.rt-miss-a:hover .rt-miss-t,.rt-miss-a:focus-visible .rt-miss-t{color:var(--gold)}
+.rt-miss-w{color:var(--smoke);font-size:12.5px;margin-right:8px}
+.rt-miss-need{margin:1px 0 0;color:var(--ink-2);font-size:13.5px}
 .story-intro{color:var(--ink-2);margin:0 0 16px}
 .spoil .btn[aria-expanded="false"]{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
 </style>
@@ -1324,7 +1346,7 @@ var CHAPTER_IDS = {
     "r-path-gy","r-shrine-gy","b-lingxuzi","i-bioujd","m-cuizhu","r-yuan","b-bolige","b-guangmou","bell-2",
     "r-shenhou","i-luojia","b-baiyi","bell-3","x-zhengdian","i-nanhai","b-jinchi","i-bihuo",
     "r-cave","m-heifeng","i-taiyi","s-langcike","i-jiuzhuan","b-heifeng","i-sandong","b-heixiong","b-chiran",
-    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin"
+    "i-maojing","i-manao","i-buqiuren","i-boshan","s-youhun","s-guangmou","s-bolige","x-caijin","r-mage"
   ],
   ch2: [
     "c2-sh-cunkou","c2-sh-buji","c2-sh-zangfeng","c2-sh-zhenshi","c2-sh-suishi",
@@ -1336,7 +1358,7 @@ var CHAPTER_IDS = {
     "c2-eye-1","c2-eye-2","c2-eye-3","c2-eye-4","c2-eye-5","c2-eye-6",
     "c2-i-scale","c2-i-xugou","c2-i-gaoer","c2-i-wugui","c2-i-dingfeng","c2-i-sheli",
     "c2-i-biou","c2-i-taiyi","c2-i-jiuzhuan","c2-i-vine1","c2-i-vine2","c2-i-worm1","c2-i-mage",
-    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2"
+    "c2-m-cunkou","c2-m-suishi","c2-m-zhenshi","c2-m-wohu","c2-m-dingfeng","c2-m-shamenjie","c2-b-baimu","c2-r-pig2","c2-r-rat","c2-r-rat2","c2-i-xingjiu","c2-r-pig1","c2-r-gu1","c2-r-gu2","c2-r-gu3"
   ],
   ch3: [
     "c3-sh-pishuang","c3-sh-zhaojian","c3-sh-xiaceng","c3-sh-shangceng","c3-sh-lunzang",
@@ -1350,7 +1372,7 @@ var CHAPTER_IDS = {
     "c3-lan-1","c3-lan-2","c3-lan-3","c3-lan-4","c3-lan-5","c3-lan-6","c3-lan-7","c3-lan-8","c3-lan-9","c3-lan-all",
     "c3-soul-wangxiang","c3-i-kunlong","c3-i-bioujd","c3-i-taiyi","c3-i-jiuzhuan",
     "c3-i-lanqiao","c3-i-ranhulu","c3-i-weilai","c3-i-shoufo","c3-i-huizhe",
-    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang"
+    "c3-m-zhaojian","c3-m-bingya","c3-m-jieyu","c3-m-yinian","c3-m-leiyin","c3-b-haishang","c3-i-xiangyun","c3-i-vine1","c3-i-vine2","c3-i-vine3","c3-i-worm1","c3-i-worm2","c3-i-guilei","c3-i-mage","c3-i-baihu","c3-r-anshenfa","c3-r-douli1","c3-r-douli2","c3-r-baifo","c3-r-fox","c3-r-zhang"
   ],
   ch4: [
     "c4-sh-zhujia","c4-sh-shangceng","c4-sh-suiyu","c4-sh-huajian","c4-sh-zhongceng",
@@ -1363,7 +1385,7 @@ var CHAPTER_IDS = {
     "c4-tal-1","c4-tal-2","c4-tal-3","c4-tal-4",
     "c4-i-xiadushou","c4-i-mage","c4-i-xingyun","c4-i-bioujd","c4-i-taiyi","c4-i-jiuzhuan",
     "c4-i-xiangfei","c4-i-caiyu","c4-i-xiuhua","c4-i-vine1","c4-i-vine2","c4-i-vine3",
-    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi"
+    "c4-m-suiyu","c4-m-zhongceng","c4-m-diceng","c4-m-hushe","c4-m-guanmen","c4-m-ziyun","c4-b-xietaizi","c4-i-worm1","c4-i-worm2","c4-i-worm3","c4-i-vine4","c4-i-miaoxian","c4-i-cocoon1","c4-i-cocoon2","c4-i-cocoon3","c4-s-qinlang"
   ],
   ch5: [
     "c5-sh-huijin","c5-sh-chunqiu","c5-sh-huoliao1","c5-sh-huoliao2",
@@ -1376,7 +1398,7 @@ var CHAPTER_IDS = {
     "c5-cart-1","c5-cart-2","c5-cart-3","c5-cart-4","c5-cart-5",
     "c5-i-mage1","c5-i-anlei","c5-i-shangqing","c5-i-longgao","c5-i-bajiao",
     "c5-i-dali","c5-i-bioujd","c5-i-taiyi","c5-i-jiuzhuan","c5-i-vine1","c5-i-vine2","c5-i-worm1",
-    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui"
+    "c5-m-chunqiu","c5-m-cuiyun","c5-m-huoliao","c5-m-bishui","c5-i-dingyan","c5-r-haofu2","c5-s-xinghong","c5-i-worm2"
   ],
   ch6: [
     "c6-sh-qingzhang","c6-sh-wangxi","c6-sh-jianlu","c6-sh-bulang","c6-sh-fenghui","c6-sh-tianzhen","c6-sh-meijian",
@@ -3214,9 +3236,35 @@ function gsUrl(p){
   var n = String(p).split(",")[0];
   return "https://www.gamersky.com/handbook/202408/1803231" + (n === "1" ? "" : "_" + n) + ".shtml";
 }
+var GS_IMG = {
+  A:"https://img1.gamersky.com/image2024/08/20240822_ax_156_1/",
+  B:"https://img1.gamersky.com/image2024/08/20240823_ax_156_1/",
+  C:"https://img1.gamersky.com/image2024/08/20240823_ax_156_2/",
+  D:"https://img1.gamersky.com/image2024/08/20240823_ax_156_3/",
+  E:"https://img1.gamersky.com/image2024/08/20240831_ax_156_1/",
+  F:"https://img1.gamersky.com/image2024/08/20240824_ax_156_1/",
+  G:"https://img1.gamersky.com/image2024/08/20240824_ax_156_2/",
+  H:"https://img1.gamersky.com/image2024/08/20240825_ax_156_1/",
+  I:"https://img1.gamersky.com/image2024/08/20240825_ax_156_2/",
+  J:"https://img1.gamersky.com/image2024/08/20240826_ax_156_1/",
+  K:"https://img1.gamersky.com/image2024/08/20240819_ax_156_2/",
+  L:"https://img1.gamersky.com/image2024/08/20240831_ax_156_2/",
+  M:"https://img1.gamersky.com/image2024/08/20240821_ax_156_2/",
+  N:"https://img1.gamersky.com/image2024/08/20240828_ax_156_1/",
+  O:"https://img1.gamersky.com/image2024/08/20240827_ax_156_1/",
+  P:"https://img1.gamersky.com/image2024/08/20240831_ax_156_5/",
+  Q:"https://img1.gamersky.com/image2024/08/20240821_ax_156_1/"
+};
+function gsShot(code, cap, page){
+  /* code 形如 "B1663"（前缀字母 = 图床目录，后面是文件号），也可直接给完整 URL */
+  var full, thumb;
+  if (/^https?:/.test(code)) { full = code; thumb = code; }
+  else { var base = GS_IMG[code.charAt(0)], n = code.slice(1); full = base + n + ".jpg"; thumb = base + n + "_S.jpg"; }
+  return pic(thumb, cap, "游民星空", page ? gsUrl(page) : "https://www.gamersky.com/handbook/202408/1803231.shtml", full, "rt-shot", full);
+}
 function renderRouteV14(listId, data, mkPics, chKey){
   var host = document.getElementById(listId); if (!host) return;
-  var tasks = [], stages = [], no = 0, nextTarget = null;
+  var tasks = [], stages = [], conds = [], no = 0, nextTarget = null;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var tools = el("div", { cls:"rt-tools" });
@@ -3267,20 +3315,36 @@ function renderRouteV14(listId, data, mkPics, chKey){
       if (stg.warn) li.appendChild(el("div", { cls:"warn-banner", html:"<b>⚠ 注意：</b>" + stg.warn }));
       var steps = el("ol", { cls:"rt-steps" });
       var ids = [];
+      function addShots(row, ims){
+        if (!ims || !ims.length) return;
+        var box = el("div", { cls:"rt-shots" });
+        ims.forEach(function(im){ box.appendChild(gsShot(im[0], im[1] || "", stg.gs)); });
+        row.appendChild(box);
+      }
+      function addNeed(row, need){
+        if (!need) return;
+        row.appendChild(el("div", { cls:"rt-need" }, [ el("b", { text:"条件" }), need ]));
+      }
       stg.s.forEach(function(x){
-        if (typeof x === "string") {
-          steps.appendChild(el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), x ]));
+        if (typeof x === "string" || (x && x.go)) {
+          var gtxt = typeof x === "string" ? x : x.go;
+          var gli = el("li", { cls:"rt-go" }, [ el("span", { cls:"rt-arrow", text:"→", "aria-hidden":"true" }), gtxt ]);
+          if (x && x.need) addNeed(gli, x.need);
+          if (x && x.im) addShots(gli, x.im);
+          steps.appendChild(gli);
           return;
         }
-        var r, rIds;
-        if (Object.prototype.toString.call(x) === "[object Array]") {
-          rIds = [x[0]];
-          r = el("li", { cls:"rt-task" });
+        var r, rIds, need = null, ims = null, label = "";
+        if (Object.prototype.toString.call(x) === "[object Array]" || (x && x.id)) {
+          var o = x.id ? x : { id:x[0], t:x[1], tag:x[2], need:x[3] };
+          rIds = [o.id]; need = o.need; ims = o.im; label = o.t;
+          r = el("li", { cls:"rt-task" + (need ? " rt-cond" : "") });
           var lab = el("label");
-          lab.appendChild(check(x[0]));
-          var tx = el("span", { text:x[1] });
-          if (x[2]) tx.appendChild(el("span", { cls:"tag t-" + x[2][0], text:x[2][1] }));
+          lab.appendChild(check(o.id));
+          var tx = el("span", { text:o.t });
+          if (o.tag) tx.appendChild(el("span", { cls:"tag t-" + o.tag[0], text:o.tag[1] }));
           lab.appendChild(tx); r.appendChild(lab);
+          addNeed(r, need); addShots(r, ims);
         } else {
           rIds = x.ids.map(function(p){ return p[0]; });
           r = el("li", { cls:"rt-task rt-multi" });
@@ -3294,9 +3358,13 @@ function renderRouteV14(listId, data, mkPics, chKey){
           });
           r.appendChild(mini);
           if (x.tag) r.appendChild(el("span", { cls:"tag t-" + x.tag[0], text:x.tag[1] }));
+          need = x.need; label = x.t;
+          if (need) r.classList.add("rt-cond");
+          addNeed(r, need); addShots(r, x.im);
         }
         rIds.forEach(function(i){ ids.push(i); });
         tasks.push({ ids:rIds, row:r, stage:li });
+        if (need) conds.push({ row:r, ids:rIds, t:label, need:need, where:rg.r + " · " + stg.n });
         steps.appendChild(r);
       });
       li.appendChild(steps);
@@ -3310,7 +3378,27 @@ function renderRouteV14(listId, data, mkPics, chKey){
     host.appendChild(sec);
   });
 
+  var condItems = [];
+  if (conds.length) {
+    var det = el("details", { cls:"rt-miss", open:"open" });
+    det.appendChild(el("summary", null, [ el("b", { text:"本回有前置条件 / 容易错过的项目" }), el("span", { cls:"rt-miss-n", text:conds.length + " 项" }) ]));
+    var mol = el("ol", { cls:"rt-miss-list" });
+    conds.forEach(function(c){
+      var a = el("a", { href:"#", cls:"rt-miss-a" }, [ el("span", { cls:"rt-miss-w", text:c.where }), el("span", { cls:"rt-miss-t", text:c.t }) ]);
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        c.row.scrollIntoView({ behavior:reduce ? "auto" : "smooth", block:"center" });
+        c.row.classList.remove("rt-hl"); void c.row.offsetWidth; c.row.classList.add("rt-hl");
+      });
+      var mli = el("li", null, [ a, el("p", { cls:"rt-miss-need", text:c.need }) ]);
+      mol.appendChild(mli); condItems.push({ li:mli, ids:c.ids });
+    });
+    det.appendChild(mol);
+    tools.appendChild(det);
+  }
+
   function upd(){
+    condItems.forEach(function(c){ c.li.classList.toggle("done", c.ids.every(isDone)); });
     nextTarget = null;
     tasks.forEach(function(t){
       var d = t.ids.every(isDone);
@@ -3346,126 +3434,182 @@ function renderRouteV14(listId, data, mkPics, chKey){
 }
 
 var ROUTE_V14 = [
-{ r:"兰喜村", sub:"朱家大院", rk:[["rt-lanxi","喜","silk"]], st:[
+{ r:"兰喜村", sub:"朱家大院", st:[
   { n:"朱家大院", gs:45, s:[
-    ["c4-sh-zhujia","朱家大院土地庙上香"],
-    ["c4-b-erjie","击败「二姐」",["boss","主线"]],
-    "进入盘丝洞"
+    { go:"从箱子里出来后，先往身后走到头搜刮，再回来往前进村", im:[["A162","先搜刮身后"]] },
+    { go:"村子正门左边有条小路，下去开宝箱，再回来从正门进村", im:[["A199","正门左边的小路"]] },
+    { go:"进村直走，正前方房子里有宝箱；右边过桥走到头还有一个", im:[["A1164","左边小走廊通往土地庙"]] },
+    { id:"c4-sh-zhujia", t:"走左边小走廊到朱家大院土地庙上香（旁边房子里有宝箱）" },
+    { go:"（可选）缩地到如意画轴：戌狗处买丹方「朝元膏」，申猴处买酒「松醪」、落伽香藤和三冬虫" },
+    { id:"c4-b-erjie", t:"回来开大院的门，击败「二姐」", tag:["boss","主线"], im:[["A1269","大院门口"]] },
+    { id:"c4-i-worm1", t:"院子右边两间房：右边房里打破发光罐子拿【三冬虫】，左边房里有宝箱和棺材", tag:["item","三冬虫"], im:[["A1327","院子右边的两间房"]] },
+    { id:"c4-i-bioujd", t:"往里走到下一个院子，桌上拿【碧藕金丹】", tag:["item","金丹"] },
+    { go:"从院子中间的大洞跳下去，进入盘丝洞", im:[["A1379","院子中间的大洞"]] }
   ]}
 ]},
-{ r:"盘丝洞 · 上层", sub:"上层 · 碎玉池 · 花间桥", rk:[["rt-suiyu","手","ember"]], st:[
+{ r:"盘丝洞 · 上层", sub:"上层 · 碎玉池 · 花间桥", st:[
   { n:"上层", gs:46, s:[
-    ["c4-sh-shangceng","上层土地庙上香"]
+    { go:"醒来后在桌上拿药；往里开宝箱拿珍玩「错金银带钩」（抗毒）", im:[["A1508","醒来的地方"]] },
+    { id:"c4-sh-shangceng", t:"走上坡出来，上层土地庙上香" },
+    { go:"先搜左边（两条都是死路）：往下房子里有宝箱和一座断桥；左边阶梯上去，高处房子里拿泡酒物「血杞子」，再往上有棺材", im:[["A1562","先去左边"],["A1702","左边阶梯"]] },
+    { go:"回土地庙，走土地庙旁边的路；岔路口左右相通", im:[["A1734","土地庙旁边的路"],["A1761","岔路口"]] },
+    { go:"认准路边的木板——它表示这里可以往下跳。先从左边的木板跳下去，走一条通往碎玉池的隐藏路线", im:[["A1850","左边的木板"],["A1891","从另一面看跳下去的路"]] }
   ]},
-  { n:"碎玉池", gs:47, s:[
-    ["c4-sh-suiyu","碎玉池土地庙上香"],
-    ["c4-m-suiyu","土地庙旁的水中坐【打坐蒲团】",["med","打坐 1/6"]],
-    ["c4-b-heishou1","第一次击败「黑手道人」",["boss","支线"]],
-    ["c4-i-xiadushou","拾取臂甲「下毒手」",["item","披挂"]]
+  { n:"碎玉池", gs:47, warn:"臂甲【下毒手】只在这一战里、打断黑手道人背上的手臂才会掉——开打前先看下面第 7 步的条件。", s:[
+    { go:"跳下来后注意右边：打破吊着的蜘蛛茧，洞里有宝箱", im:[["A1939","右边的茧后面有宝箱"]] },
+    { go:"一路往前到有蝎子精的上坡（蝎子精都打掉，和成就有关）", im:[["A1986","蝎子精上坡"]] },
+    { id:"c4-sh-suiyu", t:"上坡后碎玉池土地庙上香", im:[["A11042","碎玉池土地庙与水中蒲团"]] },
+    { id:"c4-m-suiyu", t:"土地庙旁的水里坐【打坐蒲团】", tag:["med","打坐 1/6"] },
+    { go:"从土地庙旁的路继续往前，先听他把话说完，再打破怪茧", im:[["A11075","土地庙旁的路"]] },
+    { id:"c4-b-heishou1", t:"第一次击败「黑手道人」", tag:["boss","支线"], im:[["A11098","黑手道人"]] },
+    { id:"c4-i-xiadushou", t:"拿到臂甲【下毒手】", tag:["item","特殊掉落"], need:"战斗中等黑手道人趴在地上、露出背上的手臂时，用定身法定住他，把背上那几只手臂打断，击败后才会掉落。" }
   ]},
-  { n:"花间桥", gs:48, s:[
-    ["c4-sh-huajian","花间桥土地庙上香"],
-    ["c4-i-xiangfei","贴着「大喜」的房子里有一堆宝箱，其中有【湘妃葫芦】",["item","葫芦"]],
-    ["c4-b-qinlang","击败「琴螂仙」",["boss","支线"]],
-    ["c4-b-xietaizi","击败「蝎太子」，吸收精魄",["spirit","精魄"]],
-    ["c4-tal-1","发紫光的小塔处遇到四妹，揭下第 1 张符纸",["side","紫符 1/4"]],
-    ["c4-m-zhongceng","往中层走的路上坐【打坐蒲团】",["med","打坐 2/6"]]
+  { n:"花间桥", gs:48, warn:"盘丝洞一共有 3 个【茧圆】，后面喂小琴螂要全部用上，打茧时留意掉落。", s:[
+    { go:"回上层土地庙，这次走大路往前，小心弓箭手", im:[["A11141","上层大路"]] },
+    { go:"过了弓箭手先去右边洞里：有棺材和精魄「虫校尉」；回来走到头遇到木板往下跳", im:[["A11188","走到头的木板"]] },
+    { id:"c4-sh-huajian", t:"连续往下跳几次，到花间桥土地庙上香", im:[["A11217","花间桥土地庙"]] },
+    { id:"c4-i-cocoon1", t:"过桥时路口的茧会跳出小怪，打茧掉【茧圆】（第 1 个，掉落位置可能不固定，多打几个）", tag:["item","茧圆 1/3"] },
+    { go:"过桥后有左右两条路：直接走左边（右边没东西，跳下去也会会合）", im:[["A11294","过桥后走左边"]] },
+    { go:"左边听到两只灯笼喊「大喜！大喜！」，走到灯笼处触发剧情" },
+    { id:"c4-i-xiangfei", t:"剧情后进右边的门，一屋子宝箱：【湘妃葫芦】、泡酒物「紫纹湘核」、丹方「加味参势丸」等", tag:["item","葫芦"], im:[["B165","灯笼旁的门"]] },
+    { id:"c4-b-qinlang", t:"继续往里击败「琴螂仙」，拿到【琴螂原体】（别卖，章末要交给辰龙）", tag:["boss","支线"], im:[["B1127","琴螂仙"]] },
+    { go:"出来往前，下坡经过很多茧，来到分岔口：右边通往千红窟（之后再来），先走左边上去", im:[["B1147","下坡的茧"],["B1219","分岔口先走左边"]] },
+    { id:"c4-b-xietaizi", t:"击败蝎子精，得精魄「蝎太子」和泡酒物「倒马毒钩」", tag:["spirit","精魄"], im:[["B1254","蝎太子"]] },
+    { id:"c4-i-vine1", t:"蝎子精旁的树上采【落伽香藤】", tag:["item","香藤"] },
+    { go:"走上旁边的阶梯，小房子里拿丹方「镜中丹」，过桥看到发紫光的小塔，触发剧情", im:[["B1272","旁边的阶梯"],["B1311","发紫光的小塔"]] },
+    { id:"c4-tal-1", t:"剧情结束后，揭下小塔上的第 1 张符纸", tag:["side","紫符 1/4"], need:"四张符纸分别在花间桥、中层、堕龙壁的小塔和金光苑天王殿，四张都揭才算完成这条支线。", im:[["B1332","揭符纸"]] },
+    { go:"进旁边房子拿水壶，得酒「无忧醑」", im:[["B1356","旁边的房子"]] },
+    { id:"c4-m-zhongceng", t:"继续往前，路上坐【打坐蒲团】，再往前就是中层土地庙", tag:["med","打坐 2/6"], im:[["B1387","打坐蒲团"]] }
   ]}
 ]},
-{ r:"盘丝洞 · 中层", sub:"中层 · 千红窟 · 绝想崖 · 堕龙壁", rk:[["rt-huajian","符","silk"]], st:[
+{ r:"盘丝洞 · 中层", sub:"中层 · 千红窟 · 绝想崖 · 堕龙壁", st:[
   { n:"中层", gs:49, s:[
-    ["c4-sh-zhongceng","中层土地庙上香"],
-    ["c4-b-baizu","击败「百足虫」（从千红窟土地庙也能走到这里）",["boss","主线"]],
-    ["c4-i-mage","打破超大号的茧，救出马哥，聊到重复",["side","马哥"]],
-    ["c4-i-bioujd","高台金盒拿【碧藕金丹】",["item","金丹"]],
-    ["c4-i-vine1","中层枯树采【落伽香藤】",["item","香藤"]],
-    ["c4-tal-2","小塔处揭下第 2 张符纸",["side","紫符 2/4"]]
+    { id:"c4-sh-zhongceng", t:"中层土地庙上香；左边下去有口棺材，然后回来走右边", im:[["B1422","土地庙左边下去"]] },
+    { id:"c4-b-baizu", t:"到大坑里击败「百足虫」，得精魄「百足虫」", tag:["boss","主线"], im:[["B1458","百足虫大坑"]] },
+    { go:"从大坑旁的路往前走" },
+    { id:"c4-i-mage", t:"靠近一个超大号的茧时会听到人声：打破它救出马哥，反复对话到台词重复", tag:["side","马哥"], need:"马哥每一回都要聊到台词重复，第五回才能拿到变身「黯雷」。", im:[["B1486","超大号的茧"],["B1520","马哥"]] },
+    { id:"c4-i-cocoon2", t:"经过小圆石桌后，打掉挡路的茧，掉【茧圆】", tag:["item","茧圆 2/3"], im:[["B1549","挡路的茧"]] },
+    { id:"c4-tal-2", t:"走上来看右边：小塔处揭下第 2 张符纸，房子门口有宝箱", tag:["side","紫符 2/4"], im:[["B1592","第 2 座小塔"]] },
+    { go:"往前就是绝想崖土地庙——先别继续，回头把千红窟那条路走完" }
   ]},
   { n:"千红窟", gs:50, s:[
-    "千红窟土地庙上香（和中层的百足虫战场相通）"
+    { go:"缩地到花间桥土地庙，走右边的路，从木板处跳下去", im:[["B1663","花间桥右边的路"],["B1665","木板"]] },
+    { go:"跳下去后直接往前走", im:[["B1678","一直往前"]] },
+    { id:"c4-i-cocoon3", t:"打掉左边的茧进洞，打怪和茧：精魄「傀蛛士」和【茧圆】", tag:["item","茧圆 3/3"], im:[["B1730","左边的茧和洞"]] },
+    { go:"继续往前点亮千红窟土地庙；再往前就回到了百足虫的大坑", im:[["B1783","千红窟土地庙"],["B1785","回到百足虫大坑"]] }
   ]},
   { n:"绝想崖", gs:51, s:[
-    ["c4-sh-juexiang","绝想崖土地庙上香"],
-    ["c4-b-youshou","击败「右手虫」",["boss","主线"]],
-    "岔路口走左边的桥"
+    { id:"c4-sh-juexiang", t:"缩地到绝想崖土地庙上香" },
+    { id:"c4-b-youshou", t:"往前击败「右手虫」，得「照骨镜」和【佛手·右】（留着，换葫芦用）", tag:["boss","主线"], im:[["B1837","右手虫"]] },
+    { go:"剧情后走过右手虫搭成的桥", im:[["B1856","右手虫搭成的桥"]] },
+    { id:"c4-i-taiyi", t:"过桥后先左拐，拿【太乙紫金丹】", tag:["item","金丹"] },
+    { go:"回到桥头的木板处往下跳", im:[["C139","桥头木板"],["C141","往下跳"]] },
+    { go:"一路往下，经过一个小水池来到分岔口：先从左边跳下去过大桥（右边的路之后会自然落到）", im:[["C1105","分岔口走左边"]] },
+    { go:"过大桥后洞里右侧有宝箱；往前的小桥很容易掉下去——离悬崖远一点，用聚形散气隐身再过", im:[["C1215","容易掉下去的小桥"]] },
+    { id:"c4-i-vine2", t:"过小桥到树林，路右边悬崖边的树上采【落伽香藤】", tag:["item","香藤"], im:[["C1246","树林右边的悬崖"]] },
+    { go:"继续往前，经过一片棺材，来到堕龙壁土地庙" }
   ]},
   { n:"堕龙壁", gs:52, s:[
-    ["c4-sh-duolong","堕龙壁土地庙上香"],
-    ["c4-b-xiaohuanglong","击败四渎龙「小黄龙」",["boss","四渎龙"]],
-    ["c4-tal-3","进洞往高处走，揭下第 3 张符纸",["side","紫符 3/4"]],
-    "接着是一段较长的过场"
+    { id:"c4-sh-duolong", t:"堕龙壁土地庙上香" },
+    { id:"c4-b-xiaohuanglong", t:"往前击败四渎龙「小黄龙」，得龙珠和珍玩「金色鲤」；拾起他的武器得变身【金岚】", tag:["boss","四渎龙"], need:"要持有第二回在镇风门拿到的【飞龙鳞片】。他攻击欲望不高，拉开距离、别贪刀。", im:[["C1384","小黄龙"],["C1431","战后拾起武器"]] },
+    { go:"回来去左边打蝎子精，然后进山洞：先右拐走到头，打小怪得精魄「儡蜱士」", im:[["C1480","山洞右拐"]] },
+    { id:"c4-tal-3", t:"再去洞的左边走上坡，小塔处揭下第 3 张符纸", tag:["side","紫符 3/4"], im:[["C1527","第 3 座小塔"]] },
+    { go:"先去右边开宝箱（虚空结），然后从小塔旁的木板跳下去" }
   ]}
 ]},
-{ r:"盘丝洞 · 底层", sub:"底层 · 若仙庵 · 濯垢泉 · 万慈窟", rk:[["rt-duolong","龙","frost"]], st:[
+{ r:"盘丝洞 · 底层", sub:"底层 · 若仙庵 · 濯垢泉 · 万慈窟", st:[
   { n:"底层", gs:53, s:[
-    ["c4-sh-diceng","底层土地庙上香"],
-    ["c4-m-diceng","土地庙附近钻过狭缝，右边坐【打坐蒲团】",["med","打坐 3/6"]],
-    ["c4-b-boligebo","击败「波里个波」",["boss","支线"]]
+    { go:"跳下来就是刚才过大桥前没走的右边那条路，再从木板处跳下去", im:[["C1578","再跳一次"]] },
+    { go:"走过狭缝触发一段长剧情；剧情后往前，从木板处跳下去", im:[["C1607","狭缝"],["C1625","剧情后的木板"]] },
+    { go:"经过很多蛛网：先走中间的山沟到尽头开棺材，然后左右两条路都可以", im:[["C1665","中间的山沟"]] },
+    { id:"c4-sh-diceng", t:"高处桥上有个弓箭手；先走到桥下点亮底层土地庙", im:[["C1740","桥下的土地庙和右侧狭缝"]] },
+    { id:"c4-m-diceng", t:"回来钻过图中右侧的狭缝走上坡：先去右边坐【打坐蒲团】，再去左边打桥上的弓箭手", tag:["med","打坐 3/6"], im:[["C1780","钻过狭缝后"],["C1782","右边的蒲团"]] },
+    { id:"c4-b-boligebo", t:"继续往前到水池，击败「波里个波」，拿到【佛手·左】", tag:["boss","支线"], im:[["C1821","波里个波"]] }
   ]},
   { n:"若仙庵", gs:54, s:[
-    ["c4-sh-ruoxian","若仙庵土地庙上香"],
-    ["c4-b-bajie","两次击败「猪八戒」",["boss","主线"]]
+    { id:"c4-sh-ruoxian", t:"回底层土地庙往前，若仙庵土地庙上香；右边的房子进去打第一场", im:[["C1884","若仙庵"]] },
+    { id:"c4-b-bajie", t:"两次击败「猪八戒」：第一次在右边房子，之后回土地庙走另一边钻过狭缝再打一次（得珍玩「月玉兔」）", tag:["boss","主线"], im:[["C1935","另一边的狭缝"]] },
+    { go:"从图中位置进洞有宝箱，然后到濯垢泉土地庙", im:[["C1981","进洞的位置"]] }
   ]},
   { n:"濯垢泉", gs:55, s:[
-    ["c4-sh-zhuogou","濯垢泉土地庙上香"],
-    ["c4-i-xingyun","水池边的佛头上拿五蕴之一【行蕴】",["side","五蕴"]]
+    { id:"c4-sh-zhuogou", t:"濯垢泉土地庙上香（解锁不净套装）" },
+    { id:"c4-i-xingyun", t:"往前有个大水池：先去左边水池尽头，看见鬼鬼祟祟的身影后拿到五蕴之一【行蕴】", tag:["side","五蕴"], im:[["C11056","左边水池尽头"]] },
+    { go:"回来走右边的路往上；穿过山洞右边有棺材，走上阶梯打蝎子精", im:[["C11058","右边的路"],["C11084","阶梯上的蝎子精"]] },
+    { go:"蝎子精附近悬崖边的弓箭手掉精魄「蜻蜓精」；继续往上到万慈窟土地庙", im:[["C11113","悬崖边的弓箭手"]] }
   ]},
   { n:"万慈窟", gs:56, s:[
-    "万慈窟土地庙上香",
-    ["c4-b-zizhuer","击败「紫蛛儿」",["boss","主线"]]
+    { go:"万慈窟土地庙上香" },
+    { id:"c4-b-zizhuer", t:"击败「紫蛛儿」；战后大量蜘蛛涌来，立刻往前冲", tag:["boss","主线"] },
+    { id:"c4-i-vine3", t:"脱险后，旁边树上采【落伽香藤】，然后到黄花观·山道土地庙", tag:["item","香藤"], im:[["C11213","树上的香藤"]] }
   ]}
 ]},
-{ r:"黄花观 · 前院", sub:"山道 · 虎蛇虫林 · 观门", rk:[["rt-huanghua","观","sand"]], st:[
+{ r:"黄花观 · 前院", sub:"山道 · 虎蛇虫林 · 观门", st:[
   { n:"山道", gs:57, s:[
-    ["c4-sh-shandao","黄花观山道土地庙上香"]
+    { id:"c4-sh-shandao", t:"黄花观·山道土地庙上香，上山", im:[["C11237","上山"]] },
+    { go:"有围栏的地方，围栏后面桌上拿泡酒物「蜂山石髓」", im:[["C11267","围栏后面的桌子"]] },
+    { go:"上阶梯，雕像前有棺材，然后右拐", im:[["C11297","雕像前右拐"]] },
+    { go:"过桥穿过山洞，上来雕像前有宝箱；往上过木桥就是虎蛇虫林土地庙", im:[["C11340","木桥"]] }
   ]},
   { n:"虎蛇虫林", gs:58, s:[
-    "虎蛇虫林土地庙上香",
-    ["c4-m-hushe","左边悬崖边坐【打坐蒲团】",["med","打坐 4/6"]],
-    ["c4-b-chongzongbing","击败「虫总兵」",["boss","支线"]]
+    { go:"虎蛇虫林土地庙上香，往前进树林" },
+    { id:"c4-m-hushe", t:"先往左走到头，悬崖边坐【打坐蒲团】，再回来往前", tag:["med","打坐 4/6"], im:[["C11398","往左走到头"],["C11400","悬崖边的蒲团"]] },
+    { go:"走上阶梯，看到道士们在练武", im:[["C11417","练武的道士"]] },
+    { id:"c4-b-chongzongbing", t:"击败「虫总兵」，得精魄「虫总兵」，雕像前拿珍玩「三清令」", tag:["boss","支线"], im:[["C11449","虫总兵"]] },
+    { go:"先去房子旁的小路开宝箱，再回来上阶梯到观门土地庙", im:[["C11488","房子旁的小路"]] }
   ]},
-  { n:"观门", gs:59, warn:"点亮金光苑土地庙后先别往里打，先去完成隐·紫云山。", s:[
-    ["c4-sh-guanmen","观门土地庙上香，进入院子"],
-    ["c4-i-vine2","观门前枯树采【落伽香藤】",["item","香藤"]],
-    ["c4-m-guanmen","院子右边坐【打坐蒲团】，葫芦仙人也在这里",["med","打坐 5/6"]],
-    ["c4-sh-jinguang","点亮金光苑土地庙",["warn","先做隐藏"]]
+  { n:"观门", gs:59, warn:"走到岔路口时，左边通往金光苑和章末 Boss：只点亮土地庙，千万别继续往前，先走右边去隐藏地图。", s:[
+    { id:"c4-sh-guanmen", t:"观门土地庙上香，走上长阶梯进院子（中间粗树下有宝箱）", im:[["C11575","院子"],["C11577","左右各有一条路"]] },
+    { id:"c4-m-guanmen", t:"先进右边的门：左边树旁坐【打坐蒲团】", tag:["med","打坐 5/6"], im:[["C11634","右边的门"]] },
+    { go:"往前上阶梯，打怪得精魄「蛇捕头」，再上去进门见葫芦仙人，反复对话", im:[["C11636","葫芦仙人的院子"]] },
+    { id:"c4-i-worm2", t:"葫芦仙人旁打碎发光罐子拿【三冬虫】", tag:["item","三冬虫"], im:[["C11672","发光的罐子"]] },
+    { go:"回院子，从左边走上阶梯，来到岔路口", im:[["C11687","左边的阶梯"],["C11727","岔路口"]] },
+    { id:"c4-sh-jinguang", t:"往左点亮金光苑土地庙，然后马上回头", tag:["warn","先别往前"] },
+    { go:"回到岔路口走右边：经过的房子里有宝箱，一路上坡到最后一段阶梯，又分左右两路", im:[["C11746","右边的房子"],["D152","最后一段阶梯"]] },
+    { go:"先走右边到头的房子：拔房前空地上的蘑菇会出来「菇女」（精魄+猴头菌种子），房门口拿酒「九霞清醑」", im:[["D193","房前的蘑菇"],["D1110","房门口的酒"]] },
+    { id:"c4-b-heishou2", t:"回到阶梯处走左边下坡，第二次击败「黑手道人」", tag:["boss","隐藏入口"], need:"必须在打章末 Boss 百眼魔君之前来做。打完先别碰那面壁画墙，先过旁边的门开宝箱。", im:[["D1138","左边的下坡"],["D1172","壁画墙旁边的门"]] }
   ]}
 ]},
-{ r:"隐·紫云山", sub:"隐藏关卡 · 真结局 4/5", hid:1, rk:[["rt-ziyun1","蝎","ember"],["rt-ziyun2","针","silk"]], st:[
-  { n:"入口", gs:60, s:[
-    ["c4-b-heishou2","第二次击败「黑手道人」，进入隐·紫云山",["boss","入口"]],
-    "和树上的红蛇对话"
-  ]},
-  { n:"千花谷 · 绕仙居", gs:60, warn:"毒敌大王可以不打——不打的话他会在晦月魔君战帮你；想拿他的【彩玉葫芦】就在晦月之前先打他。", s:[
-    ["c4-sh-qianhua","千花谷土地庙上香"],
-    ["c4-sh-raoxian","绕仙居土地庙上香"],
-    ["c4-m-ziyun","附近高地上坐【打坐蒲团】",["med","打坐 6/6"]],
-    ["c4-b-dudi","（可选）击败「毒敌大王」",["boss","可选"]],
-    ["c4-i-caiyu","击败毒敌大王后拿到【彩玉葫芦】",["item","葫芦"]]
+{ r:"隐·紫云山", sub:"隐藏关卡 · 真结局 4/5", hid:1, st:[
+  { n:"千花谷 · 绕仙居", gs:60, warn:"毒敌大王二选一：打碎他的酒坛就会开打，击败后拿【彩玉葫芦】和毒敌甲材料，但他就不会来帮你打晦月魔君；不理他，他会在晦月战中出手帮忙，但这两样东西就拿不到了。", s:[
+    { go:"触摸壁画墙，进入隐·紫云山", im:[["D1216","壁画墙"]] },
+    { go:"桥头和树上的红蛇反复对话，旁边有宝箱，然后过桥", im:[["D1247","树上的红蛇"]] },
+    { id:"c4-sh-qianhua", t:"千花谷土地庙上香（商店有新货），走旁边的桥", im:[["D1262","千花谷土地庙"]] },
+    { go:"过桥后分左右两路，整片区域只要记住这两条：先走右边", im:[["D1318","过桥后的左右两路"]] },
+    { id:"c4-i-vine4", t:"右拐打树妖得精魄「青冉冉」，它所在的树上采【落伽香藤】", tag:["item","香藤"], im:[["D1357","树妖"]] },
+    { id:"c4-sh-raoxian", t:"往右前方走过一道门，绕仙居土地庙上香" },
+    { id:"c4-m-ziyun", t:"门左边的坡上去坐【打坐蒲团】", tag:["med","打坐 6/6"] },
+    { go:"土地庙旁的阶梯上去，毒敌大王在房顶喝酒；他所在房子里的宝箱不碰酒坛也能拿", im:[["D1485","毒敌大王"],["E10","房子里的宝箱"]] },
+    { id:"c4-b-dudi", t:"（二选一）打碎酒坛，击败「毒敌大王」", tag:["boss","可选"], need:"打了他就拿【彩玉葫芦】和毒敌甲材料，晦月战他不会来帮忙；不打，他会帮你打晦月魔君。两者只能选一个。" },
+    { id:"c4-i-caiyu", t:"击败毒敌大王后拿【彩玉葫芦】", tag:["item","葫芦"], need:"只有选择打毒敌大王才有。" },
+    { go:"回千花谷土地庙旁的桥，这次走左边：左拐打蛇妖得精魄「蛇司药」；左边坡上去走过房顶，高处棺材里是珍玩「日金乌」", im:[["D1791","左边的坡和正前方的门"]] },
+    { go:"走过正前方的门，来到落花庄土地庙" }
   ]},
   { n:"落花庄", gs:61, s:[
-    ["c4-sh-luohua","落花庄土地庙上香"],
-    "遇到糜道人，接下任务",
-    "在附近刷道士，直到掉落【藕雹】",
-    ["c4-b-midaoren","把藕雹交给糜道人，然后击败他",["boss","支线"]],
-    ["c4-i-vine3","落花庄枯树采【落伽香藤】",["item","香藤"]]
+    { id:"c4-sh-luohua", t:"落花庄土地庙上香；土地庙右边小亭子里拿珍玩「仙篆」", im:[["D1838","落花庄土地庙"],["D1840","右边的小亭子"]] },
+    { go:"走过小桥进庄，上阶梯后先左拐见到糜道人，和他对话", im:[["D1869","小桥"],["D1902","糜道人"]] },
+    { go:"先去右边搜庄子，穿过房子拿丹方「保命丹」；再往前就是巢云顶土地庙——先别上旁边的楼梯（上去就是晦月魔君）", im:[["D11009","巢云顶土地庙"]] },
+    { go:"再从糜道人旁边的门进庄子，里面有几个宝箱", im:[["D11037","糜道人旁的门"]] },
+    { id:"c4-i-worm3", t:"进门后回头看，门上方发光罐子里有【三冬虫】", tag:["item","三冬虫"], im:[["F117","门上方的罐子"]] },
+    { go:"宝箱位置可以看游民的标注图", im:[["https://img1.gamersky.com/upimg/pic/2024/12/25/origin_202412251636271541.jpg","落花庄宝箱位置图"]] },
+    { id:"c4-b-midaoren", t:"把藕雹交给糜道人，然后击败他，得变身【藕雹】", tag:["boss","支线"], need:"要先在庄子里不停打道士，直到掉落道具【藕雹】，才能交给他。", im:[["D11060","刷藕雹的道士"],["D11101","糜道人"]] }
   ]},
   { n:"巢云顶", gs:62, s:[
-    ["c4-sh-chaoyun","巢云顶土地庙上香"],
-    ["end-huiyue","击败「晦月魔君」",["boss","真结局 4/5"]],
-    ["c4-i-xiuhua","拿到法宝【绣花针】（章末妖王的克星）",["item","法宝"]]
+    { id:"c4-sh-chaoyun", t:"巢云顶土地庙上香，走上楼梯", im:[["D11145","巢云顶的楼梯"]] },
+    { id:"end-huiyue", t:"击败「晦月魔君」（没打毒敌大王的话，他会中途来帮忙）", tag:["boss","真结局 4/5"] },
+    { id:"c4-i-xiuhua", t:"拿到法宝【绣花针】和泡酒物「双冠血」", tag:["item","法宝"], need:"绣花针是章末百眼魔君的克星，记得装备上再去打章末。", im:[["D11359","绣花针"]] }
   ]}
 ]},
-{ r:"黄花观 · 金光苑", sub:"第 4 张符纸 · 章末", rk:[["rt-simei","鹤","ember"],["rt-baiyan","目","sand"]], st:[
-  { n:"金光苑", gs:63, warn:"第 4 张符纸在天王殿，揭下后会触发剧情。", s:[
-    "缩地回金光苑土地庙",
-    ["c4-tal-4","天王殿揭下第 4 张符纸",["side","紫符 4/4"]],
-    ["c4-b-wanglingguan","击败「王灵官」，见到鹤仙人",["boss","支线"]],
-    ["c4-i-jiuzhuan","旁屋金盒拿【九转金丹】",["item","金丹"]],
-    "进如意画轴把琴螂原体交给辰龙；再喂小琴螂吃 3 个茧圆（盘丝洞里刷茧掉落），得琴螂仙精魄",
-    "回金光苑土地庙，装备绣花针",
-    ["c4-b-baiyan","击败章末妖王「百眼魔君」",["boss","章末"]],
-    "（可选）回到第二次打黑手道人的地方，穿过旁边的门，大树旁有一块墓碑"
+{ r:"黄花观 · 金光苑", sub:"第 4 张符纸 · 琴螂仙 · 章末", st:[
+  { n:"金光苑", gs:63, warn:"土地庙右边就是章末 Boss，最后再去；先向前直走到天王殿。", s:[
+    { go:"缩地回金光苑土地庙，向前直走到天王殿", im:[["D11411","金光苑向前直走"]] },
+    { id:"c4-tal-4", t:"到最后一个小塔处揭下第 4 张符纸", tag:["side","紫符 4/4"] },
+    { id:"c4-b-wanglingguan", t:"和「王灵官」打一会儿就会结束，然后见到鹤仙人", tag:["boss","支线"], im:[["D11474","天王殿"]] },
+    { id:"c4-i-jiuzhuan", t:"鹤仙人走后进房子拿【九转金丹】，再开左边两个小道士守着的宝箱", tag:["item","金丹"], im:[["D11578","房子和宝箱"]] },
+    { id:"c4-i-miaoxian", t:"缩地到如意画轴，用【佛手·左】和【佛手·右】在申猴处换【妙仙葫芦】", tag:["item","葫芦"], need:"佛手·右来自右手虫，佛手·左来自波里个波。" },
+    { id:"c4-s-qinlang", t:"把琴螂原体交给辰龙；坐一下刷新后，辰龙院子外出现小琴螂，喂它 3 个茧圆；再刷新一次得精魄「琴螂仙」", tag:["spirit","精魄"], need:"需要花间桥打琴螂仙拿到的【琴螂原体】，以及盘丝洞里收集的 3 个【茧圆】。", im:[["D11654","辰龙院子外的小琴螂"],["D11676","琴螂仙精魄"]] },
+    { go:"回金光苑土地庙，装备绣花针，去右边触发剧情" },
+    { id:"c4-b-baiyan", t:"击败章末妖王「百眼魔君」——他金光四射时用绣花针破掉二阶段", tag:["boss","章末"], im:[["G171","百眼魔君"]] },
+    { go:"（可选）回到第二次打黑手道人的地方，穿过旁边的门，大树旁有一块墓碑" }
   ]}
 ]}
 ];
@@ -3540,15 +3684,15 @@ renderTables("c4LootTables", [
     ["c4-i-xiadushou","臂甲 · 下毒手","碎玉池 · 黑手道人初战","换低攻武器绕背打断 4 只背手必掉！"],
     ["c4-i-mage","救出马天霸（马哥）","盘丝洞 · 中层破巨茧","聊至重复，关系第五回「黯雷」变身"],
     ["c4-i-xingyun","五蕴 · 行蕴","盘丝洞 · 濯垢泉旁佛头","集齐五蕴炼五蕴丹"],
-    ["c4-i-bioujd","碧藕金丹","盘丝洞 · 中层高台金盒","永久生命上限"],
-    ["c4-i-taiyi","太乙紫金丹","隐·紫云山 · 落花庄/千花谷","永久法力上限"],
+    ["c4-i-bioujd","碧藕金丹","兰喜村 · 朱家大院里院桌上","永久生命上限"],
+    ["c4-i-taiyi","太乙紫金丹","盘丝洞 · 绝想崖右手虫桥后左拐","永久法力上限"],
     ["c4-i-jiuzhuan","九转金丹","黄花观 · 金光苑撕第4紫符旁屋","永久气力上限（随四妹线）"],
     ["c4-i-xiangfei","仙品 · 湘妃葫芦","花间桥左院四妹嫁妆宝箱","8口 + 免疫岩浆火焚（备战火焰山！）"],
     ["c4-i-caiyu","特品 · 彩玉葫芦","隐·紫云山击败毒敌大王","7口 + 极大加快饮酒速度"],
     ["c4-i-xiuhua","法宝 · 绣花针","隐·紫云山击败晦月魔君","破百眼魔君金光阵 + 常驻加双爆"],
-    ["c4-i-vine1","落伽香藤 ①","盘丝洞 · 中层枯树","葫芦升阶"],
-    ["c4-i-vine2","落伽香藤 ②","黄花观 · 观门前枯树","葫芦升阶"],
-    ["c4-i-vine3","落伽香藤 ③","隐·紫云山 · 落花庄枯树","葫芦升阶"]
+    ["c4-i-vine1","落伽香藤 ①","盘丝洞 · 花间桥蝎太子旁树上","葫芦升阶"],
+    ["c4-i-vine2","落伽香藤 ②","盘丝洞 · 绝想崖过小桥后树林右侧崖边","葫芦升阶"],
+    ["c4-i-vine3","落伽香藤 ③","盘丝洞 · 万慈窟脱险后树上","葫芦升阶"]
   ]}
 ]);
 
@@ -3591,11 +3735,11 @@ var gw4 = document.getElementById("c4GourdWine");
 var c4ml = document.getElementById("c4MedList");
 [
   ["c4-m-suiyu","池","① 盘丝洞·碎玉池","碎玉池土地庙旁的水中。"],
-  ["c4-m-zhongceng","窟","② 盘丝洞·中层洞窟","中层破茧高台旁隐蔽洞窟内。"],
-  ["c4-m-diceng","泉","③ 盘丝洞·底层岩台","底层通往若仙庵/濯垢泉途中左侧岩台。"],
+  ["c4-m-zhongceng","窟","② 盘丝洞·花间桥往中层途中","花间桥揭完第 1 张符纸后继续往前，中层土地庙之前。"],
+  ["c4-m-diceng","泉","③ 盘丝洞·底层岩台","底层土地庙旁钻过右侧狭缝上坡，右边。"],
   ["c4-m-hushe","松","④ 黄花观·虎蛇虫林","山道通往观门途中松树石台下。"],
-  ["c4-m-guanmen","院","⑤ 黄花观·观门偏院","观门大院右侧偏院古树下蒲团。"],
-  ["c4-m-ziyun","云","⑥ 隐·紫云山·绕仙居","千花谷过桥右侧山崖树下（战毒敌大王前）。"]
+  ["c4-m-guanmen","院","⑤ 黄花观·观门偏院","观门院子进右边的门，左边树旁。"],
+  ["c4-m-ziyun","云","⑥ 隐·紫云山·绕仙居","绕仙居那道门左边的坡上。"]
 ].forEach(function(m){
   var d = el("div");
   d.appendChild(el("div", { cls:"glyph", text:m[1] }));
@@ -3682,17 +3826,17 @@ initMap({
     {"id": "c4-tal-3", "type": "warn", "x": 945, "y": 592, "left": 1, "n": "紫色符纸 ③", "a": "盘丝洞堕龙壁", "d": "堕龙壁后方岔路石碑，四妹支线 3/4。", "hidden": 1, "sx": 655, "sy": 625, "chart": "ch4-map-bot", "sleft": false},
     {"id": "c4-tal-4", "type": "warn", "x": 458, "y": 124, "left": 1, "n": "紫色符纸 ④（王灵官）", "a": "黄花观金光苑左院", "d": "【杀百眼前必撕！】触发王灵官与鹤仙人剧情 + 九转金丹！", "card": 1, "major": 1, "sx": 365, "sy": 355, "chart": "ch4-map-huanghua", "sleft": true},
     {"id": "c4-m-suiyu", "type": "med", "x": 278, "y": 492, "left": 1, "n": "打坐① 碎玉池", "a": "盘丝洞碎玉池", "d": "碎玉池土地庙旁的水中，+1 灵光点。", "sx": 355, "sy": 655, "chart": "ch4-map-top", "sleft": true},
-    {"id": "c4-m-zhongceng", "type": "med", "x": 392, "y": 322, "left": 1, "n": "打坐② 中层洞窟", "a": "盘丝洞中层", "d": "破茧高台旁隐蔽洞窟内，+1 灵光点。", "sx": 375, "sy": 525, "chart": "ch4-map-mid", "sleft": true},
-    {"id": "c4-m-diceng", "type": "med", "x": 432, "y": 552, "left": 1, "n": "打坐③ 底层岩台", "a": "盘丝洞底层", "d": "底层通往若仙庵途中左侧岩台，+1 灵光点。", "sx": 415, "sy": 625, "chart": "ch4-map-bot", "sleft": true},
+    {"id": "c4-m-zhongceng", "type": "med", "x": 392, "y": 322, "left": 1, "n": "打坐② 中层前", "a": "盘丝洞中层", "d": "花间桥揭完第 1 张符纸后往前、中层土地庙之前，+1 灵光点。", "sx": 375, "sy": 525, "chart": "ch4-map-mid", "sleft": true},
+    {"id": "c4-m-diceng", "type": "med", "x": 432, "y": 552, "left": 1, "n": "打坐③ 底层岩台", "a": "盘丝洞底层", "d": "底层土地庙旁钻过右侧狭缝上坡，右边，+1 灵光点。", "sx": 415, "sy": 625, "chart": "ch4-map-bot", "sleft": true},
     {"id": "c4-m-hushe", "type": "med", "x": 668, "y": 308, "n": "打坐④ 虎蛇虫林", "a": "黄花观山道", "d": "山道通往观门途中松树石台，+1 灵光点。", "sx": 585, "sy": 715, "chart": "ch4-map-huanghua", "sleft": false},
     {"id": "c4-m-guanmen", "type": "med", "x": 622, "y": 262, "n": "打坐⑤ 观门偏院", "a": "黄花观观门", "d": "观门大院右侧偏院古树下，+1 灵光点。", "sx": 615, "sy": 555, "chart": "ch4-map-huanghua", "sleft": false},
-    {"id": "c4-m-ziyun", "type": "med", "x": 952, "y": 365, "left": 1, "n": "打坐⑥ 紫云山绕仙居", "a": "隐·紫云山", "d": "千花谷过桥右侧山崖树下，+1 灵光点。", "hidden": 1, "sx": 605, "sy": 675, "chart": "ch4-map-ziyun", "sleft": false},
+    {"id": "c4-m-ziyun", "type": "med", "x": 952, "y": 365, "left": 1, "n": "打坐⑥ 紫云山绕仙居", "a": "隐·紫云山绕仙居", "d": "绕仙居那道门左边的坡上，+1 灵光点。", "hidden": 1, "sx": 605, "sy": 675, "chart": "ch4-map-ziyun", "sleft": false},
     {"id": "c4-i-xiangfei", "type": "item", "x": 276, "y": 416, "left": 1, "n": "仙品 · 湘妃葫芦", "a": "花间桥四妹嫁妆箱", "d": "8口 + 免疫岩浆火焚，备战第五回火焰山神葫芦！", "sx": 345, "sy": 465, "chart": "ch4-map-top", "sleft": true},
-    {"id": "c4-i-bioujd", "type": "item", "x": 466, "y": 368, "n": "碧藕金丹 & 香藤①", "a": "盘丝洞中层", "d": "中层高台金盒永久生命上限 + 枯树落伽香藤①。", "sx": 555, "sy": 595, "chart": "ch4-map-mid", "sleft": false},
+    {"id": "c4-i-bioujd", "type": "item", "x": 466, "y": 368, "n": "碧藕金丹", "a": "朱家大院里院", "d": "打完二姐往里走，下一个院子的桌上（地图坐标待校准）。", "sx": 555, "sy": 595, "chart": "ch4-map-mid", "sleft": false},
     {"id": "c4-i-xingyun", "type": "item", "x": 626, "y": 556, "n": "五蕴 · 行蕴", "a": "濯垢泉旁佛头", "d": "五蕴丹材料之一。", "sx": 585, "sy": 375, "chart": "ch4-map-bot", "sleft": false},
-    {"id": "c4-i-vine2", "type": "item", "x": 524, "y": 268, "left": 1, "n": "落伽香藤 ②", "a": "黄花观观门", "d": "观门前枯树采集，升葫芦。", "sx": 435, "sy": 615, "chart": "ch4-map-huanghua", "sleft": true},
+    {"id": "c4-i-vine2", "type": "item", "x": 524, "y": 268, "left": 1, "n": "落伽香藤 ②", "a": "绝想崖树林", "d": "过容易掉落的小桥后，树林右侧悬崖边的树上（地图坐标待校准）。", "sx": 435, "sy": 615, "chart": "ch4-map-huanghua", "sleft": true},
     {"id": "c4-i-jiuzhuan", "type": "item", "x": 426, "y": 86, "left": 1, "n": "九转金丹", "a": "金光苑撕第4紫符旁屋", "d": "撕完紫符④触发过场后进旁屋金盒，永久气力上限！", "sx": 325, "sy": 295, "chart": "ch4-map-huanghua", "sleft": true},
-    {"id": "c4-i-taiyi", "type": "item", "x": 952, "y": 285, "left": 1, "n": "太乙紫金丹 & 香藤③", "a": "隐·紫云山", "d": "紫云山落花庄/千花谷，永久法力上限 + 落伽香藤③。", "hidden": 1, "sx": 345, "sy": 545, "chart": "ch4-map-ziyun", "sleft": true},
+    {"id": "c4-i-taiyi", "type": "item", "x": 952, "y": 285, "left": 1, "n": "太乙紫金丹 & 香藤③", "a": "绝想崖", "d": "右手虫搭成的桥过去后先左拐（地图坐标待校准）。", "hidden": 1, "sx": 345, "sy": 545, "chart": "ch4-map-ziyun", "sleft": true},
     {"id": "c4-i-caiyu", "type": "item", "x": 952, "y": 206, "left": 1, "n": "彩玉葫芦 & 倒马毒钩", "a": "隐·紫云山绕仙居", "d": "击败毒敌大王必得，7口极速饮酒。", "hidden": 1, "sx": 665, "sy": 515, "chart": "ch4-map-ziyun", "sleft": false},
     {"id": "c4-i-xiuhua", "type": "item", "x": 952, "y": 118, "left": 1, "n": "法宝 · 绣花针", "a": "隐·紫云山巢云顶", "d": "击败晦月魔君必得，破百眼金光阵 + 常驻加双爆。", "hidden": 1, "sx": 565, "sy": 245, "chart": "ch4-map-ziyun", "sleft": false},
     {"id": "c4-sp-xie", "type": "spirit", "x": 368, "y": 448, "n": "精魄 · 蝎太子/盘丝精英", "a": "盘丝洞中下层", "d": "盘丝洞沿途蓝光精英收服精魄。", "sx": 425, "sy": 455, "chart": "ch4-map-mid", "sleft": true},
